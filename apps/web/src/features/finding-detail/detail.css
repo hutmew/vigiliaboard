@@ -1,0 +1,61 @@
+.finding-detail {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+
+.finding-prose {
+  line-height: 1.65;
+  max-width: 80ch;
+}
+
+@container (width < 980px) {
+  .finding-body {
+    flex-direction: column;
+    align-items: stretch;
+    > aside {
+      position: static;
+      width: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .finding-states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    > div:nth-child(n+3) {
+      border-top: 1px solid var(--ag-line);
+    }
+    > div:nth-child(3) {
+      border-left: 0;
+    }
+  }
+}
+
+@container (width < 700px) {
+  .finding-source {
+    flex-direction: column;
+    > * {
+      width: 100%;
+    }
+  }
+  .finding-body > aside {
+    display: flex;
+  }
+  .finding-body th {
+    width: 32%;
+  }
+}
+
+@container (width < 500px) {
+  .finding-states > div > span:last-child {
+    display: none;
+  }
+  .finding-states > div {
+    padding: calc(var(--ag-space) * 3);
+  }
+  .finding-activity [role="radio"] {
+    padding-inline: calc(var(--ag-space) * 1.5);
+  }
+  .finding-activity [role="radio"] > span {
+    display: none;
+  }
+}

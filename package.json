@@ -1,0 +1,12 @@
+{
+  "name": "vigiliaboard",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "typecheck": "bun run --cwd apps/web typecheck",
+    "check": "bun run --cwd apps/web check",
+    "shots": "bun run --cwd apps/web shots"
+  }
+}

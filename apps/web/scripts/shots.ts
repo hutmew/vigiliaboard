@@ -1,0 +1,269 @@
+/**
+ * Screenshots every route with representative IDs, plus the states a person
+ * reaches by hand: a filtered list, the next page, the theme switcher, the
+ * repository picker. Writes to scratchpad/shots2/all/ through shoot.ts and
+ * fails (exit 1) on any console error, failed request or failed action.
+ * Usage: bun run shots
+ */
+import assert from 'node:assert/strict'
+import { report, shoot, type ShotPlan } from './shoot.ts'
+
+const p = (path: string, ...actions: string[]): ShotPlan => ({
+  path,
+  actions,
+  async check(page) {
+    const brand = 'Vigilia Board'
+    assert.equal(await page.title(), brand)
+    const text = await page.evaluate(() => document.body.innerText)
+    if ((path === '/' && !actions.length) || actions.includes('click:Open navigation')) {
+      const home = page.getByRole('link', { name: brand, exact: true })
+      assert.ok(await home.isVisible())
+      const logo = home.getByAltText('', { exact: true })
+      assert.ok(await logo.isVisible())
+      assert.ok(await logo.evaluate((img) => {
+        const icon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]')
+        return img instanceof HTMLImageElement && img.naturalWidth > 0
+          && img.currentSrc === icon?.href && new URL(img.currentSrc).pathname.endsWith('.svg')
+      }), 'The logo and tab icon should share a working SVG')
+    }
+    if (actions.includes('wait:Continue as Mika Arai')) assert.ok(text.includes(brand))
+    if (actions.includes('wait:schemaVersion')) assert.ok(text.includes('vigiliaboard.finding/1'))
+    const unsupported = /^(New scan|Start scan|Start a scan|Run again|Fix|Start fix|Retry fix|Check engine sign-in)$/
+    assert.equal(await page.getByRole('button', { name: unsupported }).count(), 0, 'Built-in engine action exposed')
+    assert.equal(await page.getByRole('link', { name: unsupported }).count(), 0, 'Built-in engine link exposed')
+  },
+})
+
+const account = 'click:Account menu for Mika Arai'
+const PLANS: ShotPlan[] = [
+  p('/'),
+  p('/findings'),
+  p('/findings?repo=payments-api&severity=critical,high'),
+  p('/findings', 'click:Next page', 'wait:11–'),
+  p('/findings', 'click:Filters', 'click:Critical'),
+  p('/findings/fnd_0142'),
+  p('/findings/fnd_0142/raw/obs_0142_1'),
+  // Two changes in a row, both stamped NOW: Activity lists the later one first.
+  p('/findings/fnd_0157', 'click:Triage', 'click:Close…', 'click:False positive', 'fill:Note=Runs only in the sandbox workflow.', 'click:Close finding'),
+  p('/findings/fnd_0143', 'wait:Assign'),
+  p('/findings/fnd_0142', 'click:Review fix', 'wait:Ready for review'),
+  p('/fixes'),
+  p('/fixes/fix_031'),
+  p('/scans'),
+  p('/scans/scn_1201'),
+  p('/repositories'),
+  p('/usage'),
+  p('/settings', 'wait:Appearance'),
+  p('/settings/exclusions'),
+  p('/settings/budgets'),
+  p('/', 'click:Review findings', 'wait:Breakdown'),
+  p('/', 'click:Last 30 days', 'click:Last 7 days', 'wait:Last 7 days'),
+  p('/', 'click:Switch to dark mode'),
+  p('/findings', 'click:Switch to dark mode'),
+  p('/', 'press:Control+k', 'fill:Search pages and findings=fnd_0142', 'press:Enter', 'wait:Affected areas'),
+  p('/findings', 'click:Breakdown', 'wait:All severities'),
+  p('/findings', 'click:Quick preview', 'click:Next finding', 'wait:2 of 19'),
+  p('/findings', 'click:Filters', 'click:Unassigned', 'click:Done', 'wait:Owner:'),
+  p('/findings', 'width:390', 'click:Open navigation'),
+  ...['/', '/findings', '/findings/fnd_0142', '/fixes', '/fixes/fix_031', '/scans', '/scans/scn_1201',
+    '/repositories', '/usage', '/settings', '/settings/exclusions', '/settings/budgets', '/settings/engines'].map((route) => p(route, 'width:390')),
+  p('/?panel=new-scan&from=scn_1199', 'wait:Review findings'),
+  p('/scans/scn_1195', 'wait:Sample activity'),
+  p('/fixes/fix_028'),
+  p('/settings/engines', 'wait:Built-in engines'),
+  p('/settings', 'width:390', 'wait:Appearance', 'click:Dark', 'click:Engines Not supported', 'wait:Built-in engines'),
+  {
+    ...p('/settings?repo=payments-api', 'wait:Appearance', 'click:Dark'),
+    async check(page) {
+      const url = new URL(page.url())
+      assert.equal(url.pathname, '/settings/general')
+      assert.equal(url.searchParams.get('repo'), 'payments-api')
+      const tabs = page.getByRole('tab')
+      assert.equal(await tabs.first().getAttribute('aria-selected'), 'true')
+      assert.match(await tabs.first().innerText(), /General/)
+      assert.match(await tabs.last().innerText(), /Engines.*Not supported/s)
+      assert.equal(await page.getByRole('heading', { name: 'External reviews' }).count(), 0)
+      assert.ok(await page.getByRole('radio', { name: 'Dark' }).isChecked())
+      assert.ok(await page.getByRole('button', { name: 'Switch to light mode' }).isVisible())
+    },
+  },
+  {
+    ...p('/settings', 'wait:Appearance', 'click:Engines Not supported', 'wait:Built-in engines'),
+    async check(page) {
+      const engines = page.getByRole('region', { name: 'Built-in engines' })
+      assert.ok(await engines.getByText('Not supported').isVisible())
+      const tabs = await page.getByRole('tablist', { name: 'Settings sections' }).boundingBox()
+      const panel = await engines.boundingBox()
+      assert.ok(tabs && panel && Math.abs(tabs.width - panel.width) < 2, 'Engine status should span the settings area')
+      const main = page.getByRole('main')
+      assert.equal(await main.getByText(/preview engine settings/i).count(), 0)
+      assert.equal(await main.getByRole('radio').count(), 0)
+      assert.equal(await main.getByRole('table').count(), 0)
+    },
+  },
+  p('/findings', 'click:Quick preview', 'press:ArrowRight', 'wait:2 of 19', 'press:Escape', 'click:Breakdown'),
+  p('/fixes/fix_031', 'width:390', 'click:Mark as'),
+  p('/findings', 'click:All repositories', 'fill:Find a repository=infra'),
+  p('/no-such-page'),
+  {
+    ...p('/', account, 'wait:Log out'),
+    async check(page) {
+      const trigger = page.getByRole('button', { name: 'Account menu for Mika Arai' })
+      const settings = page.getByRole('link', { name: 'Settings' })
+      const logout = page.getByRole('button', { name: 'Log out' })
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+      const [button, first, last] = await Promise.all([trigger.boundingBox(), settings.boundingBox(), logout.boundingBox()])
+      assert.ok(button && first && last && first.y < last.y && last.y + last.height <= button.y, 'Actions must appear above the account')
+    },
+  },
+  p('/', 'width:390', 'click:Open navigation', account, 'wait:Log out'),
+  {
+    ...p('/?repo=payments-api', 'width:390', 'click:Open navigation', account, 'click:Settings', 'wait:Appearance'),
+    async check(page) {
+      assert.equal(new URL(page.url()).search, '?repo=payments-api')
+      assert.equal(await page.getByRole('dialog', { name: 'Navigation' }).count(), 0)
+    },
+  },
+  {
+    ...p('/', account, 'press:Tab', 'press:Escape'),
+    async check(page) {
+      const trigger = page.getByRole('button', { name: 'Account menu for Mika Arai' })
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
+      assert.ok(await trigger.evaluate((button) => document.activeElement === button))
+      assert.equal(await page.getByRole('link', { name: 'Settings' }).count(), 0)
+      assert.equal(await page.getByRole('button', { name: 'Log out' }).count(), 0)
+      assert.equal(await page.getByText('Acme workspace').filter({ visible: true }).count(), 0)
+    },
+  },
+  p('/', account, 'click:Log out', 'wait:Continue as Mika Arai'),
+  p('/settings', 'wait:Appearance', account, 'click:Log out', 'click:Continue as Mika Arai', 'wait:Appearance'),
+  {
+    ...p('/settings/general', account, 'wait:Log out'),
+    async check(page) {
+      const sidebar = page.getByRole('complementary')
+      const settings = sidebar.getByRole('link', { name: 'Settings', exact: true })
+      const trigger = sidebar.getByRole('button', { name: 'Account menu for Mika Arai' })
+      const label = await trigger.innerText()
+      assert.match(label, /Mika Arai/)
+      assert.doesNotMatch(label, /Acme workspace/)
+      const workspace = sidebar.getByText('Acme workspace')
+      assert.ok(await workspace.isVisible())
+      const [header, action] = await Promise.all([workspace.boundingBox(), settings.boundingBox()])
+      assert.ok(header && action && header.y + header.height <= action.y, 'Workspace must appear above Settings')
+      assert.equal(await settings.getAttribute('aria-current'), 'page')
+      assert.match(await settings.evaluate((link) => getComputedStyle(link).backgroundColor), /^rgba\(.+,\s*0\)$/, 'Current Settings row should be transparent')
+      assert.equal(await trigger.evaluate((button) => getComputedStyle(button).outlineStyle), 'none', 'Pointer opening should not outline the account row')
+    },
+  },
+  {
+    ...p('/settings/general', 'fill:Display name=Kei Ito', 'fill:Email address=kei@example.net', 'click:Save profile', 'wait:Profile saved'),
+    async check(page) {
+      const settings = page.getByRole('tablist', { name: 'Settings sections' })
+      const profile = page.getByRole('region', { name: 'Profile' })
+      const tabs = await settings.boundingBox()
+      const row = await profile.boundingBox()
+      assert.ok(tabs && row && row.width >= tabs.width * 0.9, 'Profile should use the settings width')
+      await page.reload()
+      const trigger = page.getByRole('button', { name: 'Account menu for Kei Ito' })
+      await trigger.waitFor()
+      assert.equal(await page.getByLabel('Email address').inputValue(), 'kei@example.net')
+      await trigger.click()
+      await page.getByRole('button', { name: 'Log out' }).click()
+      await page.getByText('kei@example.net').waitFor()
+      await page.getByRole('button', { name: 'Continue as Kei Ito' }).click()
+      await page.goto(new URL('/findings/fnd_0143', page.url()).href)
+      await page.getByRole('button', { name: 'Assign', exact: true }).click()
+      await page.getByRole('menuitem', { name: 'Kei Ito (you)' }).click()
+      await page.getByRole('region', { name: 'Activity' }).getByText('Kei Ito').first().waitFor()
+      await page.getByRole('complementary', { name: 'Finding properties' }).getByText('Kei Ito').waitFor()
+    },
+  },
+  {
+    ...p('/settings/general', 'wait:Upload photo'),
+    async check(page) {
+      const picker = page.getByLabel('Profile photo')
+      const save = page.getByRole('button', { name: 'Save profile' })
+      const trigger = page.getByRole('button', { name: 'Account menu for Mika Arai' })
+      await picker.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('invalid') })
+      await page.getByText(/Couldn’t read this image/).waitFor()
+      await picker.setInputFiles({ name: 'avatar.png', mimeType: 'image/png', buffer: await trigger.screenshot() })
+      await save.click()
+      await trigger.locator('img').waitFor()
+      await page.reload()
+      await trigger.locator('img').waitFor()
+      assert.ok(await trigger.locator('img').evaluate((image) => image instanceof HTMLImageElement && image.naturalWidth > 0 && image.naturalWidth === image.naturalHeight))
+      await page.getByRole('button', { name: 'Remove photo' }).click()
+      await save.click()
+      await trigger.locator('img').waitFor({ state: 'detached' })
+      assert.match(await trigger.innerText(), /MA/)
+    },
+  },
+  {
+    ...p('/settings/general', 'width:320', 'fill:Display name=Unsaved', 'click:Open navigation', account, 'click:Log out', 'wait:Discard profile changes?'),
+    async check(page) {
+      await page.getByRole('button', { name: 'Cancel' }).click()
+      assert.equal(await page.getByLabel('Display name').inputValue(), 'Unsaved')
+      await page.getByRole('tab', { name: 'Exclusions' }).click()
+      await page.getByRole('button', { name: 'Discard changes' }).click()
+      await page.waitForURL('**/settings/exclusions')
+      await page.getByRole('tab', { name: 'General' }).click()
+      assert.equal(await page.getByLabel('Display name').inputValue(), 'Mika Arai')
+    },
+  },
+  {
+    ...p('/settings/general?repo=web-console', 'wait:Default view'),
+    async check(page) {
+      await page.getByLabel('Default view').selectOption({ label: 'Assigned to me' })
+      await page.getByLabel('Sort by').selectOption({ label: 'Newest first' })
+      await page.getByLabel('Rows per page').selectOption('25')
+      await page.reload()
+      await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /Findings/ }).click()
+      await page.getByRole('heading', { name: 'Findings', level: 1 }).waitFor()
+      const params = new URL(page.url()).searchParams
+      assert.equal(params.get('repo'), 'web-console')
+      assert.equal(params.get('owner'), 'u_mika')
+      assert.equal(params.get('order'), 'newest')
+      assert.equal(params.get('rows'), '25')
+      await page.goto(new URL('/findings?view=all&order=title', page.url()).href)
+      await page.getByRole('button', { name: 'Title', exact: true }).waitFor()
+      assert.equal(await page.getByLabel('Rows per page').inputValue(), '10')
+      assert.equal(new URL(page.url()).searchParams.has('owner'), false)
+    },
+  },
+  {
+    ...p('/settings/general', 'click:System'),
+    async check(page) {
+      await page.emulateMedia({ colorScheme: 'dark' })
+      await page.getByRole('button', { name: 'Switch to light mode' }).waitFor()
+      await page.emulateMedia({ colorScheme: 'light' })
+      await page.getByRole('button', { name: 'Switch to dark mode' }).waitFor()
+      await page.getByLabel('Time zone').selectOption('Asia/Tokyo')
+      await page.getByLabel('Time format').selectOption('12')
+      await page.getByText(/Example .*7:42 PM/).waitFor()
+      await page.reload()
+      assert.ok(await page.getByRole('radio', { name: 'System' }).isChecked())
+      await page.getByRole('link', { name: 'Overview' }).first().click()
+      await page.getByText(/Updated 7:42 PM/).waitFor()
+    },
+  },
+  {
+    ...p('/settings/general', 'width:390', 'wait:Profile'),
+    async check(page) {
+      const name = 'A'.repeat(64)
+      await page.getByLabel('Display name').fill(name)
+      await page.getByRole('button', { name: 'Save profile' }).click()
+      await page.getByText('Profile saved').waitFor()
+      await page.goto(new URL('/findings/fnd_0143', page.url()).href)
+      await page.getByRole('button', { name: 'Assign', exact: true }).click()
+      await page.getByRole('menuitem', { name: `${name} (you)` }).click()
+      const owner = page.getByRole('complementary', { name: 'Finding properties' }).getByRole('button', { name })
+      await owner.waitFor()
+      const rect = await owner.boundingBox()
+      assert.ok(rect && rect.x + rect.width <= 390, 'A long owner name must fit the properties panel')
+    },
+  },
+  p('/findings/fnd_0142', 'click:Raw finding data', 'wait:schemaVersion'),
+  p('/findings/fnd_0142', 'click:Technical analysis', 'wait:Review checklist'),
+]
+
+process.exit(report(await shoot('all', PLANS)))
