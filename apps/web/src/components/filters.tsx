@@ -60,7 +60,13 @@ export function FiltersButton<K extends string>({
   const active = selectedCount(facets, selected)
 
   return (
-    <div ref={ref} className="relative">
+    <div
+      ref={ref}
+      className="relative"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close()
+      }}
+    >
       <Button ref={trigger} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)} className={cn(open && 'bg-selected')}>
         <SlidersHorizontal className="size-icon" />
         Filters

@@ -94,15 +94,17 @@ export function Avatar({ user }: { user: User }) {
 
 // ── Popovers ───────────────────────────────────────────────────────────────
 
-/** Escape can return focus to the trigger. A pointer press outside leaves focus at its destination. */
-export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void, onEscape = onClose) {
+/** Only an Escape from inside the popover should return focus to its trigger. */
+export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, onClose: () => void, onEscapeInside = onClose) {
   useEffect(() => {
     if (!open) return
     const onPointer = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) onClose()
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onEscape()
+      if (e.key !== 'Escape') return
+      if (ref.current?.contains(e.target as Node)) onEscapeInside()
+      else onClose()
     }
     document.addEventListener('pointerdown', onPointer)
     document.addEventListener('keydown', onKey)
@@ -110,5 +112,5 @@ export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, on
       document.removeEventListener('pointerdown', onPointer)
       document.removeEventListener('keydown', onKey)
     }
-  }, [ref, open, onClose, onEscape])
+  }, [ref, open, onClose, onEscapeInside])
 }
