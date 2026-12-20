@@ -1,8 +1,9 @@
 /**
  * Screenshots every route with representative IDs, plus the states a person
  * reaches by hand: a filtered list, the next page, the theme switcher, the
- * repository picker. Writes to scratchpad/shots2/all/ through shoot.ts and
- * fails (exit 1) on any console error, failed request or failed action.
+ * repository picker. Writes to vigiliaboard-ui/shots2/all/ in the system
+ * temporary directory or to $VIGILIABOARD_SCRATCH/shots2/all/. Exits 1 on
+ * any console error, failed request, failed action or failed capture.
  * Usage: bun run shots
  */
 import assert from 'node:assert/strict'
@@ -41,6 +42,49 @@ const PLANS: ShotPlan[] = [
   p('/findings?repo=payments-api&severity=critical,high'),
   p('/findings', 'click:Next page', 'wait:11–'),
   p('/findings', 'click:Filters', 'click:Critical'),
+  {
+    ...p('/findings'),
+    async check(page) {
+      const open = page.getByRole('radio', { name: /^Open/ })
+      const all = page.getByRole('radio', { name: /^All/ })
+      await open.press('Tab')
+      assert.ok(await page.getByRole('searchbox').evaluate((el) => el === document.activeElement))
+      await page.keyboard.press('Shift+Tab')
+      await page.keyboard.press('ArrowLeft')
+      await page.getByRole('radio', { name: /^All/, checked: true }).waitFor({ timeout: 5000 })
+      assert.ok(await all.evaluate((el) => el === document.activeElement))
+      await page.keyboard.press('ArrowDown')
+      await page.getByRole('radio', { name: /^Open/, checked: true }).waitFor({ timeout: 5000 })
+      assert.ok(await open.evaluate((el) => el === document.activeElement))
+    },
+  },
+  {
+    ...p('/findings', 'click:Filters', 'press:Tab', 'press:Escape'),
+    async check(page) {
+      const filters = page.getByRole('button', { name: 'Filters' })
+      assert.ok(await filters.evaluate((el) => el === document.activeElement))
+      await filters.press('Enter')
+      await page.getByRole('button', { name: 'Done' }).press('Enter')
+      assert.ok(await filters.evaluate((el) => el === document.activeElement))
+      await filters.press('Enter')
+      const search = page.getByRole('searchbox')
+      await search.click()
+      assert.ok(await search.evaluate((el) => el === document.activeElement))
+      assert.equal(await filters.getAttribute('aria-expanded'), 'false')
+    },
+  },
+  {
+    ...p('/findings', 'click:Severity'),
+    async check(page) {
+      const selected = page.getByRole('menuitemradio', { name: 'Severity', checked: true })
+      const next = page.getByRole('menuitemradio', { name: 'Newest first', checked: false })
+      assert.ok(await selected.evaluate((el) => el === document.activeElement))
+      await page.keyboard.press('ArrowDown')
+      assert.ok(await next.evaluate((el) => el === document.activeElement))
+      await page.keyboard.press('Enter')
+      await page.getByRole('button', { name: 'Newest first' }).waitFor()
+    },
+  },
   p('/findings/fnd_0142'),
   p('/findings/fnd_0142/raw/obs_0142_1'),
   // Two changes in a row, both stamped NOW: Activity lists the later one first.
@@ -78,13 +122,19 @@ const PLANS: ShotPlan[] = [
       const url = new URL(page.url())
       assert.equal(url.pathname, '/settings/general')
       assert.equal(url.searchParams.get('repo'), 'payments-api')
-      const tabs = page.getByRole('tab')
-      assert.equal(await tabs.first().getAttribute('aria-selected'), 'true')
-      assert.match(await tabs.first().innerText(), /General/)
-      assert.match(await tabs.last().innerText(), /Engines.*Not supported/s)
+      const sections = page.getByRole('navigation', { name: 'Settings sections' })
+      const general = sections.getByRole('link', { name: 'General' })
+      assert.equal(await general.getAttribute('aria-current'), 'page')
+      assert.match(await sections.getByRole('link').last().innerText(), /Engines.*Not supported/s)
       assert.equal(await page.getByRole('heading', { name: 'External reviews' }).count(), 0)
       assert.ok(await page.getByRole('radio', { name: 'Dark' }).isChecked())
       assert.ok(await page.getByRole('button', { name: 'Switch to light mode' }).isVisible())
+      await general.press('Tab')
+      await page.keyboard.press('Enter')
+      await page.waitForURL('**/settings/exclusions?repo=payments-api')
+      const exclusions = sections.getByRole('link', { name: 'Exclusions' })
+      assert.equal(await exclusions.getAttribute('aria-current'), 'page')
+      assert.ok(await exclusions.evaluate((el) => el === document.activeElement))
     },
   },
   {
@@ -92,9 +142,9 @@ const PLANS: ShotPlan[] = [
     async check(page) {
       const engines = page.getByRole('region', { name: 'Built-in engines' })
       assert.ok(await engines.getByText('Not supported').isVisible())
-      const tabs = await page.getByRole('tablist', { name: 'Settings sections' }).boundingBox()
+      const sections = await page.getByRole('navigation', { name: 'Settings sections' }).boundingBox()
       const panel = await engines.boundingBox()
-      assert.ok(tabs && panel && Math.abs(tabs.width - panel.width) < 2, 'Engine status should span the settings area')
+      assert.ok(sections && panel && Math.abs(sections.width - panel.width) < 2, 'Engine status should span the settings area')
       const main = page.getByRole('main')
       assert.equal(await main.getByText(/preview engine settings/i).count(), 0)
       assert.equal(await main.getByRole('radio').count(), 0)
@@ -156,9 +206,23 @@ const PLANS: ShotPlan[] = [
     },
   },
   {
+    ...p('/settings/exclusions?sort=excluded'),
+    async check(page) {
+      const dialog = page.getByRole('dialog', { name: 'Add exclusion rule' })
+      for (let i = 1; i <= 11; i++) {
+        await page.getByRole('button', { name: 'Add rule' }).click()
+        await dialog.getByLabel('Path pattern').fill(`generated-${i}/**`)
+        await dialog.getByLabel('Reason').fill('Build output')
+        await dialog.getByRole('button', { name: 'Add rule' }).click()
+      }
+      assert.equal(await page.getByRole('button', { name: /^Sort:/ }).innerText(), 'Sort: Newest')
+      assert.equal(await page.getByRole('table').locator('code').first().innerText(), 'generated-11/**')
+    },
+  },
+  {
     ...p('/settings/general', 'fill:Display name=Kei Ito', 'fill:Email address=kei@example.net', 'click:Save profile', 'wait:Profile saved'),
     async check(page) {
-      const settings = page.getByRole('tablist', { name: 'Settings sections' })
+      const settings = page.getByRole('navigation', { name: 'Settings sections' })
       const profile = page.getByRole('region', { name: 'Profile' })
       const tabs = await settings.boundingBox()
       const row = await profile.boundingBox()
@@ -173,7 +237,7 @@ const PLANS: ShotPlan[] = [
       await page.getByRole('button', { name: 'Continue as Kei Ito' }).click()
       await page.goto(new URL('/findings/fnd_0143', page.url()).href)
       await page.getByRole('button', { name: 'Assign', exact: true }).click()
-      await page.getByRole('menuitem', { name: 'Kei Ito (you)' }).click()
+      await page.getByRole('menuitemradio', { name: 'Kei Ito (you)' }).click()
       await page.getByRole('region', { name: 'Activity' }).getByText('Kei Ito').first().waitFor()
       await page.getByRole('complementary', { name: 'Finding properties' }).getByText('Kei Ito').waitFor()
     },
@@ -203,10 +267,10 @@ const PLANS: ShotPlan[] = [
     async check(page) {
       await page.getByRole('button', { name: 'Cancel' }).click()
       assert.equal(await page.getByLabel('Display name').inputValue(), 'Unsaved')
-      await page.getByRole('tab', { name: 'Exclusions' }).click()
+      await page.getByRole('link', { name: 'Exclusions' }).click()
       await page.getByRole('button', { name: 'Discard changes' }).click()
       await page.waitForURL('**/settings/exclusions')
-      await page.getByRole('tab', { name: 'General' }).click()
+      await page.getByRole('link', { name: 'General' }).click()
       assert.equal(await page.getByLabel('Display name').inputValue(), 'Mika Arai')
     },
   },
@@ -255,7 +319,7 @@ const PLANS: ShotPlan[] = [
       await page.getByText('Profile saved').waitFor()
       await page.goto(new URL('/findings/fnd_0143', page.url()).href)
       await page.getByRole('button', { name: 'Assign', exact: true }).click()
-      await page.getByRole('menuitem', { name: `${name} (you)` }).click()
+      await page.getByRole('menuitemradio', { name: `${name} (you)` }).click()
       const owner = page.getByRole('complementary', { name: 'Finding properties' }).getByRole('button', { name })
       await owner.waitFor()
       const rect = await owner.boundingBox()
@@ -325,9 +389,29 @@ const PLANS: ShotPlan[] = [
       const save = page.getByRole('button', { name: 'Save limits' })
       await amount.fill('800,00')
       assert.ok(await save.isDisabled(), 'A decimal comma must not multiply the amount by 100')
+      await amount.fill('1000000000000000000000')
+      assert.ok(await save.isDisabled(), 'The saved limit must still be a valid decimal amount')
       await amount.fill('1,200.50')
       await save.click()
       assert.equal(await amount.inputValue(), '1200.50')
+    },
+  },
+  {
+    ...p('/settings/budgets?repo=mobile-gateway'),
+    async check(page) {
+      const row = page.getByRole('row').filter({ hasText: 'Per scan' })
+      assert.ok(await row.getByText('Pending', { exact: true }).isVisible())
+      assert.equal(await row.getByRole('meter').count(), 0)
+    },
+  },
+  {
+    ...p('/settings/budgets?repo=web-console', 'fill:Per scan limit in US dollars=10'),
+    async check(page) {
+      const row = page.getByRole('row').filter({ hasText: 'Per scan' })
+      assert.match(await row.innerText(), /\$20\.03/)
+      const meter = row.getByRole('meter')
+      assert.equal(await meter.getAttribute('aria-valuenow'), '100')
+      assert.equal(await meter.getAttribute('aria-valuetext'), '200%')
     },
   },
 ]

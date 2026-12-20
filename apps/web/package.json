@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check": "bun scripts/check-tokens.ts && bun scripts/check-data.ts",
+    "check": "bun scripts/check-tokens.ts && bun scripts/check-data.ts && bun test scripts",
     "shots": "bun scripts/shots.ts"
   },
   "dependencies": {
