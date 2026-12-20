@@ -47,12 +47,6 @@ export function lastDays(days: number, end: string = TODAY): string[] {
   })
 }
 
-/** When the finding was last closed as fixed (its Activity), or null. */
-export function fixedAt(f: Finding): string | null {
-  const event = f.events.findLast((e) => e.axis === 'workflow' && e.to === 'closed' && e.toCloseReason === 'fixed')
-  return f.state.workflow === 'closed' && f.state.closeReason === 'fixed' ? (event?.at ?? null) : null
-}
-
 export interface NewFixedDay {
   /** YYYY-MM-DD */
   date: string
@@ -72,7 +66,16 @@ export function newVsFixed(
   return lastDays(days).map((date) => ({
     date,
     new: picked.filter((f) => f.firstSeenAt.startsWith(date)).length,
-    fixed: picked.filter((f) => fixedAt(f)?.startsWith(date)).length,
+    fixed: picked.filter((f) =>
+      f.events.some(
+        (e) =>
+          e.axis === 'workflow' &&
+          e.to === 'closed' &&
+          e.toCloseReason === 'fixed' &&
+          e.fromCloseReason !== 'fixed' &&
+          e.at.startsWith(date),
+      ),
+    ).length,
   }))
 }
 

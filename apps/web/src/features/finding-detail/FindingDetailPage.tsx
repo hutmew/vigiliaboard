@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, ChevronLeft, ChevronRight, FileCode2, FolderGit2, UserPlus, Wrench } from 'lucide-react'
 import { currentUser, engineModelLabel, repositoryById } from '@/data/base'
 import { useUsers } from '@/data/profile'
@@ -114,15 +114,15 @@ function Header({ finding: f, onClose }: { finding: Finding; onClose: () => void
   const fix = fixCta(f)
   const repo = repositoryById(f.repositoryId)
 
-  const findingHref = useFindingHref()
+  const listHref = useFindingHref()('/findings')
 
   return (
     <header className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-2">
-        <Link to={findingHref('/findings')} className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-accent-fg">
+        <Link to={listHref} className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-accent-fg">
           <ArrowLeft className="size-icon" /> Findings
         </Link>
-        <Stepper id={f.id} />
+        <Stepper key={listHref} id={f.id} />
       </div>
       <h1 className="text-xl font-heading tracking-heading">{f.title}</h1>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -166,14 +166,26 @@ const Dot = () => (
 
 function Stepper({ id }: { id: string }) {
   const [sp] = useSearchParams()
-  const query = parseQuery(sp)
-  const order = viewFindings(useFindings(), sp.has('view') ? query : { ...query, view: 'all' }).results
+  const findings = useFindings()
+  const { state } = useLocation()
+  // Edits can remove the current finding from the filter. Keep the order we opened.
+  const [order] = useState(() => {
+    const ids: string[] | undefined = state?.findingOrder
+    if (ids) {
+      const byId = new Map(findings.map((f) => [f.id, f]))
+      return ids.flatMap((id) => byId.get(id) ?? [])
+    }
+    const query = parseQuery(sp)
+    return viewFindings(findings, sp.has('view') ? query : { ...query, view: 'all' }).results
+  })
   const at = neighbours(order, id)
   if (!at) return null
+  const findingOrder = order.map((f) => f.id)
   const step = (target: Finding | undefined, label: string, icon: ReactNode) =>
     target ? (
       <Link
         to={`/findings/${target.id}?${sp}`}
+        state={{ findingOrder }}
         aria-label={label}
         title={`${label}: ${target.title}`}
         className="inline-flex size-control items-center justify-center rounded-md border border-line-strong bg-raised text-fg-muted hover:bg-selected hover:text-fg"

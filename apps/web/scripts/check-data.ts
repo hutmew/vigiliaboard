@@ -15,6 +15,7 @@ import { DETECTION_LABEL, FIX_STATUS_LABEL, SEVERITIES, WORKFLOWS } from '../src
 import type { FindingEvent } from '../src/data/types.ts'
 import { findings } from '../src/data/findings.ts'
 import { fixes } from '../src/data/fixes.ts'
+import { covers } from '../src/data/live.ts'
 import { newVsFixed } from '../src/data/metrics.ts'
 import { scans } from '../src/data/scans.ts'
 import { USAGE_DATES, usageRecords } from '../src/data/usage.ts'
@@ -84,11 +85,7 @@ for (const f of findings) {
     else if (scan.repositoryId !== f.repositoryId) fail(at, `observation ${o.id}: scan ${scan.id} is of ${scan.repositoryId}`)
     else if (scan.scope.kind === 'paths') {
       const path = o.location.path
-      // Match the file and folder rules in live.ts.
-      const covered = scan.scope.paths.some((glob) => {
-        const base = glob.replace(/\/?\*.*$/, '').replace(/\/$/, '')
-        return base === '' || path === base || path.startsWith(`${base}/`)
-      })
+      const covered = scan.scope.paths.some((glob) => covers(glob, path))
       if (!covered) fail(at, `observation ${o.id}: ${path} is outside scan ${scan.id}'s scope`)
     }
   }

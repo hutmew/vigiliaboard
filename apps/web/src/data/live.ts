@@ -107,7 +107,7 @@ function contextOf(scan: Scan, db: Db): ScanContext {
 const baseOf = (glob: string): string => glob.replace(/\/?\*.*$/, '').replace(/\/$/, '')
 
 /** A scope path covers a file when it names it or a folder above it. */
-function covers(glob: string, path: string): boolean {
+export function covers(glob: string, path: string): boolean {
   const base = baseOf(glob)
   return base === '' || path === base || path.startsWith(`${base}/`)
 }

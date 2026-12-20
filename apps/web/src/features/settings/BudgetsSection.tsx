@@ -30,17 +30,18 @@ type Draft = Record<BudgetScope, string>
 
 const toDraft = (b: Budgets): Draft => ({ scan: b.scan.toFixed(2), repository: b.repository.toFixed(2), workspace: b.workspace.toFixed(2) })
 
-const AMOUNT = /^\d+(\.\d{1,2})?$/
+const AMOUNT = /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/
 
 /** The limits the draft asks for, or why each one cannot be saved. Each limit must fit inside the next wider one. */
 function readDraft(draft: Draft): { values: Partial<Budgets>; errors: Partial<Record<BudgetScope, string>> } {
   const values: Partial<Budgets> = {}
   const errors: Partial<Record<BudgetScope, string>> = {}
   for (const s of BUDGET_SCOPES) {
-    const text = draft[s].trim().replace(/,/g, '')
-    if (!AMOUNT.test(text)) errors[s] = 'Enter an amount in US dollars, such as 25 or 25.50.'
-    else if (Number(text) === 0) errors[s] = 'Enter more than $0.'
-    else values[s] = Number(text)
+    const text = draft[s].trim()
+    const amount = AMOUNT.test(text) ? Number(text.replaceAll(',', '')) : NaN
+    if (!Number.isFinite(amount)) errors[s] = 'Enter an amount in US dollars, such as 25.50 or 1,000.00.'
+    else if (amount === 0) errors[s] = 'Enter more than $0.'
+    else values[s] = amount
   }
   BUDGET_SCOPES.slice(0, -1).forEach((s, i) => {
     const wider = BUDGET_SCOPES[i + 1]!

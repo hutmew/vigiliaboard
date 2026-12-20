@@ -62,18 +62,26 @@ function useWorkspacePages() {
   return { pages, findingsTo, queue, owner }
 }
 
+function readDemoLogout() {
+  try {
+    return sessionStorage.getItem(LOGGED_OUT) === 'true'
+  } catch {
+    return false
+  }
+}
+
 export function AppShell() {
   const profile = useProfile()
-  const [loggedOut, setLoggedOut] = useState(() => sessionStorage.getItem(LOGGED_OUT) === 'true')
+  const [loggedOut, setLoggedOut] = useState(readDemoLogout)
 
-  function logOut() {
-    sessionStorage.setItem(LOGGED_OUT, 'true')
-    setLoggedOut(true)
-  }
-
-  function resume() {
-    sessionStorage.removeItem(LOGGED_OUT)
-    setLoggedOut(false)
+  function changeDemoLogout(next: boolean) {
+    setLoggedOut(next)
+    try {
+      if (next) sessionStorage.setItem(LOGGED_OUT, 'true')
+      else sessionStorage.removeItem(LOGGED_OUT)
+    } catch {
+      // With tab storage blocked the demo session lasts until the next reload.
+    }
   }
 
   return (
@@ -87,12 +95,12 @@ export function AppShell() {
               <p className="mt-1 text-sm text-fg-muted">Acme workspace</p>
               <p className="mt-1 text-sm wrap-anywhere text-fg-subtle">{profile.email}</p>
             </div>
-            <Button kind="primary" className="w-full" onClick={resume}>
+            <Button kind="primary" className="w-full" onClick={() => changeDemoLogout(false)}>
               <span className="truncate">Continue as {profile.name}</span>
             </Button>
           </div>
         </main>
-      ) : <Workspace onLogOut={logOut} />}
+      ) : <Workspace onLogOut={() => changeDemoLogout(true)} />}
     </ThemeProvider>
   )
 }

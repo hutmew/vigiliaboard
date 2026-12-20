@@ -274,7 +274,7 @@ const recent: Scan[] = [
   }),
   scan({
     id: 'scn_1200', name: 'Push to main', repo: 'web-console', commit: 'c81e5f0', method: 'continuous',
-    paths: ['src/features/projects/**', 'src/lib/markdown.ts'], engine: 'antigravity', model: 'demo-plus', effort: 'high',
+    paths: ['src/features/projects/**', 'src/lib/markdown.ts', 'src/features/auth/useReturnTo.ts'], engine: 'antigravity', model: 'demo-plus', effort: 'high',
     by: commit('c81e5f0'), status: 'completed', queuedAt: '2026-12-02T09:43:30Z', durationSec: 846,
     findings: 3, candidates: 5, cost: null, files: [38, 38],
     extra: { warnings: ['Cost is not reported by this engine. Estimate pending.'] },
@@ -367,7 +367,7 @@ const recent: Scan[] = [
   }),
   scan({
     id: 'scn_1189', name: 'CI and deploy pipelines', repo: 'infra', commit: '20fa6c3', method: 'repository',
-    paths: ['.github/workflows/**', 'deploy/**'], engine: 'antigravity', model: 'demo-plus', effort: 'high', by: tomas,
+    paths: ['.github/workflows/**', 'deploy/**', 'terraform/bootstrap/state.tf'], engine: 'antigravity', model: 'demo-plus', effort: 'high', by: tomas,
     status: 'completed', queuedAt: '2026-11-27T10:15:00Z', durationSec: 655, findings: 3, candidates: 4, cost: 2.4, files: [31, 31],
   }),
   scan({

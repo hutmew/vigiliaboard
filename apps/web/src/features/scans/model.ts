@@ -129,7 +129,7 @@ export interface ScansParams {
   setMethod: (method: MethodView) => void
   setSort: (sort: Sort) => void
   toggleFacet: (key: FacetKey, value: string) => void
-  /** Lists the running and queued scans only. */
+  /** Shows all running and queued scans in the current repository scope. */
   showActive: () => void
   /** Clears every facet, keeps the search and the scan type. */
   clearFilters: () => void
@@ -141,6 +141,7 @@ export interface ScansParams {
 
 export function scansParams(query: ScansQuery, update: (patch: ParamPatch) => void): ScansParams {
   const noFacets = perFacet<null>(() => null)
+  const cleared = { ...noFacets, q: null, method: null, page: null }
   return {
     setSearch: (q) => update({ q, page: null }),
     setMethod: (method) => update({ method: method === 'all' ? null : method, page: null }),
@@ -150,9 +151,9 @@ export function scansParams(query: ScansQuery, update: (patch: ParamPatch) => vo
       const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
       update({ [key]: next.join(','), page: null })
     },
-    showActive: () => update({ ...noFacets, status: 'running,queued', page: null }),
+    showActive: () => update({ ...cleared, status: 'running,queued' }),
     clearFilters: () => update({ ...noFacets, page: null }),
-    clearAll: () => update({ ...noFacets, q: null, method: null, page: null }),
+    clearAll: () => update(cleared),
     setPage: (page) => update({ page: page === 1 ? null : String(page) }),
     setRows: (rows) => update({ rows: rows === 10 ? null : String(rows), page: null }),
   }

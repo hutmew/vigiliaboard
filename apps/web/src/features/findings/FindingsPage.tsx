@@ -22,6 +22,8 @@ import { FACET_LIST, ORDER_OPTIONS, activeFilterCount, findingsParams, parseQuer
 import { SeverityStatusMatrix } from './SeverityStatusMatrix'
 import './findings.css'
 
+type DetailLink = { to: string; state: { findingOrder: string[] } }
+
 export function FindingsPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
@@ -36,7 +38,8 @@ export function FindingsPage() {
   const order = ORDER_OPTIONS.find((o) => o.value === query.order)!
   const search = new URLSearchParams(sp)
   search.set('view', query.view)
-  const detailHref = (id: string) => `/findings/${id}?${search}`
+  const findingOrder = view.results.map((f) => f.id)
+  const detailLink = (id: string): DetailLink => ({ to: `/findings/${id}?${search}`, state: { findingOrder } })
 
   return (
     <div className="findings-list flex flex-col gap-section">
@@ -94,7 +97,7 @@ export function FindingsPage() {
         <TableCard label="Findings table">
           <Table columns={COLUMNS} className="findings-table">
             {view.pageItems.map((f) => (
-              <FindingRow key={f.id} finding={f} to={detailHref(f.id)} onPreview={() => setPreviewId(f.id)} />
+              <FindingRow key={f.id} finding={f} link={detailLink(f.id)} onPreview={() => setPreviewId(f.id)} />
             ))}
           </Table>
           <Pagination
@@ -111,7 +114,7 @@ export function FindingsPage() {
       {preview && (
         <FindingPreview
           finding={preview}
-          to={detailHref(preview.id)}
+          link={detailLink(preview.id)}
           results={view.results}
           onPick={setPreviewId}
           onClose={() => setPreviewId(null)}
@@ -152,7 +155,7 @@ function Owner({ finding }: { finding: Finding }) {
   )
 }
 
-function FindingRow({ finding: f, to, onPreview }: { finding: Finding; to: string; onPreview: () => void }) {
+function FindingRow({ finding: f, link, onPreview }: { finding: Finding; link: DetailLink; onPreview: () => void }) {
   const repo = repositoryById(f.repositoryId)
   const lead = f.observations.find((o) => o.id === f.representativeObservationId) ?? f.observations[0]
   const models = [...new Set(f.observations.map((o) => engineModelLabel(o.engine, o.model)))]
@@ -163,7 +166,7 @@ function FindingRow({ finding: f, to, onPreview }: { finding: Finding; to: strin
         <SeverityBadge severity={f.severity.level} />
       </Cell>
       <Cell>
-        <Link to={to} className="font-strong text-fg after:absolute after:inset-0 group-hover:text-accent-fg">
+        <Link {...link} className="font-strong text-fg after:absolute after:inset-0 group-hover:text-accent-fg">
           {f.title}
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-fg-subtle">
@@ -197,9 +200,9 @@ function FindingRow({ finding: f, to, onPreview }: { finding: Finding; to: strin
   )
 }
 
-function FindingPreview({ finding: f, to, results, onPick, onClose }: {
+function FindingPreview({ finding: f, link, results, onPick, onClose }: {
   finding: Finding
-  to: string
+  link: DetailLink
   results: readonly Finding[]
   onPick: (id: string) => void
   onClose: () => void
@@ -224,7 +227,7 @@ function FindingPreview({ finding: f, to, results, onPick, onClose }: {
       footer={
         <>
           <FixAction finding={f} />
-          <ButtonLink kind={f.state.fixStatus === 'proposed' ? 'secondary' : 'primary'} to={to}>Open finding <ArrowUpRight className="size-icon" /></ButtonLink>
+          <ButtonLink kind={f.state.fixStatus === 'proposed' ? 'secondary' : 'primary'} {...link}>Open finding <ArrowUpRight className="size-icon" /></ButtonLink>
         </>
       }
     >
