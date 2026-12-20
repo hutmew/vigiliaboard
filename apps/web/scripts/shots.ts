@@ -84,6 +84,20 @@ const PLANS: ShotPlan[] = [
       await page.keyboard.press('Escape')
       await menu.waitFor({ state: 'hidden' })
       await assertFocused(sort)
+      const panel = page.getByRole('dialog', { name: 'Filters' })
+      for (const key of ['Escape', 'Tab']) {
+        await filters.press('Enter')
+        await panel.getByRole('checkbox', { name: /Critical/ }).press('Space')
+        const clear = panel.getByRole('button', { name: 'Clear all' })
+        await clear.and(page.locator(':enabled')).waitFor()
+        await clear.press('Enter')
+        await clear.and(page.locator(':disabled')).waitFor()
+        await assertFocused(panel.getByRole('button', { name: 'Done' }))
+        await page.keyboard.press(key)
+        await panel.waitFor({ state: 'hidden' })
+        if (key === 'Escape') await assertFocused(filters)
+        else await assertFocused(page.locator('main a[href*="/findings/fnd_"]').first())
+      }
     },
   },
   {
