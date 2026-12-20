@@ -9,11 +9,13 @@
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { engineById, repositoryById, userById } from '../src/data/base.ts'
+import { apply } from '../src/data/actions.ts'
+import { currentUser, engineById, repositoryById, userById } from '../src/data/base.ts'
 import { DETECTION_LABEL, FIX_STATUS_LABEL, SEVERITIES, WORKFLOWS } from '../src/data/display.ts'
 import type { FindingEvent } from '../src/data/types.ts'
 import { findings } from '../src/data/findings.ts'
 import { fixes } from '../src/data/fixes.ts'
+import { newVsFixed } from '../src/data/metrics.ts'
 import { scans } from '../src/data/scans.ts'
 import { USAGE_DATES, usageRecords } from '../src/data/usage.ts'
 
@@ -80,6 +82,15 @@ for (const f of findings) {
     if (!engineById(o.engine)) fail(at, `observation ${o.id}: unknown engine ${o.engine}`)
     if (!scan) fail(at, `observation ${o.id}: unknown scan ${o.scanId}`)
     else if (scan.repositoryId !== f.repositoryId) fail(at, `observation ${o.id}: scan ${scan.id} is of ${scan.repositoryId}`)
+    else if (scan.scope.kind === 'paths') {
+      const path = o.location.path
+      // Match the file and folder rules in live.ts.
+      const covered = scan.scope.paths.some((glob) => {
+        const base = glob.replace(/\/?\*.*$/, '').replace(/\/$/, '')
+        return base === '' || path === base || path.startsWith(`${base}/`)
+      })
+      if (!covered) fail(at, `observation ${o.id}: ${path} is outside scan ${scan.id}'s scope`)
+    }
   }
   unique(`${at} events`, f.events.map((e) => e.id))
   // Activity reads from/to as values of the axis, so seeds must encode them the way the reducer in actions.ts does.
@@ -90,7 +101,6 @@ for (const f of findings) {
     if (e.axis === 'workflow' && e.from === 'closed' && !e.fromCloseReason) fail(at, `event ${e.id}: reopens without fromCloseReason`)
   }
   const lastWorkflow = f.events.findLast((e) => e.axis === 'workflow')
-  // fixedAt() (New vs Fixed) dates a fix by its closing event.
   if (f.state.workflow === 'closed' && (lastWorkflow?.to !== 'closed' || lastWorkflow.toCloseReason !== f.state.closeReason)) {
     fail(at, `closed as ${f.state.closeReason}, but its last workflow event is ${lastWorkflow ? `${lastWorkflow.to} ${lastWorkflow.toCloseReason ?? ''}` : 'missing'}`)
   }
@@ -173,6 +183,29 @@ for (const repo of new Set(scans.map((s) => s.repositoryId))) {
   const listed = scans.filter((s) => s.repositoryId === repo && s.status !== 'queued' && window.has(s.queuedAt.slice(0, 10))).length
   const counted = usageRecords.filter((r) => r.repositoryId === repo).reduce((n, r) => n + r.scans, 0)
   if (listed !== counted) fail(`usage ${repo}`, `counts ${counted} scans, the Scans list has ${listed} in the same days`)
+}
+
+// New vs Fixed counts a finding once per day it enters Fixed, even after a reopen.
+{
+  const findingIds = ['fnd_0150']
+  const sample = findings.filter((f) => f.id === 'fnd_0150' || f.id === 'fnd_0149')
+  const original = newVsFixed(sample, 30).find((d) => d.date === '2026-11-24')
+  if (original?.fixed !== 1) fail('New vs Fixed', `expected 1 fix on Nov 24 after reopening, got ${original?.fixed}`)
+
+  const close = { type: 'close', findingIds, reason: 'fixed', note: 'Fixed again' } as const
+  const ctx = { actor: currentUser, at: '2026-12-02T10:00:00Z' }
+  const edited = apply({ findings: sample, fixes, scans }, { ...close, findingIds: ['fnd_0149'], note: 'Updated note' }, ctx)
+  const today = newVsFixed(edited.findings, 1)[0]
+  if (today?.fixed !== 0) fail('New vs Fixed', `expected 0 fixes for a note edit, got ${today?.fixed}`)
+
+  const fixed = apply(edited, close, ctx)
+  const open = apply(fixed, { type: 'setWorkflow', findingIds, workflow: 'triaged' }, ctx)
+  const refixed = apply(open, close, ctx)
+  const daily = newVsFixed(refixed.findings, 30)
+  for (const date of ['2026-11-24', '2026-11-28', '2026-12-02']) {
+    const count = daily.find((d) => d.date === date)?.fixed
+    if (count !== 1) fail('New vs Fixed', `expected 1 fix on ${date} after re-fixing twice, got ${count}`)
+  }
 }
 
 if (problems.length > 0) {

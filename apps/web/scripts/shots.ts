@@ -264,6 +264,64 @@ const PLANS: ShotPlan[] = [
   },
   p('/findings/fnd_0142', 'click:Raw finding data', 'wait:schemaVersion'),
   p('/findings/fnd_0142', 'click:Technical analysis', 'wait:Review checklist'),
+  {
+    ...p('/'),
+    async check(page) {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'sessionStorage', {
+          get() { throw new DOMException('Storage blocked', 'SecurityError') },
+        })
+      })
+      await page.reload({ waitUntil: 'networkidle' })
+      const menu = page.getByRole('button', { name: 'Account menu for Mika Arai' })
+      assert.ok(await menu.isVisible(), 'The workspace should open without session storage')
+      await menu.click()
+      await page.getByRole('button', { name: 'Log out' }).click()
+      await page.getByRole('button', { name: 'Continue as Mika Arai' }).click()
+      await menu.waitFor()
+    },
+  },
+  {
+    ...p('/findings?status=new'),
+    async check(page) {
+      await page.locator('main a[href*="/findings/fnd_"]').first().click()
+      const next = page.getByRole('link', { name: 'Next finding' })
+      const destination = await next.getAttribute('href')
+      assert.ok(destination)
+      const first = page.url()
+      const triage = page.getByRole('button', { name: 'Triage', exact: true })
+      await triage.click()
+      await triage.waitFor({ state: 'hidden' })
+      assert.ok(await next.isVisible(), 'Triage should keep the next finding available')
+      await next.click()
+      await page.waitForURL(new URL(destination, first).href)
+      await page.getByRole('link', { name: 'Previous finding' }).click()
+      await page.waitForURL(first)
+      await next.waitFor()
+    },
+  },
+  {
+    ...p('/scans?method=continuous&q=nonmatching', 'click:1 running, 1 queued'),
+    async check(page) {
+      const params = new URL(page.url()).searchParams
+      assert.equal(params.get('status'), 'running,queued')
+      assert.equal(params.has('method'), false)
+      assert.equal(params.has('q'), false)
+      assert.equal(await page.locator('main a[href*="/scans/scn_"]').count(), 2)
+    },
+  },
+  {
+    ...p('/settings/budgets'),
+    async check(page) {
+      const amount = page.getByLabel('Workspace, monthly limit in US dollars')
+      const save = page.getByRole('button', { name: 'Save limits' })
+      await amount.fill('800,00')
+      assert.ok(await save.isDisabled(), 'A decimal comma must not multiply the amount by 100')
+      await amount.fill('1,200.50')
+      await save.click()
+      assert.equal(await amount.inputValue(), '1200.50')
+    },
+  },
 ]
 
 process.exit(report(await shoot('all', PLANS)))
