@@ -99,7 +99,7 @@
 }
 @container (max-width: 1020px) {
   .priority-grid { grid-template-columns: 80px 1fr 148px 115px 44px 16px; }
-  .priority-owner > span:last-child { display: none; }
+  .priority-owner > span:last-child { @apply sr-only; }
 }
 @container (max-width: 790px) {
   .priority-grid {

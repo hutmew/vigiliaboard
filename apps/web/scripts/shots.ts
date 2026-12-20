@@ -7,6 +7,7 @@
  * Usage: bun run shots
  */
 import assert from 'node:assert/strict'
+import type { Locator } from 'playwright'
 import { report, shoot, type ShotPlan } from './shoot.ts'
 
 const p = (path: string, ...actions: string[]): ShotPlan => ({
@@ -35,6 +36,10 @@ const p = (path: string, ...actions: string[]): ShotPlan => ({
   },
 })
 
+async function assertFocused(control: Locator) {
+  assert.ok(await control.evaluate((el) => el === document.activeElement), `Expected focus on ${control}`)
+}
+
 const account = 'click:Account menu for Mika Arai'
 const PLANS: ShotPlan[] = [
   p('/'),
@@ -45,42 +50,37 @@ const PLANS: ShotPlan[] = [
   {
     ...p('/findings'),
     async check(page) {
-      const open = page.getByRole('radio', { name: /^Open/ })
-      const all = page.getByRole('radio', { name: /^All/ })
+      const open = page.getByRole('radio', { name: /^Open/, checked: true })
       await open.press('Tab')
-      assert.ok(await page.getByRole('searchbox').evaluate((el) => el === document.activeElement))
+      await assertFocused(page.getByRole('searchbox'))
       await page.keyboard.press('Shift+Tab')
       await page.keyboard.press('ArrowLeft')
-      await page.getByRole('radio', { name: /^All/, checked: true }).waitFor({ timeout: 5000 })
-      assert.ok(await all.evaluate((el) => el === document.activeElement))
+      await assertFocused(page.getByRole('radio', { name: /^All/, checked: true }))
       await page.keyboard.press('ArrowDown')
-      await page.getByRole('radio', { name: /^Open/, checked: true }).waitFor({ timeout: 5000 })
-      assert.ok(await open.evaluate((el) => el === document.activeElement))
+      await assertFocused(open)
     },
   },
   {
     ...p('/findings', 'click:Filters', 'press:Tab', 'press:Escape'),
     async check(page) {
       const filters = page.getByRole('button', { name: 'Filters' })
-      assert.ok(await filters.evaluate((el) => el === document.activeElement))
+      await assertFocused(filters)
       await filters.press('Enter')
       await page.getByRole('button', { name: 'Done' }).press('Enter')
-      assert.ok(await filters.evaluate((el) => el === document.activeElement))
+      await assertFocused(filters)
       await filters.press('Enter')
       const search = page.getByRole('searchbox')
       await search.click()
-      assert.ok(await search.evaluate((el) => el === document.activeElement))
+      await assertFocused(search)
       assert.equal(await filters.getAttribute('aria-expanded'), 'false')
     },
   },
   {
     ...p('/findings', 'click:Severity'),
     async check(page) {
-      const selected = page.getByRole('menuitemradio', { name: 'Severity', checked: true })
-      const next = page.getByRole('menuitemradio', { name: 'Newest first', checked: false })
-      assert.ok(await selected.evaluate((el) => el === document.activeElement))
+      await assertFocused(page.getByRole('menuitemradio', { name: 'Severity', checked: true }))
       await page.keyboard.press('ArrowDown')
-      assert.ok(await next.evaluate((el) => el === document.activeElement))
+      await assertFocused(page.getByRole('menuitemradio', { name: 'Newest first', checked: false }))
       await page.keyboard.press('Enter')
       await page.getByRole('button', { name: 'Newest first' }).waitFor()
     },
@@ -131,10 +131,11 @@ const PLANS: ShotPlan[] = [
       assert.ok(await page.getByRole('button', { name: 'Switch to light mode' }).isVisible())
       await general.press('Tab')
       await page.keyboard.press('Enter')
-      await page.waitForURL('**/settings/exclusions?repo=payments-api')
+      await page.getByRole('searchbox', { name: 'Search exclusion rules' }).waitFor()
+      assert.equal(new URL(page.url()).searchParams.get('repo'), 'payments-api')
       const exclusions = sections.getByRole('link', { name: 'Exclusions' })
       assert.equal(await exclusions.getAttribute('aria-current'), 'page')
-      assert.ok(await exclusions.evaluate((el) => el === document.activeElement))
+      await assertFocused(exclusions)
     },
   },
   {
@@ -179,7 +180,7 @@ const PLANS: ShotPlan[] = [
     async check(page) {
       const trigger = page.getByRole('button', { name: 'Account menu for Mika Arai' })
       assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
-      assert.ok(await trigger.evaluate((button) => document.activeElement === button))
+      await assertFocused(trigger)
       assert.equal(await page.getByRole('link', { name: 'Settings' }).count(), 0)
       assert.equal(await page.getByRole('button', { name: 'Log out' }).count(), 0)
       assert.equal(await page.getByText('Acme workspace').filter({ visible: true }).count(), 0)
@@ -224,9 +225,9 @@ const PLANS: ShotPlan[] = [
     async check(page) {
       const settings = page.getByRole('navigation', { name: 'Settings sections' })
       const profile = page.getByRole('region', { name: 'Profile' })
-      const tabs = await settings.boundingBox()
+      const sections = await settings.boundingBox()
       const row = await profile.boundingBox()
-      assert.ok(tabs && row && row.width >= tabs.width * 0.9, 'Profile should use the settings width')
+      assert.ok(sections && row && row.width >= sections.width * 0.9, 'Profile should use the settings width')
       await page.reload()
       const trigger = page.getByRole('button', { name: 'Account menu for Kei Ito' })
       await trigger.waitFor()
@@ -391,6 +392,8 @@ const PLANS: ShotPlan[] = [
       assert.ok(await save.isDisabled(), 'A decimal comma must not multiply the amount by 100')
       await amount.fill('1000000000000000000000')
       assert.ok(await save.isDisabled(), 'The saved limit must still be a valid decimal amount')
+      await amount.fill('100000000000000.09')
+      assert.ok(await save.isDisabled(), 'The saved amount must match the displayed amount to the cent')
       await amount.fill('1,200.50')
       await save.click()
       assert.equal(await amount.inputValue(), '1200.50')

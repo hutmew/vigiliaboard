@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { KeyboardEvent } from 'react'
 import { Search } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
@@ -50,14 +50,25 @@ export function Segmented<V extends string>({
   value: V
   onChange: (value: V) => void
 }) {
+  function move(e: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown'
+    if (!forward && e.key !== 'ArrowLeft' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const next = (index + (forward ? 1 : -1) + options.length) % options.length
+    e.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+    onChange(options[next]!.value)
+  }
+
   return (
     <div role="radiogroup" aria-label={label} className="inline-flex min-h-control max-w-full flex-wrap items-center rounded-md border border-line bg-canvas p-0.5">
-      {options.map((o) => (
+      {options.map((o, index) => (
         <button
           key={o.value}
           type="button"
           role="radio"
           aria-checked={value === o.value}
+          tabIndex={value === o.value ? 0 : -1}
+          onKeyDown={(e) => move(e, index)}
           onClick={() => onChange(o.value)}
           className={cn(
             'inline-flex min-h-7 items-center gap-1.5 rounded-sm px-2.5 text-sm',
@@ -66,41 +77,6 @@ export function Segmented<V extends string>({
         >
           {o.label}
           {o.count !== undefined && <span className="text-xs text-fg-subtle tnum">{o.count}</span>}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-/** Underlined tabs. Render the selected tab's content below it yourself. */
-export function Tabs<V extends string>({
-  label,
-  tabs,
-  value,
-  onChange,
-}: {
-  label: string
-  tabs: readonly (Option<V> & { suffix?: ReactNode })[]
-  value: V
-  onChange: (value: V) => void
-}) {
-  return (
-    <div role="tablist" aria-label={label} className="flex flex-wrap gap-x-3 border-b border-line sm:gap-x-5">
-      {tabs.map((t) => (
-        <button
-          key={t.value}
-          type="button"
-          role="tab"
-          aria-selected={value === t.value}
-          onClick={() => onChange(t.value)}
-          className={cn(
-            '-mb-px inline-flex h-control items-center gap-1.5 border-b-2 px-0.5 text-sm',
-            value === t.value ? 'border-accent font-strong text-fg' : 'border-transparent font-medium text-fg-muted hover:text-fg',
-          )}
-        >
-          {t.label}
-          {t.suffix}
-          {t.count !== undefined && <span className="text-xs text-fg-subtle tnum">{t.count}</span>}
         </button>
       ))}
     </div>

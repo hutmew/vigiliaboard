@@ -21,7 +21,7 @@ Log out は現在のタブだけでログアウトを再現します。[認証�
 
 ## 個人の設定とワークスペースの設定
 
-設定は [General](ui/settings.png)、Exclusions、Budgets、[Engines](ui/engines.png) の順です。全タブで表示領域の左右を揃えました。General は見出しと説明を左、操作欄を右に配置し、[スマホ](ui/settings-mobile.png)では説明の下に操作欄を置きます。
+設定は [General](ui/settings.png)、Exclusions、Budgets、[Engines](ui/engines.png) の順です。各項目は固有の URL を持つリンクです。Tab キーで移動し、Enter キーで開けます。どのページでも表示領域の左右を揃えました。General は見出しと説明を左、操作欄を右に配置し、[スマホ](ui/settings-mobile.png)では説明の下に操作欄を置きます。
 
 General では、このブラウザに保存する個人設定を変更できます。
 
@@ -47,6 +47,8 @@ New vs fixed では、初めて報告された指摘と Fixed に変わった指
 ## 一覧を離れずに判断する
 
 重要度と状態の集計表は Breakdown から開けます。[IBM Carbon のデータテーブル指針](https://carbondesignsystem.com/components/data-table/usage/) を参考に、検索・並べ替え・絞り込みを表の直前にまとめました。
+
+表示対象を切り替えるラジオボタンでは、Tab キーで選択中の項目に移り、矢印キーで選択を変えられます。Filters を Escape キーや Done で閉じると、フォーカスは Filters ボタンに戻ります。
 
 一覧の行を押すと詳細へ移動します。詳細の前後ボタンでは、状態を変更しても詳細を開いたときの順番で指摘を読み進められます。一覧に戻ると、元の検索語、並び順、担当者、対象リポジトリを維持したまま、変更後の状態に合わせて結果を更新します。
 

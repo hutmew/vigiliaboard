@@ -28,13 +28,15 @@ export function MoneyInput({ label, error, ...input }: Omit<ComponentProps<'inpu
 /** How much of a limit is used: a thin bar that turns warning at `alertAt` and danger at the limit. */
 export function Meter({ ratio, alertAt, label }: { ratio: number; alertAt: number; label: string }) {
   const tone = ratio >= 1 ? 'bg-danger' : ratio >= alertAt ? 'bg-warning' : 'bg-accent'
+  const percent = Math.round(ratio * 100)
   return (
     <span
       role="meter"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.round(ratio * 100)}
+      aria-valuenow={Math.min(100, percent)}
+      aria-valuetext={`${percent}%`}
       className="block h-1.5 w-full overflow-hidden rounded-pill bg-line"
     >
       <span className={cn('block h-full rounded-pill', tone)} style={{ width: `${Math.min(1, ratio) * 100}%` }} />

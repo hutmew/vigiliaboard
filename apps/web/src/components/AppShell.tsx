@@ -165,7 +165,7 @@ function Workspace({ onLogOut }: { onLogOut: () => void }) {
             <ThemeToggle />
           </div>
         </header>
-        <main key={pathname} className="min-w-0 flex-1 px-page-x py-page-y">
+        <main key={pathname.startsWith('/settings/') ? '/settings' : pathname} className="min-w-0 flex-1 px-page-x py-page-y">
           <Outlet context={setDraft} />
         </main>
       </div>

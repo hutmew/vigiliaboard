@@ -85,20 +85,20 @@
     gap: 12px;
   }
 
-  .settings-page [role="tablist"] {
+  .settings-sections {
     flex-wrap: nowrap;
     justify-content: space-between;
     gap: 0;
   }
 
-  .settings-page [role="tab"] {
+  .settings-sections a {
     padding-inline: 0;
     gap: 3px;
   }
 }
 
 @container (max-width: 311px) {
-  .settings-page [role="tab"] {
+  .settings-sections a {
     font-size: var(--ag-text-xs);
   }
 }

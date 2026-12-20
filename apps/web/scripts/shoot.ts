@@ -8,10 +8,10 @@
  *   bun scripts/shoot.ts usage /usage
  *   bun scripts/shoot.ts settings /settings "click:Dark" /settings/engines
  *
- * <key> names this run (lowercase letters, digits, dashes). Each key builds
- * into its own folder (scratchpad/dist-<key>) and serves it on its own free
- * port, so several keys can run at once. Images go to scratchpad/shots2/<key>/,
- * which is emptied first, named NN-<slug>.png in argument order.
+ * Output defaults to vigiliaboard-ui/ in the system temporary directory.
+ * Set VIGILIABOARD_SCRATCH to choose another root. Each key (lowercase
+ * letters, digits, dashes) builds in dist-<key>/ and gets its own free port.
+ * The run empties shots2/<key>/ and writes NN-<slug>.png in argument order.
  *
  * A path starts with "/". The actions after it run in order, after the page
  * loads and before its screenshot. Quote an action that has spaces.
@@ -30,7 +30,6 @@
  * Exits 1 when a page logs a console error, throws, has a failed request or
  * an HTTP status of 400 or more, or when an action fails. The images are
  * still written, so you can look at what went wrong.
- * Env: VIGILIABOARD_SCRATCH overrides the scratchpad folder.
  */
 import { spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
@@ -103,8 +102,12 @@ export async function shoot(key: string, plans: readonly ShotPlan[]): Promise<Sh
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       if (overflow > 0) errors.push(`Page extends ${overflow}px beyond the viewport`)
       if (!modal) await page.evaluate(() => window.scrollTo(0, 0))
-      await page.screenshot({ path: out, fullPage: !modal, animations: 'disabled' }).catch((e: Error) => errors.push(`screenshot: ${e.message}`))
-      written.push(out)
+      try {
+        await page.screenshot({ path: out, fullPage: !modal, animations: 'disabled' })
+        written.push(out)
+      } catch (error) {
+        errors.push(`screenshot: ${error instanceof Error ? error.message : String(error)}`)
+      }
       failures.push(...errors.map((e) => `${file}: ${e}`))
       console.log(`${errors.length ? 'FAIL' : 'ok  '} ${file}  ${[plan.path, ...plan.actions].join('  ')}`)
       await page.close()

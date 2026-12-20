@@ -50,13 +50,18 @@ export function FiltersButton<K extends string>({
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
   const close = useCallback(() => setOpen(false), [])
-  useDismiss(ref, open, close)
+  const finish = useCallback(() => {
+    close()
+    trigger.current?.focus()
+  }, [close])
+  useDismiss(ref, open, close, finish)
   const active = selectedCount(facets, selected)
 
   return (
     <div ref={ref} className="relative">
-      <Button aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)} className={cn(open && 'bg-selected')}>
+      <Button ref={trigger} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)} className={cn(open && 'bg-selected')}>
         <SlidersHorizontal className="size-icon" />
         Filters
         {active > 0 && <CountBadge accent>{active}</CountBadge>}
@@ -102,7 +107,7 @@ export function FiltersButton<K extends string>({
               <Button kind="quiet" onClick={onClear} disabled={active === 0}>
                 Clear all
               </Button>
-              <Button kind="primary" onClick={close}>
+              <Button kind="primary" onClick={finish}>
                 Done
               </Button>
             </div>

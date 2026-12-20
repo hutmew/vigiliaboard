@@ -17,7 +17,7 @@ import { useUnsavedSettings } from '@/lib/unsaved'
 import { useAppHref } from '@/lib/url'
 import { saveBudgets, useSettings, type BudgetScope, type Budgets } from '@/data/settings'
 import { ALERT_RATIO, BUDGET, BUDGET_SCOPES, capabilityOf } from './data'
-import { Meter, MoneyInput } from './parts'
+import { countLabel, Meter, MoneyInput } from './parts'
 
 /** The first day of the mock month, "2026-12-01". */
 const MONTH_START = `${TODAY.slice(0, 8)}01`
@@ -38,10 +38,18 @@ function readDraft(draft: Draft): { values: Partial<Budgets>; errors: Partial<Re
   const errors: Partial<Record<BudgetScope, string>> = {}
   for (const s of BUDGET_SCOPES) {
     const text = draft[s].trim()
-    const amount = AMOUNT.test(text) ? Number(text.replaceAll(',', '')) : NaN
-    if (!Number.isFinite(amount)) errors[s] = 'Enter an amount in US dollars, such as 25.50 or 1,000.00.'
-    else if (amount === 0) errors[s] = 'Enter more than $0.'
-    else values[s] = amount
+    if (!AMOUNT.test(text)) {
+      errors[s] = 'Enter an amount in US dollars, such as 25.50 or 1,000.00.'
+      continue
+    }
+    const decimal = text.replaceAll(',', '').replace(/^0+(?=\d)/, '')
+    const [dollars, cents = ''] = decimal.split('.')
+    const expected = `${dollars}.${cents.padEnd(2, '0')}`
+    const amount = Number(decimal)
+    if (amount === 0) errors[s] = 'Enter more than $0.'
+    else if (amount.toFixed(2) !== expected || formatUsd(amount).replace(/[$,]/g, '') !== expected) {
+      errors[s] = 'Enter a smaller amount that can be saved exactly.'
+    } else values[s] = amount
   }
   BUDGET_SCOPES.slice(0, -1).forEach((s, i) => {
     const wider = BUDGET_SCOPES[i + 1]!
@@ -64,8 +72,9 @@ interface Spend {
 function useSpend(scope: string | null): Record<BudgetScope, Spend | null> {
   const href = useAppHref()
   const month = usageRecords.filter((r) => r.date >= MONTH_START)
-  const largest = inScope(useScans(), scope)
-    .filter((s) => s.queuedAt >= MONTH_START && s.costUsd !== null)
+  const scans = inScope(useScans(), scope).filter((s) => s.queuedAt >= MONTH_START)
+  const largest = scans
+    .filter((s) => s.costUsd !== null)
     .sort((a, b) => (b.costUsd ?? 0) - (a.costUsd ?? 0))[0]
   const top = scope ? null : usageBy(month, 'repository')[0]
   const scopedName = scope ? (repositoryById(scope)?.fullName ?? scope) : null
@@ -84,7 +93,9 @@ function useSpend(scope: string | null): Record<BudgetScope, Spend | null> {
             </>
           ),
         }
-      : null,
+      : scans.length > 0
+        ? { cost: { usd: 0, pending: scans.length }, subject: countLabel(scans.length, 'scan') }
+        : null,
     repository: scopedName
       ? { cost: usageTotals(inScope(month, scope)).cost, subject: scopedName }
       : top

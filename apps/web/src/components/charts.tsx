@@ -275,7 +275,11 @@ export function HBarChart({
                   onFocus={() => setHover(i)}
                   onBlur={() => setHover(null)}
                   onClick={onSelect && (() => onSelect(d.key))}
-                  onKeyDown={onSelect && ((e) => e.key === 'Enter' && onSelect(d.key))}
+                  onKeyDown={onSelect && ((e) => {
+                    if (e.key !== 'Enter' && e.key !== ' ') return
+                    e.preventDefault()
+                    onSelect(d.key)
+                  })}
                 />
               </g>
             )

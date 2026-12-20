@@ -53,7 +53,7 @@ export function DropdownMenu({
       if (ref.current && !ref.current.contains(e.target as Node)) close()
     }
     document.addEventListener('pointerdown', onPointer)
-    menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled)')?.focus()
+    menuRef.current?.querySelector<HTMLButtonElement>('button:enabled')?.focus()
     return () => document.removeEventListener('pointerdown', onPointer)
   }, [open, close])
 
@@ -86,7 +86,7 @@ export function DropdownMenu({
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
     e.preventDefault()
-    const enabled = [...(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)') ?? [])]
+    const enabled = [...(menuRef.current?.querySelectorAll<HTMLElement>('button:enabled') ?? [])]
     const at = enabled.indexOf(document.activeElement as HTMLElement)
     enabled.at((at + (e.key === 'ArrowDown' ? 1 : -1)) % enabled.length)?.focus()
   }
@@ -127,7 +127,8 @@ export function DropdownMenu({
               <button
                 key={entry.avatar?.id ?? entry.label}
                 type="button"
-                role="menuitem"
+                role={entry.checked === undefined ? 'menuitem' : 'menuitemradio'}
+                aria-checked={entry.checked}
                 disabled={entry.disabled}
                 onClick={() => {
                   close()

@@ -85,7 +85,7 @@ export function check(d: Draft): { input: NewScanInput } | { problem: string } {
   const engine = engineById(d.engine)
   const model = engine?.models.find((m) => m.id === d.model)
   const paths = pathsOf(d)
-  const budget = d.budget.trim() === '' ? null : Number(d.budget)
+  const budget = d.budget.trim() === '' ? null : Math.round(Number(d.budget) * 100) / 100
   if (!d.repositoryId || !repositoryById(d.repositoryId)) return { problem: 'Choose a repository.' }
   if (!engine || !canRun(engine)) return { problem: 'Choose an engine that is installed and signed in.' }
   if (!model || !model.efforts.includes(d.effort)) return { problem: 'Choose a model and an effort.' }
@@ -100,7 +100,7 @@ export function check(d: Draft): { input: NewScanInput } | { problem: string } {
       engine: engine.id,
       model: model.id,
       effort: d.effort,
-      budgetUsd: budget === null ? null : Math.round(budget * 100) / 100,
+      budgetUsd: budget,
     },
   }
 }

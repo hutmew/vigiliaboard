@@ -36,7 +36,7 @@ export const DEFAULT_PERIOD: Period = '30d'
 export const PERIOD_OPTIONS = (Object.keys(PERIOD) as Period[]).map((value) => ({ value, label: PERIOD[value].label }))
 
 /** `?period=` → a period (default 30 days). */
-export const parsePeriod = (value: string | null): Period => (value && value in PERIOD ? (value as Period) : DEFAULT_PERIOD)
+export const parsePeriod = (value: string | null): Period => (value && Object.hasOwn(PERIOD, value) ? (value as Period) : DEFAULT_PERIOD)
 
 /** The period's length in days, or null for all time. */
 export const periodDays = (period: Period): number | null => PERIOD[period].days

@@ -173,8 +173,7 @@ export function ExclusionsSection() {
           onClose={() => setAdding(false)}
           onAdded={() => {
             setAdding(false)
-            // Show the new rule: it is the newest, and a search or type could hide it.
-            update({ q: null, type: null, page: null })
+            update({ q: null, type: null, sort: null, page: null })
           }}
         />
       )}

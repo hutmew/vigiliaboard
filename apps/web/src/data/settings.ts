@@ -223,7 +223,7 @@ export interface NewRule {
 /** Add a rule as the signed-in user. No scan has applied it yet. */
 export function addRule(rule: NewRule): void {
   const next = Math.max(0, ...state.rules.map((r) => Number(r.id.slice('exr_'.length)))) + 1
-  set((s) => ({ ...s, rules: [...s.rules, { ...rule, id: `exr_${next}`, excluded: null, addedBy: currentUser.id, addedAt: NOW }] }))
+  set((s) => ({ ...s, rules: [{ ...rule, id: `exr_${next}`, excluded: null, addedBy: currentUser.id, addedAt: NOW }, ...s.rules] }))
 }
 
 export const removeRule = (id: string): void => set((s) => ({ ...s, rules: s.rules.filter((r) => r.id !== id) }))

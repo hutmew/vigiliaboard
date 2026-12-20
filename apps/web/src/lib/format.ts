@@ -53,10 +53,11 @@ export const formatUsd = (value: number | null): string => (value === null ? 'Pe
 export const formatCompact = (n: number): string => compact.format(n)
 
 /** "32m 14s", "1h 4m", "48s" */
-export function formatDuration(sec: number): string {
+export function formatDuration(seconds: number): string {
+  const sec = Math.round(seconds)
   const h = Math.floor(sec / 3600)
   const m = Math.floor((sec % 3600) / 60)
-  const s = Math.round(sec % 60)
+  const s = sec % 60
   if (h > 0) return `${h}h ${m}m`
   if (m > 0) return `${m}m ${s}s`
   return `${s}s`

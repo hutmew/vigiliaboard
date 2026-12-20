@@ -118,7 +118,7 @@ const SORTS = {
 } satisfies Record<string, { first: SortDir; describe: Record<SortDir, string>; ascending: (a: RepoRow, b: RepoRow) => number }>
 
 export type SortKey = keyof typeof SORTS
-const isSortKey = (v: string | null): v is SortKey => v !== null && v in SORTS
+const isSortKey = (v: string | null): v is SortKey => v !== null && Object.hasOwn(SORTS, v)
 const DEFAULT_SORT: SortKey = 'open'
 
 export const describeSort = (sort: SortKey, dir: SortDir): string => `Sorted by ${SORTS[sort].describe[dir]}.`

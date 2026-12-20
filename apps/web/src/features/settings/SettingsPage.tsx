@@ -1,8 +1,8 @@
 import { Building2, CircleOff, UserRound } from 'lucide-react'
-import { useNavigate, useParams } from 'react-router'
-import { Tabs } from '@/components/controls'
+import { NavLink, useParams } from 'react-router'
 import { NotFound, PageHeader } from '@/components/page'
 import { builtInEnginesSupported } from '@/data/base'
+import { cn } from '@/lib/cn'
 import { useAppHref } from '@/lib/url'
 import { BudgetsSection } from './BudgetsSection'
 import { EnginesSection } from './EnginesSection'
@@ -31,7 +31,6 @@ export const defaultSettingsPath = `/settings/${SECTIONS[0].value}`
 
 export function SettingsPage() {
   const { section = '' } = useParams()
-  const navigate = useNavigate()
   const href = useAppHref()
   const current = SECTIONS.find((s) => s.value === section)
 
@@ -48,7 +47,21 @@ export function SettingsPage() {
             </span>
           )}
         </div>
-        <Tabs label="Settings sections" tabs={SECTIONS} value={section} onChange={(v) => navigate(href(`/settings/${v}`))} />
+        <nav aria-label="Settings sections" className="settings-sections flex flex-wrap gap-x-3 border-b border-line sm:gap-x-5">
+          {SECTIONS.map((item) => (
+            <NavLink
+              key={item.value}
+              to={href(`/settings/${item.value}`)}
+              className={({ isActive }) => cn(
+                '-mb-px inline-flex h-control items-center gap-1.5 border-b-2 px-0.5 text-sm',
+                isActive ? 'border-accent font-strong text-fg' : 'border-transparent font-medium text-fg-muted hover:text-fg',
+              )}
+            >
+              {item.label}
+              {'suffix' in item && item.suffix}
+            </NavLink>
+          ))}
+        </nav>
       </div>
       {current ? <current.View /> : <NotFound what="This settings section" />}
     </div>
