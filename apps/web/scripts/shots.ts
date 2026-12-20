@@ -73,6 +73,17 @@ const PLANS: ShotPlan[] = [
       await search.click()
       await assertFocused(search)
       assert.equal(await filters.getAttribute('aria-expanded'), 'false')
+      await filters.press('Enter')
+      await page.keyboard.press('Shift+Tab')
+      const sort = page.getByRole('button', { name: 'Severity', exact: true })
+      await assertFocused(sort)
+      await page.keyboard.press('Enter')
+      const menu = page.getByRole('menu')
+      await menu.waitFor()
+      assert.equal(await filters.getAttribute('aria-expanded'), 'false')
+      await page.keyboard.press('Escape')
+      await menu.waitFor({ state: 'hidden' })
+      await assertFocused(sort)
     },
   },
   {
