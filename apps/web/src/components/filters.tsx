@@ -51,6 +51,7 @@ export function FiltersButton<K extends string>({
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const done = useRef<HTMLButtonElement>(null)
   const close = useCallback(() => setOpen(false), [])
   const finish = useCallback(() => {
     close()
@@ -58,6 +59,11 @@ export function FiltersButton<K extends string>({
   }, [close])
   useDismiss(ref, open, close, finish)
   const active = selectedCount(facets, selected)
+
+  function clearAll() {
+    done.current?.focus()
+    onClear()
+  }
 
   return (
     <div
@@ -110,10 +116,10 @@ export function FiltersButton<K extends string>({
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-2.5">
             <span className="text-xs text-fg-subtle">Counts reflect the other filters.</span>
             <div className="flex gap-2">
-              <Button kind="quiet" onClick={onClear} disabled={active === 0}>
+              <Button kind="quiet" onClick={clearAll} disabled={active === 0}>
                 Clear all
               </Button>
-              <Button kind="primary" onClick={finish}>
+              <Button ref={done} kind="primary" onClick={finish}>
                 Done
               </Button>
             </div>
