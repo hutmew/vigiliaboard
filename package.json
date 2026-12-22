@@ -1,7 +1,7 @@
 {
   "name": "vigiliaboard",
   "private": true,
-  "license": "AGPL-3.0-only",
+  "license": "Apache-2.0",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "bun run --cwd apps/web dev",
