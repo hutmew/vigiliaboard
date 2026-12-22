@@ -56,4 +56,4 @@ The Maintainer does not have to accept or use any Contribution. You do not have 
 
 ## 10. Acceptance
 
-You accept this agreement by following the signing steps in [CONTRIBUTING.md](CONTRIBUTING.md#sign-the-cla). It covers the Contributions in the pull request where You accept it and all Contributions You submit afterwards. A later version of this agreement applies to You only if You accept it.
+You accept this agreement by following the signing steps in [CONTRIBUTING.md](CONTRIBUTING.md#sign-the-cla). It covers all Your Contributions, whether You submitted them before or after You accept it. A later version of this agreement applies to You only if You accept it.
