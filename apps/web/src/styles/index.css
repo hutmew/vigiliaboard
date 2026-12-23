@@ -1,7 +1,11 @@
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 @import './tokens.css';
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
   html {
@@ -57,9 +61,9 @@
   }
   h1, h2 { text-wrap: pretty; }
   .ui-button:not(:disabled):active { transform: translateY(1px); }
-  .ui-button.bg-accent, .ui-button.border { box-shadow: var(--ag-shadow-card); }
-  .ui-button.bg-accent { background-image: linear-gradient(to bottom, var(--ag-accent-soft), transparent); }
-  .ui-button.bg-accent svg { color: inherit; }
+  .ui-button.bg-primary, .ui-button.border { box-shadow: var(--ag-shadow-card); }
+  .ui-button.bg-primary { background-image: linear-gradient(to bottom, var(--ag-accent-soft), transparent); }
+  .ui-button.bg-primary svg { color: inherit; }
 }
 .filter-picker { max-height: min(580px, 64dvh); overflow-y: auto; }
 .filter-picker > :last-child { position: sticky; bottom: 0; background: var(--ag-bg-overlay); }

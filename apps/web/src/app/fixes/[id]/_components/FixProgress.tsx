@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { Check, X } from 'lucide-react'
 import { FIX_STATE, FIX_STEPS } from '@/data/display'
 import type { FixState } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 /** Where each step of Preparing → Proposed → PR open → Merged stands. `stopped` is where a fix ended off the happy path. */
 type StepState = 'done' | 'current' | 'upcoming' | 'stopped'
@@ -29,19 +29,19 @@ export function FixProgress({ status }: { status: FixState }) {
         const label = state === 'stopped' ? FIX_STATE[status].label : FIX_STATE[step].label
         return (
           <Fragment key={step}>
-            {i > 0 && <li aria-hidden className={cn('hidden h-px min-w-6 flex-1 sm:block', state === 'upcoming' ? 'bg-line-strong' : 'bg-accent')} />}
+            {i > 0 && <li aria-hidden className={cn('hidden h-px min-w-6 flex-1 sm:block', state === 'upcoming' ? 'bg-line-strong' : 'bg-primary')} />}
             <li aria-current={state === 'current' ? 'step' : undefined} className="flex shrink-0 items-center gap-2">
               <span
                 className={cn(
                   'inline-flex size-5 shrink-0 items-center justify-center rounded-full',
-                  state === 'done' && 'bg-accent text-fg-on-accent',
-                  state === 'current' && 'border-2 border-accent',
+                  state === 'done' && 'bg-primary text-fg-on-accent',
+                  state === 'current' && 'border-2 border-primary',
                   state === 'upcoming' && 'border border-line-strong',
                   state === 'stopped' && STOPPED_MARK[stoppedTone],
                 )}
               >
                 {state === 'done' && <Check className="size-3" strokeWidth={3} />}
-                {state === 'current' && <span className="size-2 rounded-full bg-accent" />}
+                {state === 'current' && <span className="size-2 rounded-full bg-primary" />}
                 {state === 'stopped' && <X className="size-3" strokeWidth={3} />}
               </span>
               <span

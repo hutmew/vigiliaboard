@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { EVIDENCE_ROLE, type Tone } from '@/data/display'
 import type { EvidenceRole } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { ToneBadge } from '@/components/badges'
 
 const TONE_FILL: Record<Tone, string> = {
@@ -13,7 +13,7 @@ const TONE_FILL: Record<Tone, string> = {
 }
 
 const TONE_EDGE: Record<Tone, string> = {
-  accent: 'border-accent',
+  accent: 'border-primary',
   warning: 'border-warning',
   danger: 'border-danger',
   success: 'border-success',

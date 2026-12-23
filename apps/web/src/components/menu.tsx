@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type KeyboardEvent } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import type { User } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { Avatar, Button, IconButton, type ButtonKind } from './ui'
 
 type Icon = ComponentType<{ className?: string }>

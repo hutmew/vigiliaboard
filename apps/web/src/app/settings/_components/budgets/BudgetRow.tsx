@@ -3,7 +3,7 @@ import { ToneBadge } from '@/components/badges'
 import { ErrorText, inputClass } from '@/components/form'
 import { Cell, Row } from '@/components/data-table/DataTable'
 import type { BudgetScope } from '@/data/settings'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { formatUsd } from '@/lib/format'
 import { ALERT_RATIO, BUDGET } from './_lib/limits'
 import type { Spend } from './_lib/useSpend'
@@ -87,7 +87,7 @@ export function MoneyInput({ label, error, ...input }: Omit<ComponentProps<'inpu
 
 /** How much of a limit is used: a thin bar that turns warning at `alertAt` and danger at the limit. */
 export function Meter({ ratio, alertAt, label }: { ratio: number; alertAt: number; label: string }) {
-  const tone = ratio >= 1 ? 'bg-danger' : ratio >= alertAt ? 'bg-warning' : 'bg-accent'
+  const tone = ratio >= 1 ? 'bg-danger' : ratio >= alertAt ? 'bg-warning' : 'bg-primary'
   const percent = Math.round(ratio * 100)
   return (
     <span

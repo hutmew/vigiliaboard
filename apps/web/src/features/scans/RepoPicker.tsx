@@ -3,7 +3,7 @@ import { Check, ChevronDown, FolderGit2, Search } from 'lucide-react'
 import { repositories, repositoryById } from '@/data/base'
 import { inputClass } from '@/components/form'
 import { useDismiss } from '@/components/ui'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { formatAgo } from '@/lib/format'
 
 /**

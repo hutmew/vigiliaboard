@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 /** A group of radio cards under a label-caps legend. */
 export function Choices({ legend, hint, children }: { legend: string; hint?: ReactNode; children: ReactNode }) {
@@ -35,7 +35,7 @@ export function RadioCard({
     <label
       className={cn(
         'relative flex items-start gap-2.5 rounded-md border px-3 py-2',
-        checked ? 'border-accent bg-selected' : 'border-line-strong',
+        checked ? 'border-primary bg-selected' : 'border-line-strong',
         disabled && 'opacity-40',
         !checked && !disabled && 'hover:bg-hover',
       )}
@@ -55,10 +55,10 @@ export function RadioCard({
         aria-hidden
         className={cn(
           'mt-0.5 inline-flex size-3.5 shrink-0 items-center justify-center rounded-full border peer-focus-visible:outline-2 peer-focus-visible:outline-focus',
-          checked ? 'border-accent' : 'border-line-strong',
+          checked ? 'border-primary' : 'border-line-strong',
         )}
       >
-        {checked && <span className="size-1.5 rounded-full bg-accent" />}
+        {checked && <span className="size-1.5 rounded-full bg-primary" />}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex items-center gap-2">

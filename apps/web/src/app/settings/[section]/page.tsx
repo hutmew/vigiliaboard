@@ -2,7 +2,7 @@ import { Building2, CircleOff, UserRound } from 'lucide-react'
 import { NavLink, useParams } from 'react-router'
 import { NotFound, PageHeader } from '@/components/page'
 import { builtInEnginesSupported } from '@/data/base'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { useAppHref } from '@/lib/url'
 import { BudgetsSection } from '../_components/budgets/BudgetsSection'
 import { EnginesSection } from '../_components/engines/EnginesSection'
@@ -54,7 +54,7 @@ export function SettingsPage() {
               to={href(`/settings/${item.value}`)}
               className={({ isActive }) => cn(
                 '-mb-px inline-flex h-control items-center gap-1.5 border-b-2 px-0.5 text-sm',
-                isActive ? 'border-accent font-strong text-fg' : 'border-transparent font-medium text-fg-muted hover:text-fg',
+                isActive ? 'border-primary font-strong text-fg' : 'border-transparent font-medium text-fg-muted hover:text-fg',
               )}
             >
               {item.label}

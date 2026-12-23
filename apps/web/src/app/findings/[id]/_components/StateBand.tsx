@@ -3,7 +3,7 @@ import { CLOSE_REASON_LABEL, DETECTION_LABEL, FIX_STATUS_LABEL, VALIDATION_LABEL
 import type { Finding } from '@/data/types'
 import { WorkflowIcon } from '@/components/badges'
 import { TextLink } from '@/components/ui'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { useAppHref } from '@/lib/url'
 import { DETECTION_HINT, FIX_HINT, VALIDATION_HINT, WORKFLOW_HINT, workflowText } from '../_lib/workflow'
 

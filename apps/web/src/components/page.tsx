@@ -1,6 +1,6 @@
 import { useId, type ComponentType, type ReactNode } from 'react'
 import { SearchX } from 'lucide-react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 /** The page title row: title, an optional note beside it, a line of description, and actions on the right. */
 export function PageHeader({

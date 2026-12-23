@@ -3,7 +3,7 @@ import { BookMarked, X } from 'lucide-react'
 import { repositories } from '@/data/base'
 import { isOpen } from '@/data/metrics'
 import { useDb } from '@/data/store'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { inScope, useRepoScope } from '@/lib/scope'
 import { useAppHref } from '@/lib/url'
 import { AccountMenu } from './AccountMenu'
@@ -72,7 +72,7 @@ export function Sidebar({ close, onLogOut }: { close?: () => void; onLogOut: () 
                   close?.()
                 }}
               >
-                <BookMarked className={cn('size-icon shrink-0', selected ? 'text-accent' : 'text-fg-subtle')} strokeWidth={1.75} />
+                <BookMarked className={cn('size-icon shrink-0', selected ? 'text-primary' : 'text-fg-subtle')} strokeWidth={1.75} />
                 <span className="flex-1 truncate text-left text-sm">{repo.name}</span>
                 <span className="pr-1 text-xs text-fg-subtle tnum" aria-label={count + ' open findings'}>{count}</span>
               </button>

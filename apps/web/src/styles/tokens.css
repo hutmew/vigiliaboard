@@ -201,15 +201,58 @@
   }
 }
 
+/* The same shadcn components render in both themes and the dark sidebar. */
+:root, .app-sidebar {
+  --background: var(--ag-bg-surface);
+  --foreground: var(--ag-fg);
+  --card: var(--ag-bg-surface);
+  --card-foreground: var(--ag-fg);
+  --popover: var(--ag-bg-overlay);
+  --popover-foreground: var(--ag-fg);
+  --primary: var(--ag-accent);
+  --primary-foreground: var(--ag-fg-on-accent);
+  --secondary: var(--ag-bg-hover);
+  --secondary-foreground: var(--ag-fg);
+  --muted: var(--ag-bg-hover);
+  --muted-foreground: var(--ag-fg-muted);
+  --accent: var(--ag-bg-selected);
+  --accent-foreground: var(--ag-fg);
+  --destructive: var(--ag-danger);
+  --border: var(--ag-line);
+  --input: var(--ag-line-strong);
+  --ring: var(--ag-focus);
+}
+
 @theme inline {
   --color-*: initial;
-  --radius-*: initial;
   --text-*: initial;
-  --shadow-*: initial;
   --font-*: initial;
   --font-weight-*: initial;
   --tracking-*: initial;
   --leading-*: initial;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --text-base: var(--ag-text-md);
+  --leading-snug: var(--ag-leading-tight);
+  --tracking-widest: 0.1em;
 
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -232,7 +275,6 @@
   --color-line-strong: var(--ag-line-strong);
   --color-focus: var(--ag-focus);
 
-  --color-accent: var(--ag-accent);
   --color-accent-hover: var(--ag-accent-hover);
   --color-accent-fg: var(--ag-accent-fg);
   --color-accent-soft: var(--ag-accent-soft);
@@ -273,9 +315,6 @@
   --color-nav-active-fg: var(--ag-nav-active-fg);
   --color-nav-indicator: var(--ag-nav-indicator);
 
-  --radius-sm: var(--ag-radius-sm);
-  --radius-md: var(--ag-radius-md);
-  --radius-lg: var(--ag-radius-lg);
   --radius-pill: var(--ag-radius-pill);
 
   --shadow-card: var(--ag-shadow-card);

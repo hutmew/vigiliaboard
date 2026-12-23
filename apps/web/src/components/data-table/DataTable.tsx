@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import type { SortDir } from '@/lib/pagination'
 
 export interface Column {

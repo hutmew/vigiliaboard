@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import type { DiffFile, DiffLine } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 const FILE_STATUS: Record<DiffFile['status'], { letter: string; label: string }> = {
   modified: { letter: 'M', label: 'Modified' },

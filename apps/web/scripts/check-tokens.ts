@@ -1,13 +1,13 @@
 /**
  * Token guard. Fails (exit 1) when:
- *   1. a file under src/ other than styles/tokens.css names a colour directly,
+ *   1. app code outside styles/tokens.css and the generated shadcn/ui files names a colour directly,
  *      uses Tailwind's default palette, or uses an arbitrary Tailwind value for
  *      colour, type, radius, spacing or shadow;
  *   2. a file reads a --ag-* token that styles/tokens.css does not define.
  * Usage: bun run check
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, sep } from 'node:path'
 
 const root = join(import.meta.dirname, '..')
 const src = join(root, 'src')
@@ -37,7 +37,9 @@ const RULES: { name: string; re: RegExp }[] = [
 
 const problems: string[] = []
 
-for (const file of files.filter((f) => f !== tokensFile)) {
+const generatedUi = join(src, 'components', 'ui')
+const appFiles = files.filter((file) => file !== tokensFile && !file.startsWith(generatedUi + sep))
+for (const file of appFiles) {
   const lines = readFileSync(file, 'utf8').split('\n')
   lines.forEach((line, i) => {
     for (const { name, re } of RULES) {
@@ -63,4 +65,4 @@ if (problems.length > 0) {
   console.error(`check-tokens: ${problems.length} problem(s)\n${problems.map((p) => `  ${p}`).join('\n')}`)
   process.exit(1)
 }
-console.log(`check-tokens: ok. ${files.length} files scanned, ${defined.size} tokens defined in src/styles/tokens.css.`)
+console.log(`check-tokens: ok. ${appFiles.length} app files checked for literal styles, ${files.length} files checked for token references, ${defined.size} tokens defined in src/styles/tokens.css.`)

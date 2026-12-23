@@ -4,7 +4,7 @@ import { closeFindings } from '@/data/store'
 import type { CloseReason, Finding } from '@/data/types'
 import { NoteField } from '@/components/form'
 import { ConfirmDialog } from '@/components/overlays'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { CLOSE_REASON_HINT } from '../_lib/workflow'
 
 /** Asks for a close reason and a note, both required, then closes the finding. Starts from the current ones when it is already closed. */
@@ -39,7 +39,7 @@ export function CloseDialog({ finding: f, onDone }: { finding: Finding; onDone: 
               aria-label={CLOSE_REASON_LABEL[r]}
               checked={reason === r}
               onChange={() => setReason(r)}
-              className="translate-y-px accent-accent"
+              className="translate-y-px accent-primary"
             />
             <span className="text-fg">{CLOSE_REASON_LABEL[r]}</span>
             <span className="text-xs text-fg-subtle">{CLOSE_REASON_HINT[r]}</span>

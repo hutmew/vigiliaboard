@@ -1,7 +1,7 @@
 import { Check, X } from 'lucide-react'
 import { SCAN_PHASES, SCAN_PHASE_LABEL, SCAN_STATUS, type Tone } from '@/data/display'
 import type { Scan, ScanPhaseSpan, ScanStatus } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { formatClock, formatDuration, formatFullDate } from '@/lib/format'
 
 /** Where a phase stands: finished, going on now, where the scan stopped, or not reached. */
@@ -10,8 +10,8 @@ type StepState = 'done' | 'current' | 'stopped' | 'pending'
 const STOPPED_WORD: Partial<Record<ScanStatus, string>> = { failed: 'Failed', cancelled: 'Cancelled', budget_exhausted: 'Budget reached' }
 
 const BAR: Record<StepState, string> = {
-  done: 'bg-accent',
-  current: 'bg-accent animate-pulse',
+  done: 'bg-primary',
+  current: 'bg-primary animate-pulse',
   stopped: '',
   pending: 'bg-line-strong',
 }
@@ -21,7 +21,7 @@ const TONE_BAR: Record<Tone, string> = {
   warning: 'bg-warning',
   neutral: 'bg-neutral',
   success: 'bg-success',
-  accent: 'bg-accent',
+  accent: 'bg-primary',
 }
 
 const TONE_TEXT: Record<Tone, string> = {
@@ -91,7 +91,7 @@ function StepIcon({ state, tone }: { state: StepState; tone: Tone }) {
     case 'current':
       return (
         <span aria-hidden className="inline-flex size-icon shrink-0 items-center justify-center">
-          <span className="size-2 animate-pulse rounded-full bg-accent" />
+          <span className="size-2 animate-pulse rounded-full bg-primary" />
         </span>
       )
     case 'stopped':

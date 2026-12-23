@@ -23,7 +23,7 @@ export function Appearance() {
             onChange={() => setTheme(value)}
             className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0"
           />
-          <span className="block overflow-hidden rounded-md border border-line-strong transition-colors peer-hover:border-accent peer-checked:border-accent peer-checked:ring-1 peer-checked:ring-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus">
+          <span className="block overflow-hidden rounded-md border border-line-strong transition-colors peer-hover:border-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus">
             <span className="theme-sample">
               {value !== 'dark' && <ThemePreview theme="light" />}
               {value !== 'light' && <ThemePreview theme="dark" />}
@@ -32,7 +32,7 @@ export function Appearance() {
               <Icon aria-hidden className="hidden size-icon text-fg-muted sm:inline" strokeWidth={1.7} />
               {label}
               {preference === value && (
-                <span className="grid size-3.5 shrink-0 place-items-center rounded-full bg-accent text-fg-on-accent sm:ml-auto sm:size-4">
+                <span className="grid size-3.5 shrink-0 place-items-center rounded-full bg-primary text-fg-on-accent sm:ml-auto sm:size-4">
                   <Check aria-hidden className="size-2.5 sm:size-3" strokeWidth={3} />
                 </span>
               )}

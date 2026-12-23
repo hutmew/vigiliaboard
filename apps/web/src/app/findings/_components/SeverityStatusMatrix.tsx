@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { SEVERITIES, SEVERITY_LABEL, STAGES, STAGE_LABEL, type Stage } from '@/data/display'
 import type { Severity } from '@/data/types'
 import { SeverityGlyph } from '@/components/badges'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { plural } from '@/lib/format'
 import { CLOSED_STAGES, OPEN_STAGES, hasMatrixSelection, inSelection, isPicked, type Matrix, type Pick } from '../_lib/matrix'
 import type { Selection } from '@/features/findings/model'
@@ -173,12 +173,12 @@ function CountCell({ severity, stage, count, max, listed, dimmed, pressed, onPic
       className={cn(
         'relative flex h-control w-full items-center justify-center rounded-sm transition-opacity',
         count === 0 ? 'text-fg-subtle' : listed ? 'font-medium text-fg' : 'text-fg-muted',
-        pressed ? 'ring-1 ring-accent ring-inset' : count > 0 && 'hover:ring-1 hover:ring-line-strong hover:ring-inset',
+        pressed ? 'ring-1 ring-primary ring-inset' : count > 0 && 'hover:ring-1 hover:ring-line-strong hover:ring-inset',
         dimmed && !pressed && 'opacity-40',
       )}
     >
       {fill > 0 && (
-        <span aria-hidden className="absolute inset-0 rounded-sm bg-accent" style={{ opacity: `calc(var(--ag-tint) * ${fill.toFixed(3)})` }} />
+        <span aria-hidden className="absolute inset-0 rounded-sm bg-primary" style={{ opacity: `calc(var(--ag-tint) * ${fill.toFixed(3)})` }} />
       )}
       <span className="relative">{count || '–'}</span>
     </button>

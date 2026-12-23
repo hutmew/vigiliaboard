@@ -1,6 +1,6 @@
 import { useId, type ComponentProps, type ReactNode } from 'react'
 import { CircleAlert } from 'lucide-react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 /** A one-line text box, drawn like SearchField's. An invalid one keeps its danger border while focused. */
 export const inputClass = (invalid = false): string =>

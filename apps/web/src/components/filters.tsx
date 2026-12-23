@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { Check, SlidersHorizontal, X } from 'lucide-react'
 import type { User } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { CountBadge } from './badges'
 import { Avatar, Button, useDismiss } from './ui'
 
@@ -99,7 +99,7 @@ export function FiltersButton<K extends string>({
                       <span
                         className={cn(
                           'inline-flex size-4 shrink-0 items-center justify-center rounded-sm border peer-focus-visible:outline-2 peer-focus-visible:outline-focus',
-                          checked ? 'border-accent bg-accent text-fg-on-accent' : 'border-line-strong',
+                          checked ? 'border-primary bg-primary text-fg-on-accent' : 'border-line-strong',
                         )}
                       >
                         {checked && <Check className="size-3" strokeWidth={3} />}

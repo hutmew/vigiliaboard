@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react'
 import { Search } from 'lucide-react'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 /** A search box with a magnifier. Grows to fill its row up to a readable width unless `className` sets the width. */
 export function SearchField({

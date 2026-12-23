@@ -2,7 +2,7 @@ import { EVIDENCE_ROLE } from '@/data/display'
 import type { CodeEvidence } from '@/data/types'
 import { ToneBadge } from '@/components/badges'
 import { CodeView } from '@/app/findings/[id]/_components/CodeView'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { plural } from '@/lib/format'
 
 /** The code each piece of evidence quotes, picked from a list on the left, with its lines and role marked and the commit it was read at. */

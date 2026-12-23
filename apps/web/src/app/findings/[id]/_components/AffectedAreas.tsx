@@ -1,7 +1,7 @@
 import { FileCode2 } from 'lucide-react'
 import { EVIDENCE_ROLE } from '@/data/display'
 import type { Finding } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { lineRange } from '@/features/findings/observations'
 
 /** file:lines for each location. A location with extracted source opens it under Source evidence. */

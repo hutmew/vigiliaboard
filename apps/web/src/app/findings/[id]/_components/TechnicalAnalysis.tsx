@@ -4,7 +4,7 @@ import type { Finding } from '@/data/types'
 import { Collapsible } from '@/components/collapsible'
 import { Cell, Row, Table } from '@/components/data-table/DataTable'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 import { plural } from '@/lib/format'
 
 interface Block {

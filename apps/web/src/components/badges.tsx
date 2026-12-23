@@ -10,14 +10,14 @@ import {
   type Tone,
 } from '@/data/display'
 import type { Finding, FixState, ScanStatus, Severity, Workflow } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 export function CountBadge({ children, accent = false }: { children: ReactNode; accent?: boolean }) {
   return (
     <span
       className={cn(
         'inline-flex min-w-5 items-center justify-center rounded-pill px-1.5 text-xs font-medium tnum',
-        accent ? 'bg-accent text-fg-on-accent' : 'bg-selected text-fg-muted',
+        accent ? 'bg-primary text-fg-on-accent' : 'bg-selected text-fg-muted',
       )}
     >
       {children}
@@ -38,7 +38,7 @@ const TONE_DOT: Record<Tone, string> = {
   neutral: 'bg-neutral',
   success: 'bg-success',
   danger: 'bg-danger',
-  accent: 'bg-accent',
+  accent: 'bg-primary',
 }
 
 /** A small label with a coloured dot. The word carries the meaning; the tone only supports it. */

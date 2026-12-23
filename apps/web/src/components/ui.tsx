@@ -1,14 +1,14 @@
 import { Fragment, useEffect, type ComponentProps, type RefObject } from 'react'
 import { Link } from 'react-router'
 import type { User } from '@/data/types'
-import { cn } from '@/lib/cn'
+import { cn } from '@/lib/utils'
 
 // ── Buttons ─────────────────────────────────────────────────────────────────
 
 export type ButtonKind = 'primary' | 'secondary' | 'quiet'
 
 const BUTTON_KIND: Record<ButtonKind, string> = {
-  primary: 'bg-accent text-fg-on-accent hover:bg-accent-hover font-strong disabled:opacity-40 disabled:hover:bg-accent',
+  primary: 'bg-primary text-fg-on-accent hover:bg-accent-hover font-strong disabled:opacity-40 disabled:hover:bg-primary',
   secondary: 'bg-raised text-fg border border-line-strong hover:bg-selected font-medium disabled:opacity-40 disabled:hover:bg-raised',
   quiet: 'text-fg-muted hover:bg-hover hover:text-fg font-medium disabled:opacity-40 disabled:hover:bg-transparent',
 }
