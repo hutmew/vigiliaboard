@@ -6,7 +6,7 @@ import { SearchField } from '@/components/controls'
 import { FilterChips, FiltersButton } from '@/components/filters'
 import { EmptyState, PageHeader } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
-import { Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
 import { TextButton, TextLink } from '@/components/ui'
 import { plural } from '@/lib/format'
 import { useAppHref, useUpdateParams } from '@/lib/url'
@@ -52,11 +52,11 @@ export function FixesPage() {
         />
       ) : (
         <TableCard label="Fixes table">
-          <Table className="stack-list fix-list" columns={COLUMNS}>
+          <DataTable className="stack-list fix-list" columns={COLUMNS}>
             {view.pageItems.map((item) => (
               <FixRow key={item.fix.id} item={item} />
             ))}
-          </Table>
+          </DataTable>
           <Pagination page={view.page} pageCount={view.pageCount} rows={query.rows} total={view.results.length} onPage={params.setPage} onRows={params.setRows} />
         </TableCard>
       )}

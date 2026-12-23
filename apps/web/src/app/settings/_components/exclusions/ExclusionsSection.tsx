@@ -6,7 +6,7 @@ import { DropdownMenu } from '@/components/menu'
 import { ConfirmDialog } from '@/components/overlays'
 import { EmptyState } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
-import { Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
 import { Button, TextButton } from '@/components/ui'
 import { repositories, repositoryById } from '@/data/base'
 import { removeRule, useSettings, type ExclusionRule } from '@/data/settings'
@@ -99,11 +99,11 @@ export function ExclusionsSection() {
         />
       ) : (
         <TableCard label="Exclusion rules">
-          <Table className="stack-list rule-list" columns={COLUMNS}>
+          <DataTable className="stack-list rule-list" columns={COLUMNS}>
             {view.pageItems.map((r) => (
               <RuleRow key={r.id} rule={r} scope={scope} onRemove={() => setRemoving(r)} />
             ))}
-          </Table>
+          </DataTable>
           <Pagination
             page={view.page}
             pageCount={view.pageCount}

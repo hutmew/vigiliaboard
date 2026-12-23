@@ -2,7 +2,8 @@ import { Link } from 'react-router'
 import { GitBranch } from 'lucide-react'
 import { SEVERITIES, SEVERITY_LABEL } from '@/data/display'
 import { ScanStatusBadge, SeverityGlyph } from '@/components/badges'
-import { Cell, Row, Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { Pagination } from '@/components/data-table/Pagination'
 import { Avatar } from '@/components/ui'
 import { formatAgo, formatFullDate, plural } from '@/lib/format'
@@ -26,7 +27,7 @@ export function RepositoriesTable({ query, view, params }: {
 }) {
   return (
     <TableCard label="Repositories table">
-      <Table
+      <DataTable
         className="stack-list repo-list"
         columns={COLUMNS.map(({ sort, ...c }) => ({
           ...c,
@@ -36,7 +37,7 @@ export function RepositoriesTable({ query, view, params }: {
         {view.pageItems.map((r) => (
           <RepositoryRow key={r.repo.id} row={r} />
         ))}
-      </Table>
+      </DataTable>
       <Pagination
         page={view.page}
         pageCount={view.pageCount}
@@ -52,8 +53,8 @@ export function RepositoriesTable({ query, view, params }: {
 function RepositoryRow({ row: r }: { row: RepoRow }) {
   const href = useAppHref()
   return (
-    <Row>
-      <Cell>
+    <TableRow>
+      <TableCell>
         <Link to={href(`/findings?repo=${r.repo.id}`)} className="font-medium break-words text-fg hover:underline">
           {r.repo.fullName}
         </Link>
@@ -65,11 +66,11 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
           <span aria-hidden>·</span>
           <span>{r.repo.language}</span>
         </div>
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <OpenFindings row={r} />
-      </Cell>
-      <Cell data-label="Continuous" className="whitespace-nowrap">
+      </TableCell>
+      <TableCell data-label="Continuous" className="whitespace-nowrap">
         {r.repo.prReviews === 'enabled' ? (
           <span className="flex items-center gap-2 text-sm">
             <span className="size-2 shrink-0 rounded-full bg-success" />
@@ -81,12 +82,12 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
             Off
           </span>
         )}
-      </Cell>
-      <Cell data-label="Schedule" className="text-sm">{r.repo.schedule ?? <span className="text-fg-subtle">None</span>}</Cell>
-      <Cell data-label="Last scanned" className="whitespace-nowrap">
+      </TableCell>
+      <TableCell data-label="Schedule" className="text-sm">{r.repo.schedule ?? <span className="text-fg-subtle">None</span>}</TableCell>
+      <TableCell data-label="Last scanned" className="whitespace-nowrap">
         <LastScanned row={r} />
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         {r.owner ? (
           <span className="flex min-w-0 items-center gap-2" title={r.owner.name}>
             <Avatar user={r.owner} />
@@ -95,8 +96,8 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
         ) : (
           <span className="text-sm text-fg-subtle">Unassigned</span>
         )}
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }
 

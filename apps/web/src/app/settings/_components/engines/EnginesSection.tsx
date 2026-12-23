@@ -1,7 +1,8 @@
 import { Cpu } from 'lucide-react'
 import { ToneBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { builtInEnginesSupported, engines } from '@/data/base'
 import { CAPABILITY_SUPPORT } from '@/data/display'
 import { useSettings } from '@/data/settings'
@@ -38,24 +39,24 @@ function EngineSettings() {
       })}
       <SectionCard title="Capabilities" flush>
         <div className="overflow-x-auto">
-          <Table columns={['Capability', ...engines.map((e) => e.name)]} caption="Engine capabilities">
+          <DataTable columns={['Capability', ...engines.map((e) => e.name)]} caption="Engine capabilities">
             {CAPABILITIES.map((c) => (
-              <Row key={c.key}>
-                <Cell className="w-80">
+              <TableRow key={c.key}>
+                <TableCell className="w-80">
                   <div className="font-medium text-fg">{c.label}</div>
                   <div className="mt-0.5 text-xs text-fg-subtle">{c.about}</div>
-                </Cell>
+                </TableCell>
                 {engines.map((e) => {
                   const { support } = capabilityOf(e, c.key)
                   return (
-                    <Cell key={e.id}>
+                    <TableCell key={e.id}>
                       <ToneBadge tone={CAPABILITY_SUPPORT[support].tone}><span className="capitalize">{support}</span></ToneBadge>
-                    </Cell>
+                    </TableCell>
                   )
                 })}
-              </Row>
+              </TableRow>
             ))}
-          </Table>
+          </DataTable>
         </div>
       </SectionCard>
     </>

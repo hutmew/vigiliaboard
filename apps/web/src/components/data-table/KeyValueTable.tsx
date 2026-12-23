@@ -1,20 +1,21 @@
+import { Table, TableBody, TableCell, TableHead, TableRow } from '@/components/ui/table'
 import type { ReactNode } from 'react'
 
 /** Two columns: a label and its value per row (Reachability, Remediation, Validation). */
 export function KeyValueTable({ rows, caption }: { rows: readonly { label: string; value: ReactNode }[]; caption?: string }) {
   return (
-    <table className="w-full border-collapse text-left text-sm">
+    <Table>
       {caption && <caption className="sr-only">{caption}</caption>}
-      <tbody>
+      <TableBody>
         {rows.map((r) => (
-          <tr key={r.label} className="border-t border-line first:border-t-0">
-            <th scope="row" className="w-1/3 py-cell-y pr-cell-x align-top font-medium text-fg-muted">
+          <TableRow key={r.label}>
+            <TableHead scope="row" className="w-1/3 py-2 pl-0 align-top whitespace-normal text-muted-foreground">
               {r.label}
-            </th>
-            <td className="py-cell-y align-top text-fg">{r.value}</td>
-          </tr>
+            </TableHead>
+            <TableCell className="pr-0 align-top whitespace-normal">{r.value}</TableCell>
+          </TableRow>
         ))}
-      </tbody>
-    </table>
+      </TableBody>
+    </Table>
   )
 }

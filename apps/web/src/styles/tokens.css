@@ -396,25 +396,6 @@
   color: var(--ag-fg-subtle);
 }
 
-@utility table-head {
-  height: var(--ag-head-h);
-  background: var(--ag-table-head-bg);
-  border-bottom: var(--ag-table-head-border);
-}
-
-@utility table-row {
-  border-top: 1px solid var(--ag-row-divider);
-  &:nth-child(even) {
-    background: var(--ag-row-stripe);
-  }
-  &:first-child {
-    border-top-color: transparent;
-  }
-  &:hover {
-    background: var(--ag-bg-hover);
-  }
-}
-
 @utility tnum {
   font-variant-numeric: tabular-nums;
 }

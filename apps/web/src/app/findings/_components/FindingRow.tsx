@@ -3,7 +3,7 @@ import { FolderGit2, PanelRightOpen } from 'lucide-react'
 import { engineById, engineModelLabel, repositoryById } from '@/data/base'
 import type { Finding } from '@/data/types'
 import { FindingStatus, SeverityBadge } from '@/components/badges'
-import { Cell, Row } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { IconButton } from '@/components/ui'
 import { formatFullDate, formatShortDate } from '@/lib/format'
 import type { DetailLink } from '@/features/findings/navigation'
@@ -15,11 +15,11 @@ export function FindingRow({ finding: f, link, onPreview }: { finding: Finding; 
   const models = [...new Set(f.observations.map((o) => engineModelLabel(o.engine, o.model)))]
 
   return (
-    <Row className="group relative">
-      <Cell className="w-0">
+    <TableRow className="group relative">
+      <TableCell className="w-0">
         <SeverityBadge severity={f.severity.level} />
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <Link {...link} className="font-strong text-fg after:absolute after:inset-0 group-hover:text-accent-fg">
           {f.title}
         </Link>
@@ -29,27 +29,27 @@ export function FindingRow({ finding: f, link, onPreview }: { finding: Finding; 
           <span aria-hidden>·</span>
           <span className="font-mono">{f.id}</span>
         </div>
-      </Cell>
-      <Cell><FindingStatus finding={f} /></Cell>
-      <Cell><Owner finding={f} /></Cell>
-      <Cell className="text-sm whitespace-nowrap text-fg-muted">
+      </TableCell>
+      <TableCell><FindingStatus finding={f} /></TableCell>
+      <TableCell><Owner finding={f} /></TableCell>
+      <TableCell className="text-sm whitespace-nowrap text-fg-muted">
         {lead && (
           <span title={models.join('\n')}>
             {engineById(lead.engine)?.name ?? lead.engine}
             {models.length > 1 && <span className="ml-1 text-xs tnum">+{models.length - 1}</span>}
           </span>
         )}
-      </Cell>
-      <Cell className="whitespace-nowrap text-sm text-fg-muted tnum">
+      </TableCell>
+      <TableCell className="whitespace-nowrap text-sm text-fg-muted tnum">
         <time dateTime={f.firstSeenAt} title={formatFullDate(f.firstSeenAt)}>
           {formatShortDate(f.firstSeenAt)}
         </time>
-      </Cell>
-      <Cell className="w-0 text-right">
+      </TableCell>
+      <TableCell className="w-0 text-right">
         <IconButton className="relative" kind="quiet" label={`Preview ${f.title}`} title="Quick preview" onClick={onPreview}>
           <PanelRightOpen className="size-icon" />
         </IconButton>
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }

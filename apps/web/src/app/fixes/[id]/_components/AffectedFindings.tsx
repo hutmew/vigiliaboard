@@ -8,7 +8,8 @@ import { setWorkflow } from '@/data/store'
 import type { Finding, Fix } from '@/data/types'
 import { FindingStatus, SeverityBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { Avatar, Button } from '@/components/ui'
 import { plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
@@ -18,11 +19,11 @@ export function AffectedFindings({ item: { fix, findings } }: { item: FixItem })
   return (
     <SectionCard title="Affected findings" aside={plural(findings.length, 'finding')} flush>
       <VerifySuggestion fix={fix} findings={findings} />
-      <Table className="fix-details" columns={['Severity', 'Finding', 'Owner', 'Status']} caption="Affected findings">
+      <DataTable className="fix-details" columns={['Severity', 'Finding', 'Owner', 'Status']} caption="Affected findings">
         {findings.map((f) => (
           <AffectedRow key={f.id} finding={f} />
         ))}
-      </Table>
+      </DataTable>
     </SectionCard>
   )
 }
@@ -65,11 +66,11 @@ function AffectedRow({ finding: f }: { finding: Finding }) {
   const href = useAppHref()
   const owner = useUser(f.state.ownerId)
   return (
-    <Row>
-      <Cell className="w-0">
+    <TableRow>
+      <TableCell className="w-0">
         <SeverityBadge severity={f.severity.level} />
-      </Cell>
-      <Cell className="min-w-col-finding">
+      </TableCell>
+      <TableCell className="min-w-col-finding">
         <Link to={href(`/findings/${f.id}`)} className="font-medium text-fg hover:underline">
           {f.title}
         </Link>
@@ -80,8 +81,8 @@ function AffectedRow({ finding: f }: { finding: Finding }) {
           <span aria-hidden>·</span>
           <span className="font-mono">{f.id}</span>
         </div>
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         {owner ? (
           <span className="flex items-center gap-2">
             <Avatar user={owner} />
@@ -90,10 +91,10 @@ function AffectedRow({ finding: f }: { finding: Finding }) {
         ) : (
           <span className="text-sm text-fg-subtle">Unassigned</span>
         )}
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <FindingStatus finding={f} />
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }

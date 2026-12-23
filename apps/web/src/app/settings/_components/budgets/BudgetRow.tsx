@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { ToneBadge } from '@/components/badges'
 import { ErrorText, inputClass } from '@/components/form'
-import { Cell, Row } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import type { BudgetScope } from '@/data/settings'
 import { cn } from '@/lib/utils'
 import { formatUsd } from '@/lib/format'
@@ -29,16 +29,16 @@ export function BudgetRow({
   const pendingOnly = !!spend && spend.cost.pending > 0 && spend.cost.usd === 0
   const amount = !spend ? null : pendingOnly ? 'Pending' : formatUsd(spend.cost.usd)
   return (
-    <Row>
-      <Cell className="w-64 align-top">
+    <TableRow>
+      <TableCell className="w-64 align-top">
         <div className="font-medium text-fg">{BUDGET[s].label}</div>
         <div className="mt-0.5 text-xs text-fg-subtle">{BUDGET[s].about}</div>
-      </Cell>
-      <Cell data-label="Limit" className="w-48 align-top">
+      </TableCell>
+      <TableCell data-label="Limit" className="w-48 align-top">
         <MoneyInput label={`${BUDGET[s].label} limit in US dollars`} value={draft} error={!!error} onChange={(e) => onEdit(e.target.value)} />
         {error && <ErrorText className="mt-1.5">{error}</ErrorText>}
-      </Cell>
-      <Cell data-label="This month" className="align-top">
+      </TableCell>
+      <TableCell data-label="This month" className="align-top">
         {amount === null ? (
           <span className="text-sm text-fg-subtle">{s === 'scan' ? 'No scan this month' : 'No usage this month'}</span>
         ) : (
@@ -50,8 +50,8 @@ export function BudgetRow({
             <div className="mt-0.5 text-xs text-fg-subtle">{spend?.subject}</div>
           </>
         )}
-      </Cell>
-      <Cell data-label="Used" className="w-80 align-top">
+      </TableCell>
+      <TableCell data-label="Used" className="w-80 align-top">
         {spend && !pendingOnly && (
           <div className="flex flex-col gap-1.5 pt-1">
             <Meter ratio={ratio} alertAt={ALERT_RATIO} label={`${BUDGET[s].label} used`} />
@@ -61,8 +61,8 @@ export function BudgetRow({
             </div>
           </div>
         )}
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }
 

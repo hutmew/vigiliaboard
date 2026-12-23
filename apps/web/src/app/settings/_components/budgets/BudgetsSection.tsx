@@ -3,7 +3,7 @@ import { Check } from 'lucide-react'
 import { ToneBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
-import { Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
 import { Button } from '@/components/ui'
 import { builtInEnginesSupported, engines } from '@/data/base'
 import { CAPABILITY_SUPPORT } from '@/data/display'
@@ -53,7 +53,7 @@ export function BudgetsSection() {
             save()
           }}
         >
-          <Table className="stack-list budgets" columns={['Budget', 'Limit', 'This month', 'Used']}>
+          <DataTable className="stack-list budgets" columns={['Budget', 'Limit', 'This month', 'Used']}>
             {BUDGET_SCOPES.map((s) => (
               <BudgetRow
                 key={s}
@@ -65,7 +65,7 @@ export function BudgetsSection() {
                 onEdit={(text) => edit(s, text)}
               />
             ))}
-          </Table>
+          </DataTable>
           <div className="flex flex-wrap items-center gap-2 border-t border-line px-cell-x py-2.5 text-sm">
             <span className="text-fg-muted" role="status">
               {invalid ? (

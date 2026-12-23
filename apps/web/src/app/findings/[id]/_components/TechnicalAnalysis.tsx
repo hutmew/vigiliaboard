@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { LEVEL_LABEL, VALIDATION_LABEL, VALIDATION_METHOD_LABEL } from '@/data/display'
 import type { Finding } from '@/data/types'
-import { Collapsible } from '@/components/collapsible'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { ExpandableCard } from '@/components/ExpandableCard'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
 import { cn } from '@/lib/utils'
 import { plural } from '@/lib/format'
@@ -43,15 +44,15 @@ function analysisBlocks(f: Finding): Block[] {
       title: 'Data flow',
       body: (
         <div className="overflow-x-auto rounded-md border border-line">
-          <Table columns={['Step', 'Location', 'Detail']} caption="Data flow">
+          <DataTable columns={['Step', 'Location', 'Detail']} caption="Data flow">
             {a.dataFlow.map((d) => (
-              <Row key={`${d.step}-${d.location}`}>
-                <Cell className="w-0 text-sm font-medium whitespace-nowrap">{d.step}</Cell>
-                <Cell className="w-0 font-mono text-xs whitespace-nowrap">{d.location}</Cell>
-                <Cell className="text-sm text-fg-muted">{d.detail}</Cell>
-              </Row>
+              <TableRow key={`${d.step}-${d.location}`}>
+                <TableCell className="w-0 text-sm font-medium whitespace-nowrap">{d.step}</TableCell>
+                <TableCell className="w-0 font-mono text-xs whitespace-nowrap">{d.location}</TableCell>
+                <TableCell className="text-sm text-fg-muted">{d.detail}</TableCell>
+              </TableRow>
             ))}
-          </Table>
+          </DataTable>
         </div>
       ),
     },
@@ -100,7 +101,7 @@ function analysisBlocks(f: Finding): Block[] {
 export function TechnicalAnalysis({ finding }: { finding: Finding }) {
   const blocks = analysisBlocks(finding)
   return (
-    <Collapsible title={<span>Technical analysis</span>} meta={plural(blocks.length, 'section')}>
+    <ExpandableCard title={<span>Technical analysis</span>} meta={plural(blocks.length, 'section')}>
       <div className="flex flex-col gap-5 text-sm text-fg">
         {blocks.map((b) => (
           <div key={b.title}>
@@ -109,7 +110,7 @@ export function TechnicalAnalysis({ finding }: { finding: Finding }) {
           </div>
         ))}
       </div>
-    </Collapsible>
+    </ExpandableCard>
   )
 }
 

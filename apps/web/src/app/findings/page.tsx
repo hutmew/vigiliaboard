@@ -9,7 +9,7 @@ import { FilterChips, FiltersButton, withOwners } from '@/components/filters'
 import { DropdownMenu } from '@/components/menu'
 import { PageHeader } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
-import { Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
 import { Button } from '@/components/ui'
 import { plural } from '@/lib/format'
 import { useAppHref, useUpdateParams } from '@/lib/url'
@@ -92,11 +92,11 @@ export function FindingsPage() {
         <FindingsEmpty query={query} allCount={view.allCount} onViewAll={() => params.setView('all')} onClear={params.clearAll} />
       ) : (
         <TableCard label="Findings table">
-          <Table columns={COLUMNS} className="findings-table">
+          <DataTable columns={COLUMNS} className="findings-table">
             {view.pageItems.map((f) => (
               <FindingRow key={f.id} finding={f} link={detailLink(f.id, search, findingOrder)} onPreview={() => setPreviewId(f.id)} />
             ))}
-          </Table>
+          </DataTable>
           <Pagination
             page={view.page}
             pageCount={view.pageCount}

@@ -4,8 +4,9 @@ import { isActive } from '@/data/live'
 import { useFindings } from '@/data/store'
 import type { Finding, Scan } from '@/data/types'
 import { FindingStatus, SeverityBadge } from '@/components/badges'
-import { Collapsible } from '@/components/collapsible'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { ExpandableCard } from '@/components/ExpandableCard'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { PathText } from '@/components/ui'
 import { plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
@@ -21,7 +22,7 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
   const href = useAppHref()
   observed.sort((a, b) => SEVERITY_RANK[a.finding.severity.level] - SEVERITY_RANK[b.finding.severity.level] || a.finding.id.localeCompare(b.finding.id))
   return (
-    <Collapsible title="Findings from this scan" meta={isActive(scan) ? undefined : plural(observed.length, 'finding')} defaultOpen>
+    <ExpandableCard title="Findings from this scan" meta={isActive(scan) ? undefined : plural(observed.length, 'finding')} defaultOpen>
       {observed.length === 0 ? (
         <Quiet>
           {isActive(scan)
@@ -30,13 +31,13 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
         </Quiet>
       ) : (
         <div className="-m-card overflow-x-auto">
-          <Table columns={['Severity', 'Finding', 'Location', 'Matched by', 'Status']} caption="Findings this scan observed">
+          <DataTable columns={['Severity', 'Finding', 'Location', 'Matched by', 'Status']} caption="Findings this scan observed">
             {observed.map(({ finding: f, observation: o }) => (
-              <Row key={f.id}>
-                <Cell className="w-0">
+              <TableRow key={f.id}>
+                <TableCell className="w-0">
                   <SeverityBadge severity={f.severity.level} />
-                </Cell>
-                <Cell className="min-w-col-finding">
+                </TableCell>
+                <TableCell className="min-w-col-finding">
                   <Link to={href(`/findings/${f.id}`)} className="font-medium text-fg hover:underline">
                     {f.title}
                   </Link>
@@ -49,24 +50,24 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
                       </>
                     )}
                   </div>
-                </Cell>
-                <Cell className="font-mono text-xs text-fg-muted">
+                </TableCell>
+                <TableCell className="font-mono text-xs text-fg-muted">
                   <PathText path={o.location.path} />
                   <span className="whitespace-nowrap">
                     :{o.location.startLine}–{o.location.endLine}
                   </span>
-                </Cell>
-                <Cell className="text-sm whitespace-nowrap text-fg-muted" title={o.matchKey}>
+                </TableCell>
+                <TableCell className="text-sm whitespace-nowrap text-fg-muted" title={o.matchKey}>
                   {MATCH_BASIS_LABEL[o.matchBasis]}
-                </Cell>
-                <Cell>
+                </TableCell>
+                <TableCell>
                   <FindingStatus finding={f} />
-                </Cell>
-              </Row>
+                </TableCell>
+              </TableRow>
             ))}
-          </Table>
+          </DataTable>
         </div>
       )}
-    </Collapsible>
+    </ExpandableCard>
   )
 }

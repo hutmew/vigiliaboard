@@ -3,7 +3,8 @@ import type { Fix } from '@/data/types'
 import { ToneBadge } from '@/components/badges'
 import { DiffView } from '@/app/fixes/[id]/_components/DiffView'
 import { SectionCard } from '@/components/page'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { plural } from '@/lib/format'
 import { CHECK_STATUS, checksSummary } from '@/features/fixes/model'
 
@@ -43,17 +44,17 @@ function Checks({ fix }: { fix: Fix }) {
   return (
     <SectionCard title="Static verification checks" aside={checksSummary(fix)} flush>
       {fix.checks.length > 0 ? (
-        <Table className="fix-details" columns={['Result', 'Check', 'Details']} caption="Static verification checks">
+        <DataTable className="fix-details" columns={['Result', 'Check', 'Details']} caption="Static verification checks">
           {fix.checks.map((c) => (
-            <Row key={c.name}>
-              <Cell className="w-0">
+            <TableRow key={c.name}>
+              <TableCell className="w-0">
                 <ToneBadge tone={CHECK_STATUS[c.status].tone}>{CHECK_STATUS[c.status].label}</ToneBadge>
-              </Cell>
-              <Cell className="text-sm font-medium whitespace-nowrap">{c.name}</Cell>
-              <Cell className="w-full text-sm text-fg-muted">{c.description}</Cell>
-            </Row>
+              </TableCell>
+              <TableCell className="text-sm font-medium whitespace-nowrap">{c.name}</TableCell>
+              <TableCell className="w-full text-sm text-fg-muted">{c.description}</TableCell>
+            </TableRow>
           ))}
-        </Table>
+        </DataTable>
       ) : (
         <p className="p-card text-sm text-fg-muted">No checks ran.</p>
       )}

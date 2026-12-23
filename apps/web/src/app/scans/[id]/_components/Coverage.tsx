@@ -1,8 +1,9 @@
 import { Ban } from 'lucide-react'
 import { isActive } from '@/data/live'
 import type { Scan } from '@/data/types'
-import { Collapsible } from '@/components/collapsible'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { ExpandableCard } from '@/components/ExpandableCard'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { PathText } from '@/components/ui'
 import { formatClock, formatFullDate, plural } from '@/lib/format'
 import { Quiet } from './Quiet'
@@ -14,7 +15,7 @@ export function Coverage({ scan }: { scan: Scan }) {
     ...c.excluded.map((e) => ({ ...e, kind: 'Excluded' })),
   ]
   return (
-    <Collapsible
+    <ExpandableCard
       title="Not covered"
       meta={c.totalFiles > 0 ? `${c.reviewedFiles} of ${c.totalFiles} files reviewed` : undefined}
       defaultOpen
@@ -29,51 +30,51 @@ export function Coverage({ scan }: { scan: Scan }) {
         </Quiet>
       ) : (
         <div className="-m-card overflow-x-auto">
-          <Table columns={['Path', 'What happened', 'Why']} caption="Paths the scan did not cover">
+          <DataTable columns={['Path', 'What happened', 'Why']} caption="Paths the scan did not cover">
             {rows.map((r) => (
-              <Row key={`${r.kind}:${r.path}`}>
-                <Cell className="font-mono text-xs text-fg">{r.path}</Cell>
-                <Cell className="text-sm whitespace-nowrap text-fg-muted">{r.kind}</Cell>
-                <Cell className="text-sm text-fg-muted">{r.reason}</Cell>
-              </Row>
+              <TableRow key={`${r.kind}:${r.path}`}>
+                <TableCell className="font-mono text-xs text-fg">{r.path}</TableCell>
+                <TableCell className="text-sm whitespace-nowrap text-fg-muted">{r.kind}</TableCell>
+                <TableCell className="text-sm text-fg-muted">{r.reason}</TableCell>
+              </TableRow>
             ))}
-          </Table>
+          </DataTable>
         </div>
       )}
-    </Collapsible>
+    </ExpandableCard>
   )
 }
 
 export function Denials({ scan }: { scan: Scan }) {
   return (
-    <Collapsible title="Denied operations" meta={plural(scan.denials.length, 'denial')} defaultOpen>
+    <ExpandableCard title="Denied operations" meta={plural(scan.denials.length, 'denial')} defaultOpen>
       {scan.denials.length === 0 ? (
         <Quiet>The engine asked for nothing outside the scan’s limits.</Quiet>
       ) : (
         <div className="-m-card overflow-x-auto">
-          <Table columns={['Time', 'Tool', 'Target', 'Why it was denied']} caption="Operations Vigilia Board refused during the scan">
+          <DataTable columns={['Time', 'Tool', 'Target', 'Why it was denied']} caption="Operations Vigilia Board refused during the scan">
             {scan.denials.map((d) => (
-              <Row key={`${d.at}:${d.target}`}>
-                <Cell className="text-sm whitespace-nowrap text-fg-muted tnum">
+              <TableRow key={`${d.at}:${d.target}`}>
+                <TableCell className="text-sm whitespace-nowrap text-fg-muted tnum">
                   <time dateTime={d.at} title={formatFullDate(d.at)}>
                     {formatClock(d.at)}
                   </time>
-                </Cell>
-                <Cell>
+                </TableCell>
+                <TableCell>
                   <span className="inline-flex items-center gap-1 rounded-sm bg-raised px-1.5 py-0.5 font-mono text-xs text-fg">
                     <Ban aria-hidden className="size-3 text-fg-subtle" />
                     {d.tool}
                   </span>
-                </Cell>
-                <Cell className="font-mono text-xs text-fg">
+                </TableCell>
+                <TableCell className="font-mono text-xs text-fg">
                   <PathText path={d.target} />
-                </Cell>
-                <Cell className="text-sm text-fg-muted">{d.reason}</Cell>
-              </Row>
+                </TableCell>
+                <TableCell className="text-sm text-fg-muted">{d.reason}</TableCell>
+              </TableRow>
             ))}
-          </Table>
+          </DataTable>
         </div>
       )}
-    </Collapsible>
+    </ExpandableCard>
   )
 }

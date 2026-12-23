@@ -52,7 +52,7 @@
       gap: calc(var(--ag-space) * 2);
       padding: var(--ag-card-pad);
     }
-    tbody .table-row td {
+    tbody tr td {
       width: auto;
       padding: 0;
     }

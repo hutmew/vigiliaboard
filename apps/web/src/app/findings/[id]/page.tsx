@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useParams } from 'react-router'
 import { useFinding } from '@/data/store'
-import { Collapsible } from '@/components/collapsible'
+import { ExpandableCard } from '@/components/ExpandableCard'
 import { JsonView } from '@/features/findings/JsonView'
 import { NotFound, SectionCard } from '@/components/page'
 import { plural } from '@/lib/format'
@@ -20,6 +20,7 @@ export function FindingDetailPage() {
   const { id } = useParams()
   const f = useFinding(id)
   const [closing, setClosing] = useState(false)
+  const [evidenceOpen, setEvidenceOpen] = useState(false)
   const [picked, setPicked] = useState(0)
   const evidenceRef = useRef<HTMLDivElement>(null)
 
@@ -30,7 +31,7 @@ export function FindingDetailPage() {
   /** Opens Source evidence on the file an affected area points at. */
   const showEvidence = (index: number) => {
     setPicked(index)
-    evidenceRef.current?.querySelector('details')?.setAttribute('open', '')
+    setEvidenceOpen(true)
     evidenceRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -51,16 +52,21 @@ export function FindingDetailPage() {
           </SectionCard>
 
           <div ref={evidenceRef} className="scroll-mt-20">
-            <Collapsible title={<span>Source evidence</span>} meta={evidence.length ? plural(evidence.length, 'excerpt') : 'None extracted'}>
+            <ExpandableCard
+              title="Source evidence"
+              meta={evidence.length ? plural(evidence.length, 'excerpt') : 'None extracted'}
+              open={evidenceOpen}
+              onOpenChange={setEvidenceOpen}
+            >
               <SourceEvidence evidence={evidence} picked={picked} onPick={setPicked} />
-            </Collapsible>
+            </ExpandableCard>
           </div>
           <TechnicalAnalysis finding={f} />
           <Observations finding={f} />
           <Activity finding={f} />
-          <Collapsible title={<span>Raw finding data</span>} meta="JSON">
+          <ExpandableCard title={<span>Raw finding data</span>} meta="JSON">
             <JsonView value={f} className="max-h-96 break-words whitespace-pre-wrap" />
-          </Collapsible>
+          </ExpandableCard>
         </div>
 
         <FindingProperties finding={f} onClose={() => setClosing(true)} />

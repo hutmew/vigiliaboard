@@ -1,5 +1,7 @@
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { Card } from '@/components/ui/card'
+import { Table, TableBody, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { cn } from '@/lib/utils'
 import type { SortDir } from '@/lib/pagination'
 
@@ -13,11 +15,7 @@ export interface Column {
   sort?: { dir: SortDir | null; onSort: () => void }
 }
 
-/**
- * A table with a label-caps header row. Put Rows of Cells in it, inside a
- * TableCard. `foot` is the cells of a totals row under the rows.
- */
-export function Table({
+export function DataTable({
   columns,
   caption,
   foot,
@@ -31,34 +29,34 @@ export function Table({
   children: ReactNode
 }) {
   return (
-    <table className={cn('w-full border-collapse text-left', className)}>
+    <Table className={cn('text-left [&_td:not(.whitespace-nowrap)]:whitespace-normal', className)}>
       {caption && <caption className="sr-only">{caption}</caption>}
-      <thead>
-        <tr className="table-head">
+      <TableHeader>
+        <TableRow className="bg-muted/60">
           {columns.map((column) => {
             const c: Column = typeof column === 'string' ? { label: column } : column
             const dir = c.sort?.dir ?? null
             return (
-              <th
+              <TableHead
                 data-sortable={c.sort ? true : undefined}
                 key={c.label}
                 scope="col"
                 aria-sort={dir === null ? undefined : dir === 'asc' ? 'ascending' : 'descending'}
-                className={cn('px-cell-x align-middle whitespace-nowrap label-caps', c.align === 'right' && 'text-right', c.className)}
+                className={cn('text-xs text-muted-foreground', c.align === 'right' && 'text-right', c.className)}
               >
                 {c.srOnly ? <span className="sr-only">{c.label}</span> : c.sort ? <SortButton label={c.label} dir={dir} onSort={c.sort.onSort} /> : c.label}
-              </th>
+              </TableHead>
             )
           })}
-        </tr>
-      </thead>
-      <tbody>{children}</tbody>
+        </TableRow>
+      </TableHeader>
+      <TableBody>{children}</TableBody>
       {foot && (
-        <tfoot>
-          <tr className="border-t border-line-strong">{foot}</tr>
-        </tfoot>
+        <TableFooter>
+          <TableRow>{foot}</TableRow>
+        </TableFooter>
       )}
-    </table>
+    </Table>
   )
 }
 
@@ -77,21 +75,11 @@ function SortButton({ label, dir, onSort }: { label: string; dir: SortDir | null
   )
 }
 
-/** A body row: hairline divider and hover. */
-export function Row({ className, ...props }: ComponentProps<'tr'>) {
-  return <tr className={cn('table-row', className)} {...props} />
-}
-
-/** A body cell with the table's padding. */
-export function Cell({ className, ...props }: ComponentProps<'td'>) {
-  return <td className={cn('px-cell-x py-cell-y align-middle', className)} {...props} />
-}
-
 /** The card around a table (and its Pagination). Scrolls sideways when the table is wider than the page. */
 export function TableCard({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="table-frame surface-card overflow-x-auto" aria-label={label}>
+    <Card role="region" aria-label={label} className="table-frame min-w-0 gap-0 py-0">
       {children}
-    </section>
+    </Card>
   )
 }

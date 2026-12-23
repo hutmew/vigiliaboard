@@ -2,7 +2,8 @@ import { RefreshCw } from 'lucide-react'
 import { ToneBadge } from '@/components/badges'
 import { Segmented } from '@/components/controls'
 import { SectionCard } from '@/components/page'
-import { Cell, Row, Table } from '@/components/data-table/DataTable'
+import { DataTable } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
 import { Button } from '@/components/ui'
 import { AUTH_STATE, EFFORT_LABEL } from '@/data/display'
@@ -40,11 +41,11 @@ export function EngineCard({ engine: e, preset }: { engine: Engine; preset: Engi
           />
         </div>
         <div className="min-w-0 overflow-x-auto xl:col-span-3">
-          <Table className="model-table" caption={`${e.name} models`} columns={['Model', 'Reasoning effort', { label: 'Default', srOnly: true }]}>
+          <DataTable className="model-table" caption={`${e.name} models`} columns={['Model', 'Reasoning effort', { label: 'Default', srOnly: true }]}>
             {e.models.map((m) => (
               <ModelRow key={m.id} engine={e} model={m} preset={preset} />
             ))}
-          </Table>
+          </DataTable>
         </div>
       </div>
     </SectionCard>
@@ -54,11 +55,11 @@ export function EngineCard({ engine: e, preset }: { engine: Engine; preset: Engi
 function ModelRow({ engine: e, model: m, preset }: { engine: Engine; model: EngineModel; preset: EngineDefault }) {
   const isDefault = preset.model === m.id
   return (
-    <Row>
-      <Cell className="w-40 whitespace-nowrap">
+    <TableRow>
+      <TableCell className="w-40 whitespace-nowrap">
         <span className="font-medium text-fg">{m.label}</span>
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         {isDefault ? (
           <Segmented
             label={`Default reasoning effort for ${m.label}`}
@@ -69,8 +70,8 @@ function ModelRow({ engine: e, model: m, preset }: { engine: Engine; model: Engi
         ) : (
           <span className="text-sm text-fg-muted">{m.efforts.map((x) => EFFORT_LABEL[x]).join(' · ')}</span>
         )}
-      </Cell>
-      <Cell className="w-0 text-right whitespace-nowrap">
+      </TableCell>
+      <TableCell className="w-0 text-right whitespace-nowrap">
         {isDefault ? (
           <ToneBadge tone="accent">Default</ToneBadge>
         ) : (
@@ -78,7 +79,7 @@ function ModelRow({ engine: e, model: m, preset }: { engine: Engine; model: Engi
             Make default
           </Button>
         )}
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }

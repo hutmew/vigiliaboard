@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router'
 import type { Cost, UsageTotals } from '@/data/metrics'
 import { SectionCard } from '@/components/page'
-import { Cell, Row, Table, type Column } from '@/components/data-table/DataTable'
+import { DataTable, type Column } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { Pagination } from '@/components/data-table/Pagination'
 import { cn } from '@/lib/utils'
 import { formatCompact, plural } from '@/lib/format'
@@ -39,7 +40,7 @@ export function RepositoryTable({
       flush
     >
       <div className="overflow-x-auto">
-        <Table
+        <DataTable
           columns={COLUMNS}
           caption="Usage by repository"
           className="text-sm"
@@ -57,7 +58,7 @@ export function RepositoryTable({
           {view.pageItems.map((r) => (
             <UsageRow key={r.repo.id} row={r} href={scopeTo(r.repo.id)} scoped={query.repo !== null} />
           ))}
-        </Table>
+        </DataTable>
       </div>
       <Pagination page={view.page} pageCount={view.pageCount} rows={query.rows} total={view.byRepository.length} onPage={onPage} onRows={onRows} />
     </SectionCard>
@@ -66,8 +67,8 @@ export function RepositoryTable({
 
 function UsageRow({ row: r, href, scoped }: { row: RepositoryUsage; href: string; scoped: boolean }) {
   return (
-    <Row>
-      <Cell>
+    <TableRow>
+      <TableCell>
         {scoped ? (
           <span className="font-medium">{r.repo.fullName}</span>
         ) : (
@@ -75,9 +76,9 @@ function UsageRow({ row: r, href, scoped }: { row: RepositoryUsage; href: string
             {r.repo.fullName}
           </Link>
         )}
-      </Cell>
+      </TableCell>
       <TotalsCells totals={r.totals} />
-    </Row>
+    </TableRow>
   )
 }
 
@@ -85,18 +86,18 @@ function UsageRow({ row: r, href, scoped }: { row: RepositoryUsage; href: string
 function TotalsCells({ totals: t }: { totals: UsageTotals }) {
   return (
     <>
-      <Cell className="text-right tnum">{t.scans.toLocaleString('en-US')}</Cell>
-      <Cell className="text-right text-fg-muted tnum">{formatCompact(t.inputTokens)}</Cell>
-      <Cell className="text-right text-fg-muted tnum">{formatCompact(t.outputTokens)}</Cell>
-      <Cell className="text-right tnum">
+      <TableCell className="text-right tnum">{t.scans.toLocaleString('en-US')}</TableCell>
+      <TableCell className="text-right text-fg-muted tnum">{formatCompact(t.inputTokens)}</TableCell>
+      <TableCell className="text-right text-fg-muted tnum">{formatCompact(t.outputTokens)}</TableCell>
+      <TableCell className="text-right tnum">
         <CostCell cost={t.byBilling.key_owner} />
-      </Cell>
-      <Cell className="text-right tnum">
+      </TableCell>
+      <TableCell className="text-right tnum">
         <CostCell cost={t.byBilling.subscription_quota} title={QUOTA_NOTE} />
-      </Cell>
-      <Cell className="text-right tnum">
+      </TableCell>
+      <TableCell className="text-right tnum">
         <CostCell cost={t.cost} strong />
-      </Cell>
+      </TableCell>
     </>
   )
 }

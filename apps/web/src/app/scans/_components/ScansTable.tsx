@@ -2,7 +2,8 @@ import { Link } from 'react-router'
 import { engineById, modelLabel, repositoryById } from '@/data/base'
 import { EFFORT_LABEL, SCAN_STATUS } from '@/data/display'
 import type { Scan } from '@/data/types'
-import { Cell, Row, Table, TableCard } from '@/components/data-table/DataTable'
+import { DataTable, TableCard } from '@/components/data-table/DataTable'
+import { TableCell, TableRow } from '@/components/ui/table'
 import { Pagination } from '@/components/data-table/Pagination'
 import { formatClock, formatDuration, plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
@@ -29,11 +30,11 @@ export function ScansTable({ query, view, params, now }: {
 }) {
   return (
     <TableCard label="Scans table">
-      <Table className="stack-list scan-list" columns={COLUMNS}>
+      <DataTable className="stack-list scan-list" columns={COLUMNS}>
         {view.pageItems.map((s) => (
           <ScanRow key={s.id} scan={s} now={now} />
         ))}
-      </Table>
+      </DataTable>
       <Pagination
         page={view.page}
         pageCount={view.pageCount}
@@ -53,11 +54,11 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
   const active = SCAN_STATUS[s.status].active
 
   return (
-    <Row>
-      <Cell className="text-sm text-fg-muted">
+    <TableRow>
+      <TableCell className="text-sm text-fg-muted">
         <DayClock iso={startedOrQueued(s)} />
-      </Cell>
-      <Cell className="min-w-col-finding">
+      </TableCell>
+      <TableCell className="min-w-col-finding">
         <Link to={href(`/scans/${s.id}`)} className="font-medium text-fg hover:underline">
           {s.name}
         </Link>
@@ -70,20 +71,20 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
           <span aria-hidden>·</span>
           <span className="font-mono">{s.id}</span>
         </div>
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <ScopeText scope={s.scope} />
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <EngineText scan={s} />
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <Initiator by={s.initiatedBy} />
-      </Cell>
-      <Cell>
+      </TableCell>
+      <TableCell>
         <ScanState scan={s} />
-      </Cell>
-      <Cell data-label="Findings" className="text-right text-sm tnum">
+      </TableCell>
+      <TableCell data-label="Findings" className="text-right text-sm tnum">
         {s.findingsCount === null ? (
           <span
             className="text-fg-subtle"
@@ -94,8 +95,8 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
         ) : (
           s.findingsCount
         )}
-      </Cell>
-      <Cell data-label="Duration" className="text-right text-sm whitespace-nowrap text-fg-muted tnum">
+      </TableCell>
+      <TableCell data-label="Duration" className="text-right text-sm whitespace-nowrap text-fg-muted tnum">
         {duration === null ? (
           <span className="text-fg-subtle" title={`Queued at ${formatClock(s.queuedAt)}`}>
             –
@@ -103,8 +104,8 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
         ) : (
           <span title={active ? 'Running' : undefined}>{formatDuration(duration)}</span>
         )}
-      </Cell>
-    </Row>
+      </TableCell>
+    </TableRow>
   )
 }
 

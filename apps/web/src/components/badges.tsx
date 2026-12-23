@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/badge'
 import { CircleCheck, CircleDashed, CircleDot, CircleEllipsis, CirclePlay } from 'lucide-react'
 import type { ReactNode } from 'react'
 import {
@@ -14,14 +15,9 @@ import { cn } from '@/lib/utils'
 
 export function CountBadge({ children, accent = false }: { children: ReactNode; accent?: boolean }) {
   return (
-    <span
-      className={cn(
-        'inline-flex min-w-5 items-center justify-center rounded-pill px-1.5 text-xs font-medium tnum',
-        accent ? 'bg-primary text-fg-on-accent' : 'bg-selected text-fg-muted',
-      )}
-    >
+    <Badge variant={accent ? 'default' : 'secondary'} className="min-w-5 px-1.5 tnum">
       {children}
-    </span>
+    </Badge>
   )
 }
 
@@ -44,13 +40,13 @@ const TONE_DOT: Record<Tone, string> = {
 /** A small label with a coloured dot. The word carries the meaning; the tone only supports it. */
 export function ToneBadge({ tone, children, title }: { tone: Tone; children: ReactNode; title?: string }) {
   return (
-    <span
+    <Badge
       data-tone={tone} title={title}
-      className={cn('inline-flex items-center gap-1.5 rounded-pill px-2 py-1 text-xs font-medium whitespace-nowrap', TONE[tone])}
+      className={TONE[tone]}
     >
       <span className={cn('size-1.5 rounded-full', TONE_DOT[tone])} />
       {children}
-    </span>
+    </Badge>
   )
 }
 
@@ -90,16 +86,13 @@ export function SeverityGlyph({ severity, className }: { severity: Severity; cla
 
 export function SeverityBadge({ severity }: { severity: Severity }) {
   return (
-    <span
+    <Badge
       data-severity={severity}
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-xs font-strong whitespace-nowrap',
-        SEV_SOFT[severity],
-      )}
+      className={cn('rounded-sm font-strong', SEV_SOFT[severity])}
     >
       <SeverityGlyph severity={severity} />
       {SEVERITY_LABEL[severity]}
-    </span>
+    </Badge>
   )
 }
 
