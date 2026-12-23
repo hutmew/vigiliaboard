@@ -16,7 +16,7 @@ import { FACET_LIST, SORTS, parseQuery, scansParams, statusGroup, viewScans } fr
 import { ScansTable } from './_components/ScansTable'
 import { ScansEmpty } from './_components/ScansEmpty'
 
-export function ScansPage() {
+export default function ScansPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
   const newScan = useNewScanPanel()

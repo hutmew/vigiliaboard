@@ -23,7 +23,7 @@ import { FindingsEmpty } from './_components/FindingsEmpty'
 import { SeverityStatusMatrix } from './_components/SeverityStatusMatrix'
 import './findings.css'
 
-export function FindingsPage() {
+export default function FindingsPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
   const all = useFindings()

@@ -16,7 +16,7 @@ import { Progress, RecentFiles } from './_components/Progress'
 import { Runs } from './_components/Runs'
 import { ScanDetails } from './_components/ScanDetails'
 
-export function ScanDetailPage() {
+export default function ScanDetailPage() {
   const { id } = useParams()
   const { scan, now } = useLiveScan(id)
   const href = useAppHref()

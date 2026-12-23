@@ -16,7 +16,7 @@ import { StateBand } from './_components/StateBand'
 import { TechnicalAnalysis } from './_components/TechnicalAnalysis'
 import './detail.css'
 
-export function FindingDetailPage() {
+export default function FindingDetailPage() {
   const { id } = useParams()
   const f = useFinding(id)
   const [closing, setClosing] = useState(false)

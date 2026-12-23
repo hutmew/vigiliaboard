@@ -9,7 +9,7 @@ import { FixStatus } from './_components/FixStatus'
 import { FixChanges } from './_components/FixChanges'
 import { AffectedFindings } from './_components/AffectedFindings'
 
-export function FixDetailPage() {
+export default function FixDetailPage() {
   const { id } = useParams()
   const fix = useFix(id)
   const findings = useFindings()

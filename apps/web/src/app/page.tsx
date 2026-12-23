@@ -16,7 +16,7 @@ import { SeverityRing } from './_components/overview/SeverityRing'
 import { Trend } from './_components/overview/Trend'
 import './overview.css'
 
-export function OverviewPage() {
+export default function OverviewPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
   const scope = useRepoScope()

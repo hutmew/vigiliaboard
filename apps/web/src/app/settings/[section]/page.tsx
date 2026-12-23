@@ -1,5 +1,5 @@
 import { Building2, CircleOff, UserRound } from 'lucide-react'
-import { NavLink, useParams } from 'react-router'
+import { Navigate, NavLink, useParams } from 'react-router'
 import { NotFound, PageHeader } from '@/components/page'
 import { builtInEnginesSupported } from '@/data/base'
 import { cn } from '@/lib/utils'
@@ -27,11 +27,10 @@ const SECTIONS = [
   },
 ] as const
 
-export const defaultSettingsPath = `/settings/${SECTIONS[0].value}`
-
-export function SettingsPage() {
+export default function SettingsPage() {
   const { section = '' } = useParams()
   const href = useAppHref()
+  if (!section) return <Navigate to={href(`/settings/${SECTIONS[0].value}`)} replace />
   const current = SECTIONS.find((s) => s.value === section)
 
   return (

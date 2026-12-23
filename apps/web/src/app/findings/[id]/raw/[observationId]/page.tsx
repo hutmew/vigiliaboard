@@ -16,7 +16,7 @@ import { ReportMetadata } from './_components/ReportMetadata'
 import { rawReport } from './_lib/rawReport'
 import '../../detail.css'
 
-export function RawObservationPage() {
+export default function RawObservationPage() {
   const { id, observationId } = useParams()
   const href = useAppHref()
   const findingHref = useFindingHref()

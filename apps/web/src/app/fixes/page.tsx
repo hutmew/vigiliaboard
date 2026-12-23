@@ -14,7 +14,7 @@ import { useAppHref, useUpdateParams } from '@/lib/url'
 import { FixRow } from './_components/FixRow'
 import { FACET_LIST, fixesParams, isNarrowed, parseQuery, viewFixes } from './_lib/query'
 
-export function FixesPage() {
+export default function FixesPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
   const query = parseQuery(sp)

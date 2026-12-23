@@ -13,7 +13,7 @@ import { useUpdateParams } from '@/lib/url'
 import { FACET_LIST, activeFilterCount, buildRows, describeSort, parseQuery, repositoriesParams, viewRepositories } from './_lib/model'
 import { RepositoriesTable } from './_components/RepositoriesTable'
 
-export function RepositoriesPage() {
+export default function RepositoriesPage() {
   const [sp] = useSearchParams()
   const update = useUpdateParams()
   const query = parseQuery(sp)

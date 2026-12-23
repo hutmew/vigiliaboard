@@ -14,7 +14,7 @@ import { Totals } from './_components/Totals'
 const REPORTING = ENGINE_OPTIONS.filter((e) => e.capabilities.costReporting === 'yes').map((e) => e.name)
 const ESTIMATED = ENGINE_OPTIONS.filter((e) => e.capabilities.costReporting !== 'yes').map((e) => e.name)
 
-export function UsagePage() {
+export default function UsagePage() {
   const [sp] = useSearchParams()
   const query = parseQuery(sp)
   const params = usageParams(useUpdateParams())
