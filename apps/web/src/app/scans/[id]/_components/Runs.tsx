@@ -49,9 +49,9 @@ export function Runs({ scan, now }: { scan: Scan; now: number }) {
           >
             {rowsOf(scan.runs).map(({ run: r, waiting }) => (
               <TableRow key={r.id}>
-                <TableCell className="text-sm text-fg-muted">{STAGE_LABEL[r.stage]}</TableCell>
+                <TableCell className="whitespace-normal text-sm text-fg-muted">{STAGE_LABEL[r.stage]}</TableCell>
                 {waiting.length > 0 ? (
-                  <TableCell className="text-sm text-fg-muted" title={[r, ...waiting].map((w) => w.subject).join('\n')}>
+                  <TableCell className="whitespace-normal text-sm text-fg-muted" title={[r, ...waiting].map((w) => w.subject).join('\n')}>
                     {r.subject} and {plural(waiting.length, 'more', 'more')}, waiting for a free slot
                   </TableCell>
                 ) : (
@@ -59,8 +59,8 @@ export function Runs({ scan, now }: { scan: Scan; now: number }) {
                     {r.subject}
                   </TableCell>
                 )}
-                <TableCell className="text-sm text-fg-muted">{EFFORT_LABEL[r.effort]}</TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal text-sm text-fg-muted">{EFFORT_LABEL[r.effort]}</TableCell>
+                <TableCell className="whitespace-normal">
                   <div className="flex flex-col items-start gap-1">
                     <ToneBadge tone={RUN_STATUS[r.status].tone}>{RUN_STATUS[r.status].label}</ToneBadge>
                     {r.terminalReason && <span className="text-xs text-fg-subtle">{r.terminalReason}</span>}

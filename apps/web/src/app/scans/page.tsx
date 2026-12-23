@@ -8,7 +8,7 @@ import { SearchField, Segmented } from '@/components/controls'
 import { FilterChips, FiltersButton } from '@/components/filters'
 import { DropdownMenu } from '@/components/menu'
 import { PageHeader } from '@/components/page'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useNewScanPanel, useUpdateParams } from '@/lib/url'
 import { METHODS } from '@/features/scans/model'
@@ -31,7 +31,7 @@ export function ScansPage() {
     <div className="flex flex-col gap-section">
       <PageHeader
         title="Scans"
-        actions={newScan && <Button kind="primary" onClick={() => newScan.show()}><Plus className="size-icon" />New scan</Button>}
+        actions={newScan && <Button onClick={() => newScan.show()}><Plus className="size-icon" />New scan</Button>}
         aside={<ActiveScans scans={view.scoped} onShow={params.showActive} />}
         description={
           <>

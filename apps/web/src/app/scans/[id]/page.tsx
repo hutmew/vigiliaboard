@@ -5,7 +5,8 @@ import { repositoryById } from '@/data/base'
 import { SCAN_METHOD_LABEL, SCAN_STATUS, type Tone } from '@/data/display'
 import { isActive, useLiveScan } from '@/data/live'
 import { NotFound, PageHeader } from '@/components/page'
-import { Button, TextLink } from '@/components/ui'
+import { TextLink } from '@/components/TextLink'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAppHref, useNewScanPanel } from '@/lib/url'
 import { ScanState } from '@/features/scans/parts'
@@ -39,7 +40,7 @@ export function ScanDetailPage() {
         }
         actions={
           newScan && !active && (
-            <Button onClick={() => newScan.show(scan.id)}>
+            <Button variant="outline" onClick={() => newScan.show(scan.id)}>
               <RotateCcw className="size-icon" />
               Run again
             </Button>

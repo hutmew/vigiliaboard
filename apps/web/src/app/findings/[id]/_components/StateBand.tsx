@@ -1,8 +1,9 @@
+import { Card } from '@/components/ui/card'
 import type { ReactNode } from 'react'
 import { CLOSE_REASON_LABEL, DETECTION_LABEL, FIX_STATUS_LABEL, VALIDATION_LABEL, VALIDATION_METHOD_LABEL } from '@/data/display'
 import type { Finding } from '@/data/types'
 import { WorkflowIcon } from '@/components/badges'
-import { TextLink } from '@/components/ui'
+import { TextLink } from '@/components/TextLink'
 import { cn } from '@/lib/utils'
 import { useAppHref } from '@/lib/url'
 import { DETECTION_HINT, FIX_HINT, VALIDATION_HINT, WORKFLOW_HINT, workflowText } from '../_lib/workflow'
@@ -50,7 +51,7 @@ export function StateBand({ finding: f }: { finding: Finding }) {
     },
   ]
   return (
-    <section aria-label="State" className="finding-states grid grid-cols-4 surface-card">
+    <Card role="region" aria-label="State" className="finding-states grid grid-cols-4 gap-0 py-0">
       {axes.map((a, i) => (
         <div key={a.label} className={cn('flex min-w-0 flex-col gap-1.5 px-card py-4', i > 0 && 'border-l border-line')}>
           <span className="label-caps">{a.label}</span>
@@ -60,6 +61,6 @@ export function StateBand({ finding: f }: { finding: Finding }) {
           </span>
         </div>
       ))}
-    </section>
+    </Card>
   )
 }

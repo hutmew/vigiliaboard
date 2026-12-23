@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { Radar, ShieldExclamationPoint } from 'lucide-react'
 import { engineById, modelLabel } from '@/data/base'
 import { SEVERITY_LABEL } from '@/data/display'
@@ -7,7 +7,8 @@ import { SeverityBadge, ToneBadge } from '@/components/badges'
 import { JsonView } from '@/features/findings/JsonView'
 import { NotFound, PageHeader, SectionCard } from '@/components/page'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
-import { ButtonLink, TextLink } from '@/components/ui'
+import { TextLink } from '@/components/TextLink'
+import { buttonVariants } from '@/components/ui/button'
 import { formatFullDate } from '@/lib/format'
 import { useFindingHref, useAppHref } from '@/lib/url'
 import { REPORTED_STATUS_LABEL, lineRange } from '@/features/findings/observations'
@@ -41,14 +42,14 @@ export function RawObservationPage() {
         }
         actions={
           <>
-            <ButtonLink to={findingHref(`/findings/${f.id}`)}>
+            <Link to={findingHref(`/findings/${f.id}`)} className={buttonVariants({ variant: 'outline' })}>
               <ShieldExclamationPoint className="size-icon" />
               View canonical finding
-            </ButtonLink>
-            <ButtonLink to={href(`/scans/${o.scanId}`)}>
+            </Link>
+            <Link to={href(`/scans/${o.scanId}`)} className={buttonVariants({ variant: 'outline' })}>
               <Radar className="size-icon" />
               View scan
-            </ButtonLink>
+            </Link>
           </>
         }
       />

@@ -7,7 +7,7 @@ import { FindingStatus, SeverityBadge } from '@/components/badges'
 import { ExpandableCard } from '@/components/ExpandableCard'
 import { DataTable } from '@/components/data-table/DataTable'
 import { TableCell, TableRow } from '@/components/ui/table'
-import { PathText } from '@/components/ui'
+import { PathText } from '@/components/PathText'
 import { plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
 import { Quiet } from './Quiet'
@@ -37,7 +37,7 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
                 <TableCell className="w-0">
                   <SeverityBadge severity={f.severity.level} />
                 </TableCell>
-                <TableCell className="min-w-col-finding">
+                <TableCell className="whitespace-normal min-w-col-finding">
                   <Link to={href(`/findings/${f.id}`)} className="font-medium text-fg hover:underline">
                     {f.title}
                   </Link>
@@ -51,7 +51,7 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
                     )}
                   </div>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-fg-muted">
+                <TableCell className="whitespace-normal font-mono text-xs text-fg-muted">
                   <PathText path={o.location.path} />
                   <span className="whitespace-nowrap">
                     :{o.location.startLine}–{o.location.endLine}
@@ -60,7 +60,7 @@ export function ObservedFindings({ scan }: { scan: Scan }) {
                 <TableCell className="text-sm whitespace-nowrap text-fg-muted" title={o.matchKey}>
                   {MATCH_BASIS_LABEL[o.matchBasis]}
                 </TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   <FindingStatus finding={f} />
                 </TableCell>
               </TableRow>

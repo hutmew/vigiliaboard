@@ -1,5 +1,7 @@
-import { Check, Monitor, Moon, Sun } from 'lucide-react'
+import { Monitor, Moon, Sun } from 'lucide-react'
 import { ErrorText } from '@/components/form'
+import { Label } from '@/components/ui/label'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { useTheme, type Theme } from '@/lib/theme'
 
 const THEMES = [
@@ -11,37 +13,22 @@ const THEMES = [
 export function Appearance() {
   const { preference, setTheme, saved } = useTheme()
   return (
-    <fieldset className="grid min-w-0 grid-cols-3 gap-2 sm:gap-4">
-      <legend className="sr-only">Theme</legend>
+    <RadioGroup aria-label="Theme" name="theme" value={preference} onValueChange={setTheme} className="min-w-0 grid-cols-3 sm:gap-4">
       {THEMES.map(({ value, label, Icon }) => (
-        <label key={value} className="relative min-w-0">
-          <input
-            type="radio"
-            name="theme"
-            value={value}
-            checked={preference === value}
-            onChange={() => setTheme(value)}
-            className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0"
-          />
-          <span className="block overflow-hidden rounded-md border border-line-strong transition-colors peer-hover:border-primary peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-focus">
-            <span className="theme-sample">
-              {value !== 'dark' && <ThemePreview theme="light" />}
-              {value !== 'light' && <ThemePreview theme="dark" />}
-            </span>
-            <span className="flex items-center justify-center gap-1 px-1 py-2.5 text-xs font-medium sm:justify-start sm:gap-2 sm:px-3 sm:text-sm">
-              <Icon aria-hidden className="hidden size-icon text-fg-muted sm:inline" strokeWidth={1.7} />
-              {label}
-              {preference === value && (
-                <span className="grid size-3.5 shrink-0 place-items-center rounded-full bg-primary text-fg-on-accent sm:ml-auto sm:size-4">
-                  <Check aria-hidden className="size-2.5 sm:size-3" strokeWidth={3} />
-                </span>
-              )}
-            </span>
+        <Label key={value} className="block min-w-0 cursor-pointer overflow-hidden rounded-md border hover:border-primary has-data-checked:border-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
+          <span className="theme-sample">
+            {value !== 'dark' && <ThemePreview theme="light" />}
+            {value !== 'light' && <ThemePreview theme="dark" />}
           </span>
-        </label>
+          <span className="flex items-center justify-center gap-1 px-1 py-2.5 text-xs sm:justify-start sm:gap-2 sm:px-3 sm:text-sm">
+            <Icon aria-hidden className="hidden size-icon text-fg-muted sm:inline" strokeWidth={1.7} />
+            {label}
+            <RadioGroupItem value={value} aria-label={label} className="sm:ml-auto" />
+          </span>
+        </Label>
       ))}
       {!saved && <div role="alert" className="col-span-full"><ErrorText>Theme changed for this session only. Browser storage is unavailable.</ErrorText></div>}
-    </fieldset>
+    </RadioGroup>
   )
 }
 

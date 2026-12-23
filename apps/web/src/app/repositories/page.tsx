@@ -7,7 +7,7 @@ import { useFindings } from '@/data/store'
 import { SearchField } from '@/components/controls'
 import { FilterChips, FiltersButton, withOwners } from '@/components/filters'
 import { EmptyState, PageHeader } from '@/components/page'
-import { TextButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useUpdateParams } from '@/lib/url'
 import { FACET_LIST, activeFilterCount, buildRows, describeSort, parseQuery, repositoriesParams, viewRepositories } from './_lib/model'
@@ -32,7 +32,7 @@ export function RepositoriesPage() {
           scoped ? (
             <>
               Showing {scoped.fullName}, the repository picked in the top bar.{' '}
-              <TextButton onClick={() => update({ repo: null, page: null })}>Show all repositories</TextButton>
+              <Button variant="link" onClick={() => update({ repo: null, page: null })}>Show all repositories</Button>
             </>
           ) : (
             <>
@@ -60,7 +60,7 @@ export function RepositoriesPage() {
           body={
             query.q || activeFilterCount(query.selected) > 0 ? 'Nothing matches this search and these filters.' : 'No repository is connected yet.'
           }
-          action={(query.q || activeFilterCount(query.selected) > 0) && <TextButton onClick={params.clearAll}>Clear search and filters</TextButton>}
+          action={(query.q || activeFilterCount(query.selected) > 0) && <Button variant="link" onClick={params.clearAll}>Clear search and filters</Button>}
         />
       ) : (
         <RepositoriesTable query={query} view={view} params={params} />

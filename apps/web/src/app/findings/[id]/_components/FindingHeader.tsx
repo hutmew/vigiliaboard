@@ -7,7 +7,7 @@ import { setWorkflow, startFix, useFindings } from '@/data/store'
 import type { Finding } from '@/data/types'
 import { SeverityBadge } from '@/components/badges'
 import { DropdownMenu } from '@/components/menu'
-import { Button, ButtonLink } from '@/components/ui'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { formatFullDate, formatShortDate } from '@/lib/format'
 import { useFindingHref, useAppHref } from '@/lib/url'
 import { parseQuery, viewFindings } from '@/features/findings/model'
@@ -44,20 +44,20 @@ export function FindingHeader({ finding: f, onClose }: { finding: Finding; onClo
           <time className="tnum" dateTime={f.lastSeenAt} title={formatFullDate(f.lastSeenAt)}>Last seen {formatShortDate(f.lastSeenAt)}</time>
         </div>
         <div className="finding-actions flex flex-wrap items-center gap-2">
-          {step && <Button onClick={() => setWorkflow([f.id], step.to)}>{step.label}</Button>}
+          {step && <Button variant="outline" onClick={() => setWorkflow([f.id], step.to)}>{step.label}</Button>}
           <DropdownMenu label="Assign" icon={UserPlus} items={ownerItems(f, users)} />
-          {f.state.workflow !== 'closed' && <Button onClick={onClose}>Close…</Button>}
+          {f.state.workflow !== 'closed' && <Button variant="outline" onClick={onClose}>Close…</Button>}
           {fix?.kind === 'start' && (
-            <Button kind="primary" onClick={() => startFix([f.id])}>
+            <Button onClick={() => startFix([f.id])}>
               <Wrench className="size-icon" />
               {fix.label}
             </Button>
           )}
           {fix?.kind === 'open' && (
-            <ButtonLink kind={fix.primary ? 'primary' : 'secondary'} to={href(`/fixes/${fix.fixId}`)}>
+            <Link to={href(`/fixes/${fix.fixId}`)} className={buttonVariants({ variant: fix.primary ? 'default' : 'outline' })}>
               <Wrench className="size-icon" />
               {fix.label}
-            </ButtonLink>
+            </Link>
           )}
         </div>
       </div>

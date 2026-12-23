@@ -51,7 +51,7 @@ function Checks({ fix }: { fix: Fix }) {
                 <ToneBadge tone={CHECK_STATUS[c.status].tone}>{CHECK_STATUS[c.status].label}</ToneBadge>
               </TableCell>
               <TableCell className="text-sm font-medium whitespace-nowrap">{c.name}</TableCell>
-              <TableCell className="w-full text-sm text-fg-muted">{c.description}</TableCell>
+              <TableCell className="whitespace-normal w-full text-sm text-fg-muted">{c.description}</TableCell>
             </TableRow>
           ))}
         </DataTable>

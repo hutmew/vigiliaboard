@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router'
 import { ChartColumn } from 'lucide-react'
 import { repositories, repositoryById } from '@/data/base'
 import { EmptyState, PageHeader } from '@/components/page'
-import { TextButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useUpdateParams } from '@/lib/url'
 import { ENGINE_OPTIONS, isFiltered, parseQuery, periodLabel, usageParams, viewUsage } from './_lib/model'
@@ -41,7 +41,7 @@ export function UsagePage() {
           icon={ChartColumn}
           title="No usage in this period"
           body={isFiltered(query) ? `No scan ran on ${scopeName} with these filters.` : `No scan ran on ${scopeName} in the ${periodLabel(query.days).toLowerCase()}.`}
-          action={isFiltered(query) && <TextButton onClick={params.resetFilters}>Reset filters</TextButton>}
+          action={isFiltered(query) && <Button variant="link" onClick={params.resetFilters}>Reset filters</Button>}
         />
       ) : (
         <>

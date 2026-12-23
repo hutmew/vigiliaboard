@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { useSearchParams } from 'react-router'
 import { CalendarDays } from 'lucide-react'
 import { SEVERITIES } from '@/data/display'
@@ -22,7 +23,7 @@ export function Trend({ findings, scope, total, priority }: { findings: Finding[
     ? [{ label: 'New', values: daily.map((d) => d.new) }, { label: 'Fixed', values: daily.map((d) => d.fixed) }]
     : [{ label: 'Open', values: history.map((d) => d.open) }, { label: 'Critical & high', values: history.map((d) => d.priority) }]
   return (
-    <section className="surface-card min-w-0 p-card" aria-label="Finding trends">
+    <Card role="region" className="min-w-0 gap-0 p-card" aria-label="Finding trends">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-lg font-heading tracking-heading">Finding trends</h2>
         <DropdownMenu label={`Last ${days} days`} icon={CalendarDays}
@@ -35,6 +36,6 @@ export function Trend({ findings, scope, total, priority }: { findings: Finding[
       </div>
       <LineChart key={days} label="Findings by day" height={185} x={history.map((d) => d.date)} formatX={formatShortDate}
         series={series.map((s, i) => ({ ...s, key: s.label, color: chartColor(i) }))} />
-    </section>
+    </Card>
   )
 }

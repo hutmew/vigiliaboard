@@ -16,7 +16,7 @@ export function FixRow({ item: { fix, findings, severities } }: { item: FixItem 
 
   return (
     <TableRow>
-      <TableCell className="min-w-col-finding">
+      <TableCell className="whitespace-normal min-w-col-finding">
         <Link to={href(`/fixes/${fix.id}`)} className="font-medium text-fg hover:underline">
           {fix.title}
         </Link>
@@ -25,13 +25,13 @@ export function FixRow({ item: { fix, findings, severities } }: { item: FixItem 
         </div>
       </TableCell>
       <TableCell className="text-sm whitespace-nowrap text-fg-muted">{repositoryById(fix.repositoryId)?.fullName ?? fix.repositoryId}</TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <span title={breakdown} className="flex items-center gap-2 whitespace-nowrap">
           {top && <SeverityBadge severity={top} />}
           <span className="text-sm text-fg-muted">{plural(findings.length, 'finding')}</span>
         </span>
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <div className="flex flex-col items-start gap-1">
           <FixStateBadge state={fix.status} />
           <StatusNote fix={fix} />

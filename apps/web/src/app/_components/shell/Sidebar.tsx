@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { Link, NavLink } from 'react-router'
 import { BookMarked, X } from 'lucide-react'
 import { repositories } from '@/data/base'
@@ -45,9 +46,9 @@ export function Sidebar({ close, onLogOut }: { close?: () => void; onLogOut: () 
           <Wordmark />
         </Link>
         {close && (
-          <button type="button" className="grid size-9 place-items-center rounded-md hover:bg-hover" aria-label="Close navigation" onClick={close}>
+          <Button variant="ghost" size="icon" aria-label="Close navigation" onClick={close}>
             <X className="size-5" />
-          </button>
+          </Button>
         )}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3.5">

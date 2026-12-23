@@ -1,10 +1,11 @@
+import { Card } from '@/components/ui/card'
 import { engineModelLabel } from '@/data/base'
 import { useUsers } from '@/data/profile'
 import { LEVEL_LABEL } from '@/data/display'
 import type { Finding, Level } from '@/data/types'
 import { SeverityBadge } from '@/components/badges'
 import { DropdownMenu } from '@/components/menu'
-import { Avatar } from '@/components/ui'
+import { UserAvatar } from '@/components/UserAvatar'
 import { formatShortDate, plural } from '@/lib/format'
 import { ownerItems, statusItems, workflowText } from '../_lib/workflow'
 import { RailRow } from './RailRow'
@@ -15,14 +16,14 @@ export function FindingProperties({ finding: f, onClose }: { finding: Finding; o
   const owner = users.find((u) => u.id === f.state.ownerId)
   const observedBy = groupObservers(f)
   return (
-    <aside aria-label="Finding properties" className="flex w-72 shrink-0 flex-col divide-y divide-line surface-card">
+    <Card role="complementary" aria-label="Finding properties" className="w-72 shrink-0 divide-y divide-line gap-0 py-0">
       <RailRow label="Status">
         <DropdownMenu label={workflowText(f)} items={statusItems(f, onClose)} align="start" />
         {f.state.workflow === 'closed' && f.state.closeNote && <Reason text={f.state.closeNote} />}
       </RailRow>
       <RailRow label="Owner">
         <div className="flex max-w-full items-center gap-2">
-          {owner && <Avatar user={owner} />}
+          {owner && <UserAvatar user={owner} />}
           <DropdownMenu label={owner?.name ?? 'Unassigned'} items={ownerItems(f, users)} align="start" />
         </div>
       </RailRow>
@@ -55,7 +56,7 @@ export function FindingProperties({ finding: f, onClose }: { finding: Finding; o
         <span className="font-mono text-xs break-all text-fg-muted">{f.ruleId}</span>
         {f.cwe.length > 0 && <span className="text-xs text-fg-muted">{f.cwe.join(', ')}</span>}
       </RailRow>
-    </aside>
+    </Card>
   )
 }
 

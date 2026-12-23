@@ -7,7 +7,8 @@ import { FilterChips, FiltersButton } from '@/components/filters'
 import { EmptyState, PageHeader } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
 import { DataTable, TableCard } from '@/components/data-table/DataTable'
-import { TextButton, TextLink } from '@/components/ui'
+import { TextLink } from '@/components/TextLink'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useAppHref, useUpdateParams } from '@/lib/url'
 import { FixRow } from './_components/FixRow'
@@ -48,7 +49,7 @@ export function FixesPage() {
           icon={SearchX}
           title="No fixes match"
           body="Nothing matches this search and these filters."
-          action={isNarrowed(query) && <TextButton onClick={params.clearAll}>Clear search and filters</TextButton>}
+          action={isNarrowed(query) && <Button variant="link" onClick={params.clearAll}>Clear search and filters</Button>}
         />
       ) : (
         <TableCard label="Fixes table">

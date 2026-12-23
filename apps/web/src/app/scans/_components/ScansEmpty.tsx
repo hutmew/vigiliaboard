@@ -1,6 +1,6 @@
 import { Radar, SearchX } from 'lucide-react'
 import { EmptyState } from '@/components/page'
-import { TextButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { activeFilterCount, type ScansQuery } from '../_lib/model'
 
 export function ScansEmpty({
@@ -23,7 +23,7 @@ export function ScansEmpty({
         icon={Radar}
         title="No scans yet"
         body={`Nothing has scanned ${scopeName} yet.`}
-        action={onNewScan && <TextButton onClick={onNewScan}>Start a scan</TextButton>}
+        action={onNewScan && <Button variant="link" onClick={onNewScan}>Start a scan</Button>}
       />
     )
   }
@@ -38,7 +38,7 @@ export function ScansEmpty({
       icon={SearchX}
       title="No scans match"
       body={`No scan in ${scopeName} matches ${narrowing.join(' and ') || 'this view'}.`}
-      action={<TextButton onClick={onClear}>Clear search and filters</TextButton>}
+      action={<Button variant="link" onClick={onClear}>Clear search and filters</Button>}
     />
   )
 }

@@ -7,7 +7,6 @@
   --ag-bg-overlay: #ffffff;
   --ag-bg-hover: #f4f5fa;
   --ag-bg-selected: #eeedff;
-  --ag-scrim: rgb(14 17 39 / 0.42);
   --ag-fg: #191c2d;
   --ag-fg-muted: #51596e;
   --ag-fg-subtle: #596277;
@@ -51,15 +50,10 @@
   --ag-syntax-string: #08765a;
   --ag-syntax-number: #9f4b10;
   --ag-syntax-literal: #bc2965;
-  --ag-card-border: 1px solid var(--ag-line);
-  --ag-shadow-card: 0 1px 3px rgb(24 28 50 / 0.045), 0 1px 1px rgb(24 28 50 / 0.02);
   --ag-shadow-pop: 0 12px 32px rgb(25 28 56 / 0.12), 0 2px 6px rgb(25 28 56 / 0.07);
   --ag-sidebar-border: 1px solid transparent;
   --ag-topbar-border: 1px solid var(--ag-line);
   --ag-table-head-bg: #f8f9fc;
-  --ag-table-head-border: 1px solid var(--ag-line);
-  --ag-row-divider: var(--ag-line);
-  --ag-row-stripe: transparent;
   --ag-nav-active-bg: #5847cf;
   --ag-nav-active-fg: #ffffff;
   --ag-nav-indicator: transparent;
@@ -122,7 +116,6 @@
   --ag-bg-overlay: #242739;
   --ag-bg-hover: #252839;
   --ag-bg-selected: #343159;
-  --ag-scrim: rgb(3 5 14 / 0.63);
   --ag-fg: #f3f4fc;
   --ag-fg-muted: #c3c7d8;
   --ag-fg-subtle: #a5adc5;
@@ -202,7 +195,7 @@
 }
 
 /* The same shadcn components render in both themes and the dark sidebar. */
-:root, .app-sidebar {
+:root, .app-sidebar, .vigiliaboard-account-panel {
   --background: var(--ag-bg-surface);
   --foreground: var(--ag-fg);
   --card: var(--ag-bg-surface);
@@ -254,6 +247,7 @@
   --leading-snug: var(--ag-leading-tight);
   --tracking-widest: 0.1em;
 
+  --color-black: #000;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -264,7 +258,6 @@
   --color-overlay: var(--ag-bg-overlay);
   --color-hover: var(--ag-bg-hover);
   --color-selected: var(--ag-bg-selected);
-  --color-scrim: var(--ag-scrim);
 
   --color-fg: var(--ag-fg);
   --color-fg-muted: var(--ag-fg-muted);
@@ -317,7 +310,6 @@
 
   --radius-pill: var(--ag-radius-pill);
 
-  --shadow-card: var(--ag-shadow-card);
   --shadow-pop: var(--ag-shadow-pop);
 
   --spacing: var(--ag-space);
@@ -364,13 +356,6 @@
 }
 
 /* Recipes for parts that combine several tokens. */
-
-@utility surface-card {
-  background: var(--ag-bg-surface);
-  border: var(--ag-card-border);
-  border-radius: var(--ag-radius-lg);
-  box-shadow: var(--ag-shadow-card);
-}
 
 @utility surface-pop {
   background: var(--ag-bg-overlay);

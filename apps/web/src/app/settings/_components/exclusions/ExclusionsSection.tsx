@@ -7,7 +7,7 @@ import { ConfirmDialog } from '@/components/overlays'
 import { EmptyState } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
 import { DataTable, TableCard } from '@/components/data-table/DataTable'
-import { Button, TextButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { repositories, repositoryById } from '@/data/base'
 import { removeRule, useSettings, type ExclusionRule } from '@/data/settings'
 import { plural } from '@/lib/format'
@@ -74,7 +74,7 @@ export function ExclusionsSection() {
               onSelect: () => update({ sort: s === 'newest' ? null : s, page: null }),
             }))}
           />
-          <Button kind="primary" onClick={() => setAdding(true)}>
+          <Button onClick={() => setAdding(true)}>
             <Plus className="size-icon" />
             Add rule
           </Button>
@@ -87,7 +87,7 @@ export function ExclusionsSection() {
           icon={FilterX}
           title="No exclusion rules"
           body={`Scans of ${scopeName ?? 'every repository'} review every file and report every candidate.`}
-          action={<TextButton onClick={() => setAdding(true)}>Add rule</TextButton>}
+          action={<Button variant="link" onClick={() => setAdding(true)}>Add rule</Button>}
         />
       ) : results.length === 0 ? (
         <EmptyState
@@ -95,7 +95,7 @@ export function ExclusionsSection() {
           icon={SearchX}
           title="No rules match"
           body="Nothing matches this search and type."
-          action={<TextButton onClick={clear}>Clear search and type</TextButton>}
+          action={<Button variant="link" onClick={clear}>Clear search and type</Button>}
         />
       ) : (
         <TableCard label="Exclusion rules">

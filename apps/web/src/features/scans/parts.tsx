@@ -3,7 +3,7 @@ import { useActor } from '@/data/profile'
 import { SCAN_STATUS } from '@/data/display'
 import type { Scan } from '@/data/types'
 import { ToneBadge } from '@/components/badges'
-import { Avatar } from '@/components/ui'
+import { UserAvatar } from '@/components/UserAvatar'
 import { formatClock, formatFullDate, formatShortDate } from '@/lib/format'
 
 /** The scan's status; Analyzing carries its progress ("Analyzing 7/19"). */
@@ -27,7 +27,7 @@ export function Initiator({ by }: { by: Scan['initiatedBy'] }) {
   if (by.type === 'user') {
     return (
       <span className="flex items-center gap-2">
-        {user && <Avatar user={user} />}
+        {user && <UserAvatar user={user} />}
         <span className="max-w-40 truncate text-sm" title={by.label}>{by.label}</span>
       </span>
     )

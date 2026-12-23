@@ -1,7 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Card } from '@/components/ui/card'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { ConfirmDialog } from '@/components/overlays'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { useProfile } from '@/data/profile'
 import { NewScanPanel } from '@/features/scans/NewScanPanel'
 import { ThemeProvider } from '@/lib/theme'
@@ -40,17 +42,17 @@ export function AppShell() {
     <ThemeProvider>
       {loggedOut ? (
         <main className="grid min-h-dvh place-items-center bg-canvas p-page-x">
-          <div className="surface-card flex w-full max-w-sm flex-col items-center gap-6 p-7 text-center">
+          <Card className="w-full max-w-sm items-center gap-6 p-7 text-center">
             <Wordmark />
             <div>
               <h1 className="text-xl font-heading tracking-heading">You’re logged out</h1>
               <p className="mt-1 text-sm text-fg-muted">Acme workspace</p>
               <p className="mt-1 text-sm wrap-anywhere text-fg-subtle">{profile.email}</p>
             </div>
-            <Button kind="primary" className="w-full" onClick={() => changeDemoLogout(false)}>
+            <Button className="w-full" onClick={() => changeDemoLogout(false)}>
               <span className="truncate">Continue as {profile.name}</span>
             </Button>
-          </div>
+          </Card>
         </main>
       ) : <Workspace onLogOut={() => changeDemoLogout(true)} />}
     </ThemeProvider>
@@ -64,11 +66,11 @@ function Workspace({ onLogOut }: { onLogOut: () => void }) {
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
-  const drawer = useRef<HTMLDialogElement>(null)
+  const [drawerOpen, setDrawerOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
   useEffect(() => {
     const wide = matchMedia('(min-width: 64rem)')
-    const close = () => drawer.current?.close()
+    const close = () => setDrawerOpen(false)
     wide.addEventListener('change', close)
     return () => wide.removeEventListener('change', close)
   }, [])
@@ -80,19 +82,24 @@ function Workspace({ onLogOut }: { onLogOut: () => void }) {
           <div className="sticky top-0 h-dvh"><Sidebar onLogOut={logOut} /></div>
         </aside>
       )}
-      <dialog
-        ref={drawer}
-        aria-label="Navigation"
-        className="app-sidebar vigiliaboard-drawer h-dvh max-h-dvh w-sidebar bg-sidebar text-fg"
-        onClick={(e) => { if (e.target === e.currentTarget) drawer.current?.close() }}
-      >
-        <Sidebar close={() => drawer.current?.close()} onLogOut={logOut} />
-      </dialog>
+      {drawerOpen && (
+        <Sheet open onOpenChange={setDrawerOpen}>
+          <SheetContent
+            aria-modal
+            side="left"
+            showCloseButton={false}
+            className="app-sidebar vigiliaboard-drawer bg-sidebar data-[side=left]:w-sidebar max-w-[90vw]"
+          >
+            <SheetTitle className="sr-only">Navigation</SheetTitle>
+            <Sidebar close={() => setDrawerOpen(false)} onLogOut={logOut} />
+          </SheetContent>
+        </Sheet>
+      )}
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar
           collapsed={collapsed}
           onToggleSidebar={() => setCollapsed(!collapsed)}
-          onOpenDrawer={() => drawer.current?.showModal()}
+          onOpenDrawer={() => setDrawerOpen(true)}
         />
         <main key={pathname.startsWith('/settings/') ? '/settings' : pathname} className="min-w-0 flex-1 px-page-x py-page-y">
           <Outlet context={setDraft} />

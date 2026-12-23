@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Check, Upload } from 'lucide-react'
-import { ErrorText, inputClass } from '@/components/form'
-import { Button } from '@/components/ui'
+import { ErrorText, TextField } from '@/components/form'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 import { currentUser } from '@/data/base'
 import { initialsFor, saveProfile, useProfile, type Profile } from '@/data/profile'
 import { useUnsavedSettings } from '@/lib/unsaved'
@@ -29,7 +30,6 @@ export function ProfileForm() {
   const [status, setStatus] = useState<'idle' | 'reading' | 'saved' | 'failed'>('idle')
   const [photoError, setPhotoError] = useState('')
   const picker = useRef<HTMLInputElement>(null)
-  const nameId = useId()
   const name = draft.name.trim()
   const email = draft.email.trim()
   const dirty = draft.name !== profile.name || draft.email !== profile.email || draft.photo !== profile.photo
@@ -84,7 +84,7 @@ export function ProfileForm() {
           {draft.photo ? <img className="size-full object-cover" src={draft.photo} alt="" /> : initialsFor(name || profile.name)}
         </span>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
-          <input
+          <Input
             ref={picker}
             type="file"
             aria-label="Profile photo"
@@ -97,12 +97,12 @@ export function ProfileForm() {
             }}
           />
           <div className="flex flex-wrap gap-1">
-            <Button disabled={reading} onClick={() => picker.current?.click()}>
+            <Button variant="outline" disabled={reading} onClick={() => picker.current?.click()}>
               <Upload className="size-4" aria-hidden />
               {reading ? 'Reading photo…' : draft.photo ? 'Change photo' : 'Upload photo'}
             </Button>
             {draft.photo && (
-              <Button kind="quiet" aria-label="Remove photo" disabled={reading} onClick={() => { setPhotoError(''); edit({ photo: null }) }}>
+              <Button variant="ghost" aria-label="Remove photo" disabled={reading} onClick={() => { setPhotoError(''); edit({ photo: null }) }}>
                 Remove
               </Button>
             )}
@@ -119,28 +119,32 @@ export function ProfileForm() {
         </div>
       </div>
       <div className="settings-choices">
-        <div className="settings-field">
-          <label htmlFor={nameId}>Display name</label>
-          <input
-            id={nameId} className={inputClass(!name)} autoComplete="name" required maxLength={64} value={draft.name}
-            aria-describedby={!name ? `${nameId}-error` : undefined}
-            aria-invalid={!name} disabled={reading} onChange={(e) => edit({ name: e.target.value })}
-          />
-          {!name && <span id={`${nameId}-error`} className="text-xs" data-tone="danger" role="alert">Enter a display name.</span>}
-        </div>
-        <label className="settings-field">
-          Email address
-          <input
-            className={inputClass()} type="email" autoComplete="email" required maxLength={254} value={draft.email}
-            disabled={reading} onChange={(e) => edit({ email: e.target.value })}
-          />
-        </label>
+        <TextField
+          label="Display name"
+          autoComplete="name"
+          required
+          maxLength={64}
+          value={draft.name}
+          error={name ? null : 'Enter a display name.'}
+          disabled={reading}
+          onChange={(e) => edit({ name: e.target.value })}
+        />
+        <TextField
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+          value={draft.email}
+          disabled={reading}
+          onChange={(e) => edit({ email: e.target.value })}
+        />
       </div>
       {dirty && (
         <div className="flex flex-wrap items-center justify-end gap-2">
           {status === 'failed' && <div className="mr-auto" role="alert"><ErrorText>Couldn’t save your profile in this browser.</ErrorText></div>}
-          <Button kind="quiet" disabled={reading} onClick={() => { setPhotoError(''); edit(profile) }}>Discard</Button>
-          <Button kind="primary" disabled={!name || reading} type="submit">Save profile</Button>
+          <Button variant="ghost" disabled={reading} onClick={() => { setPhotoError(''); edit(profile) }}>Discard</Button>
+          <Button disabled={!name || reading} type="submit">Save profile</Button>
         </div>
       )}
     </form>

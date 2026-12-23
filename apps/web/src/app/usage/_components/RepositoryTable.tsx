@@ -68,7 +68,7 @@ export function RepositoryTable({
 function UsageRow({ row: r, href, scoped }: { row: RepositoryUsage; href: string; scoped: boolean }) {
   return (
     <TableRow>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         {scoped ? (
           <span className="font-medium">{r.repo.fullName}</span>
         ) : (

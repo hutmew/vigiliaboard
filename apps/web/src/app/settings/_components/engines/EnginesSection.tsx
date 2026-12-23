@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { Cpu } from 'lucide-react'
 import { ToneBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
@@ -12,7 +13,7 @@ import { EngineCard } from './EngineCard'
 export function EnginesSection() {
   if (builtInEnginesSupported) return <EngineSettings />
   return (
-    <section aria-labelledby="engine-status" className="surface-card flex flex-col gap-4 p-card sm:flex-row sm:items-center sm:p-6">
+    <Card role="region" aria-labelledby="engine-status" className="p-card sm:flex-row sm:items-center sm:p-6">
       <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-neutral-soft text-fg-muted">
         <Cpu className="size-6" strokeWidth={1.6} aria-hidden />
       </span>
@@ -25,7 +26,7 @@ export function EnginesSection() {
           This version of Vigilia Board can’t run scans or generate fixes. You can still review findings, assign owners and track fixes.
         </p>
       </div>
-    </section>
+    </Card>
   )
 }
 
@@ -42,7 +43,7 @@ function EngineSettings() {
           <DataTable columns={['Capability', ...engines.map((e) => e.name)]} caption="Engine capabilities">
             {CAPABILITIES.map((c) => (
               <TableRow key={c.key}>
-                <TableCell className="w-80">
+                <TableCell className="whitespace-normal w-80">
                   <div className="font-medium text-fg">{c.label}</div>
                   <div className="mt-0.5 text-xs text-fg-subtle">{c.about}</div>
                 </TableCell>

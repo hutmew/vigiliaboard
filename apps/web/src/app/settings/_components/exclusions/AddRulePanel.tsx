@@ -2,7 +2,7 @@ import { useId, useState } from 'react'
 import { Segmented } from '@/components/controls'
 import { Field, TextField } from '@/components/form'
 import { SidePanel } from '@/components/overlays'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { repositoryById } from '@/data/base'
 import { addRule, type ExclusionKind, type ExclusionRule } from '@/data/settings'
 import { EXCLUSION_KIND, patternError } from './_lib/rules'
@@ -41,8 +41,8 @@ export function AddRulePanel({
       onClose={onClose}
       footer={
         <>
-          <Button onClick={onClose}>Cancel</Button>
-          <Button kind="primary" type="submit" form={formId} disabled={!valid}>
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button type="submit" form={formId} disabled={!valid}>
             Add rule
           </Button>
         </>

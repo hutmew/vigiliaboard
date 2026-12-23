@@ -1,8 +1,10 @@
 import { useCallback, useRef, useState, type KeyboardEvent } from 'react'
 import { Check, ChevronDown, FolderGit2, Search } from 'lucide-react'
 import { repositories, repositoryById } from '@/data/base'
-import { inputClass } from '@/components/form'
-import { useDismiss } from '@/components/ui'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { useDismiss } from '@/lib/useDismiss'
 import { cn } from '@/lib/utils'
 import { formatAgo } from '@/lib/format'
 
@@ -51,25 +53,26 @@ export function RepoPicker({ id, value, onChange }: { id: string; value: string 
 
   return (
     <div ref={ref} className="relative">
-      <button
+      <Button
+        variant="outline"
         id={id}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Repository: ${current?.fullName ?? 'none chosen'}`}
         onClick={() => (open ? close() : setOpen(true))}
-        className={cn(inputClass(), 'flex items-center gap-2 text-left')}
+        className="w-full text-left"
       >
         <FolderGit2 aria-hidden className="size-icon shrink-0 text-fg-muted" />
         <span className={cn('flex-1 truncate', !current && 'text-fg-subtle')}>{current?.fullName ?? 'Choose a repository'}</span>
         {current && <span className="font-mono text-xs text-fg-subtle">{current.defaultBranch}</span>}
         <ChevronDown aria-hidden className="size-icon shrink-0 text-fg-subtle" />
-      </button>
+      </Button>
       {open && (
         <div className="absolute top-full right-0 left-0 z-40 mt-1 surface-pop">
-          <label className="flex h-control items-center gap-2 border-b border-line px-2.5">
-            <Search aria-hidden className="size-icon shrink-0 text-fg-subtle" />
-            <input
+          <Label className="relative m-1">
+            <Search aria-hidden className="pointer-events-none absolute left-2.5 size-icon text-fg-subtle" />
+            <Input
               autoFocus
               value={query}
               onChange={(e) => {
@@ -82,9 +85,9 @@ export function RepoPicker({ id, value, onChange }: { id: string; value: string 
               role="combobox"
               aria-expanded
               aria-controls={`${id}-options`}
-              className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg-subtle"
+              className="pl-8"
             />
-          </label>
+          </Label>
           <ul id={`${id}-options`} role="listbox" aria-label="Repositories" className="max-h-60 overflow-y-auto p-1">
             {options.map((r, i) => (
               <li key={r.id} role="option" aria-selected={r.id === value}>

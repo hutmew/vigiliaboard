@@ -1,6 +1,6 @@
 import { Trash2 } from 'lucide-react'
 import { TableCell, TableRow } from '@/components/ui/table'
-import { IconButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { repositoryById } from '@/data/base'
 import { useUser } from '@/data/profile'
 import type { ExclusionRule } from '@/data/settings'
@@ -14,14 +14,14 @@ export function RuleRow({ rule: r, scope, onRemove }: { rule: ExclusionRule; sco
   const addedBy = useUser(r.addedBy)
   return (
     <TableRow>
-      <TableCell className="min-w-56">
+      <TableCell className="whitespace-normal min-w-56">
         <code className="text-sm font-medium text-fg">{r.pattern}</code>
         <div className="mt-0.5 text-xs text-fg-subtle">{kind.label}</div>
       </TableCell>
       <TableCell className="text-sm whitespace-nowrap">
         {r.repositoryId ? (repositoryById(r.repositoryId)?.fullName ?? r.repositoryId) : <span className="text-fg-muted">All repositories</span>}
       </TableCell>
-      <TableCell className="text-sm text-fg-muted">{r.reason}</TableCell>
+      <TableCell className="whitespace-normal text-sm text-fg-muted">{r.reason}</TableCell>
       <TableCell className="whitespace-nowrap">
         <time dateTime={r.addedAt} title={formatFullDate(r.addedAt)} className="text-sm text-fg-muted tnum">
           {formatShortDate(r.addedAt)}
@@ -32,9 +32,9 @@ export function RuleRow({ rule: r, scope, onRemove }: { rule: ExclusionRule; sco
         {excluded === null ? <span className="text-fg-subtle">Not applied yet</span> : countLabel(excluded, kind.unit)}
       </TableCell>
       <TableCell className="w-0 text-right">
-        <IconButton kind="quiet" label={`Remove rule ${r.pattern}`} onClick={onRemove}>
+        <Button variant="ghost" size="icon-sm" aria-label={`Remove rule ${r.pattern}`} onClick={onRemove}>
           <Trash2 className="size-icon" />
-        </IconButton>
+        </Button>
       </TableCell>
     </TableRow>
   )

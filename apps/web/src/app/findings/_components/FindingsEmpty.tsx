@@ -1,6 +1,6 @@
 import { Inbox, SearchX } from 'lucide-react'
 import { EmptyState } from '@/components/page'
-import { TextButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { activeFilterCount, type FindingsQuery } from '@/features/findings/model'
 
@@ -27,7 +27,7 @@ export function FindingsEmpty({
             ? `${plural(allCount, 'closed finding')} ${allCount === 1 ? 'matches' : 'match'} your search and filters.`
             : 'Every finding in this scope is closed.'
         }
-        action={<TextButton onClick={onViewAll}>View all findings</TextButton>}
+        action={<Button variant="link" onClick={onViewAll}>View all findings</Button>}
       />
     )
   }
@@ -37,7 +37,7 @@ export function FindingsEmpty({
       icon={SearchX}
       title="No findings match"
       body={narrowed ? 'Nothing matches this search and these filters.' : 'No scan has reported a finding in this scope yet.'}
-      action={narrowed && <TextButton onClick={onClear}>Clear search and filters</TextButton>}
+      action={narrowed && <Button variant="link" onClick={onClear}>Clear search and filters</Button>}
     />
   )
 }

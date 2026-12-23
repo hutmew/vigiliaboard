@@ -150,15 +150,15 @@ export const FIX_STATUS_LABEL: Record<FixStatus, string> = {
 }
 
 /** The row-end action for each fix_status. null = no action. */
-export const FIX_ACTION: Record<FixStatus, { label: string; kind: 'primary' | 'secondary' | 'quiet' } | null> = {
+export const FIX_ACTION: Record<FixStatus, { label: string; variant: 'default' | 'outline' | 'ghost' } | null> = {
   none: null,
-  preparing: { label: 'Preparing', kind: 'quiet' },
-  proposed: { label: 'Review fix', kind: 'primary' },
-  pr_open: { label: 'PR open', kind: 'quiet' },
-  pr_merged: { label: 'Merged', kind: 'quiet' },
-  pr_closed: { label: 'View fix', kind: 'secondary' },
-  verified: { label: 'Verified', kind: 'quiet' },
-  verify_failed: { label: 'View fix', kind: 'secondary' },
+  preparing: { label: 'Preparing', variant: 'ghost' },
+  proposed: { label: 'Review fix', variant: 'default' },
+  pr_open: { label: 'PR open', variant: 'ghost' },
+  pr_merged: { label: 'Merged', variant: 'ghost' },
+  pr_closed: { label: 'View fix', variant: 'outline' },
+  verified: { label: 'Verified', variant: 'ghost' },
+  verify_failed: { label: 'View fix', variant: 'outline' },
 }
 
 // ── Fixes ───────────────────────────────────────────────────────────────────

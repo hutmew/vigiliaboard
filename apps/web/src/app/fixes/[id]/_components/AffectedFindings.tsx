@@ -10,7 +10,8 @@ import { FindingStatus, SeverityBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
 import { DataTable } from '@/components/data-table/DataTable'
 import { TableCell, TableRow } from '@/components/ui/table'
-import { Avatar, Button } from '@/components/ui'
+import { UserAvatar } from '@/components/UserAvatar'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
 import type { FixItem } from '@/features/fixes/model'
@@ -45,10 +46,11 @@ function VerifySuggestion({ fix, findings }: { fix: Fix; findings: readonly Find
       <p className="min-w-48 flex-1 text-sm text-fg">
         Pull request #{fix.pr.number} is {fix.status === 'pr_open' ? 'open' : 'merged'}. Mark {which} as Awaiting verification so {when} can confirm the fix.
       </p>
-      <Button kind="quiet" onClick={() => setDismissed(true)}>
+      <Button variant="ghost" onClick={() => setDismissed(true)}>
         Not now
       </Button>
       <Button
+        variant="outline"
         onClick={() =>
           setWorkflow(
             pending.map((f) => f.id),
@@ -70,7 +72,7 @@ function AffectedRow({ finding: f }: { finding: Finding }) {
       <TableCell className="w-0">
         <SeverityBadge severity={f.severity.level} />
       </TableCell>
-      <TableCell className="min-w-col-finding">
+      <TableCell className="whitespace-normal min-w-col-finding">
         <Link to={href(`/findings/${f.id}`)} className="font-medium text-fg hover:underline">
           {f.title}
         </Link>
@@ -82,17 +84,17 @@ function AffectedRow({ finding: f }: { finding: Finding }) {
           <span className="font-mono">{f.id}</span>
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         {owner ? (
           <span className="flex items-center gap-2">
-            <Avatar user={owner} />
+            <UserAvatar user={owner} />
             <span className="max-w-40 truncate text-sm" title={owner.name}>{owner.name}</span>
           </span>
         ) : (
           <span className="text-sm text-fg-subtle">Unassigned</span>
         )}
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <FindingStatus finding={f} />
       </TableCell>
     </TableRow>

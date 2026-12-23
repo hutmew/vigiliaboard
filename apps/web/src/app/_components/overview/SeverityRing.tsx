@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { SEVERITIES, SEVERITY_COLOR, SEVERITY_LABEL } from '@/data/display'
@@ -13,7 +14,7 @@ export function SeverityRing({ counts, total }: { counts: Record<Severity, numbe
   const gap = ring.length === 1 ? 0 : 0.85
   const fraction = (s: Severity) => total ? (100 * counts[s]) / total : 0
   return (
-    <section className="surface-card flex min-w-0 flex-col p-card" aria-label="Open by severity">
+    <Card role="region" className="min-w-0 gap-0 p-card" aria-label="Open by severity">
       <h2 className="flex min-h-control items-center text-lg font-heading tracking-heading">Open by severity</h2>
       <div className="severity-content">
         <div className="severity-ring" aria-hidden>
@@ -49,6 +50,6 @@ export function SeverityRing({ counts, total }: { counts: Record<Severity, numbe
           ))}
         </div>
       </div>
-    </section>
+    </Card>
   )
 }

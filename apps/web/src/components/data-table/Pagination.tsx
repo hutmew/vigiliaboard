@@ -1,6 +1,8 @@
+import { Label } from '@/components/ui/label'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { ROWS_OPTIONS, type Rows } from '@/lib/pagination'
-import { IconButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 
 export function Pagination({
   page,
@@ -24,30 +26,29 @@ export function Pagination({
       <span className="tnum" data-testid="range">
         {first}–{last} of {total}
       </span>
-      <label className="ml-auto flex items-center gap-2">
+      <Label className="ml-auto">
         Rows per page
-        <select
+        <NativeSelect
           value={rows}
           onChange={(e) => onRows(ROWS_OPTIONS[e.target.selectedIndex] ?? 10)}
-          className="h-control rounded-md border border-line-strong bg-raised px-2 text-sm text-fg"
         >
           {ROWS_OPTIONS.map((r) => (
-            <option key={r} value={r}>
+            <NativeSelectOption key={r} value={r}>
               {r}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-      </label>
+        </NativeSelect>
+      </Label>
       <span className="tnum">
         Page {page} of {pageCount}
       </span>
       <div className="flex gap-1">
-        <IconButton label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+        <Button variant="outline" size="icon" aria-label="Previous page" disabled={page <= 1} onClick={() => onPage(page - 1)}>
           <ChevronLeft className="size-icon" />
-        </IconButton>
-        <IconButton label="Next page" disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Next page" disabled={page >= pageCount} onClick={() => onPage(page + 1)}>
           <ChevronRight className="size-icon" />
-        </IconButton>
+        </Button>
       </div>
     </div>
   )

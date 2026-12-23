@@ -5,7 +5,7 @@ import { SectionCard } from '@/components/page'
 import { DataTable } from '@/components/data-table/DataTable'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { AUTH_STATE, EFFORT_LABEL } from '@/data/display'
 import { recheckEngine, setDefaultEffort, setDefaultModel, useSettings, type EngineDefault } from '@/data/settings'
 import type { Engine, EngineModel } from '@/data/types'
@@ -22,7 +22,7 @@ export function EngineCard({ engine: e, preset }: { engine: Engine; preset: Engi
       aside={
         <>
           {checkedAt && <span>Checked {formatAgo(checkedAt)}</span>}
-          <Button aria-label={`Check again: ${e.name}`} onClick={() => recheckEngine(e.id)}>
+          <Button variant="outline" aria-label={`Check again: ${e.name}`} onClick={() => recheckEngine(e.id)}>
             <RefreshCw className="size-icon" />
             Check again
           </Button>
@@ -59,7 +59,7 @@ function ModelRow({ engine: e, model: m, preset }: { engine: Engine; model: Engi
       <TableCell className="w-40 whitespace-nowrap">
         <span className="font-medium text-fg">{m.label}</span>
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         {isDefault ? (
           <Segmented
             label={`Default reasoning effort for ${m.label}`}
@@ -75,7 +75,7 @@ function ModelRow({ engine: e, model: m, preset }: { engine: Engine; model: Engi
         {isDefault ? (
           <ToneBadge tone="accent">Default</ToneBadge>
         ) : (
-          <Button kind="quiet" aria-label={`Make default: ${m.label}`} onClick={() => setDefaultModel(e.id, m.id)}>
+          <Button variant="ghost" aria-label={`Make default: ${m.label}`} onClick={() => setDefaultModel(e.id, m.id)}>
             Make default
           </Button>
         )}

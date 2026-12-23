@@ -1,15 +1,16 @@
+import { Card } from '@/components/ui/card'
 import type { ReactNode } from 'react'
 import { engineById, modelLabel } from '@/data/base'
 import { COST_SOURCE_LABEL, EFFORT_LABEL } from '@/data/display'
 import type { Scan } from '@/data/types'
-import { PathText } from '@/components/ui'
+import { PathText } from '@/components/PathText'
 import { formatUsd } from '@/lib/format'
 import { DayClock, Initiator } from '@/features/scans/parts'
 
 export function ScanDetails({ scan }: { scan: Scan }) {
   const engine = engineById(scan.engine)
   return (
-    <aside aria-label="Scan details" className="shrink-0 surface-card xl:w-64 p-card">
+    <Card role="complementary" aria-label="Scan details" className="shrink-0 gap-0 xl:w-64 p-card">
       <dl className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-1">
         <Detail label="Engine">
           {engine?.name ?? scan.engine} <span className="text-fg-subtle tnum">{scan.engineVersion}</span>
@@ -41,7 +42,7 @@ export function ScanDetails({ scan }: { scan: Scan }) {
         <Detail label="Budget">{scan.budgetUsd === null ? <span className="text-fg-muted">No limit</span> : formatUsd(scan.budgetUsd)}</Detail>
         <Detail label="Cost">{COST_SOURCE_LABEL[scan.costSource]}</Detail>
       </dl>
-    </aside>
+    </Card>
   )
 }
 

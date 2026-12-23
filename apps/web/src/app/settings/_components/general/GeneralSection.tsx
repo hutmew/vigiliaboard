@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { useId, type ReactNode } from 'react'
 import { Appearance } from './Appearance'
 import { ReviewPreferences, TimeSettings } from './Preferences'
@@ -5,7 +6,7 @@ import { ProfileForm } from './ProfileForm'
 
 export function GeneralSection() {
   return (
-    <div className="settings-sheet surface-card">
+    <Card className="settings-sheet gap-0 py-0">
       <Setting title="Profile" description="Your name and photo appear on findings and in workspace activity.">
         <ProfileForm />
       </Setting>
@@ -18,7 +19,7 @@ export function GeneralSection() {
       <Setting title="Date and time" description="Choose how dates and times appear in reports and activity.">
         <TimeSettings />
       </Setting>
-    </div>
+    </Card>
   )
 }
 

@@ -21,27 +21,6 @@
   text-wrap: pretty;
 }
 
-.settings-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 6px;
-  font-size: var(--ag-text-sm);
-  font-weight: var(--ag-weight-medium);
-}
-
-.settings-field :is(select, input) {
-  min-width: 0;
-  height: max(var(--ag-control-h), 37px);
-  font-weight: var(--ag-weight-regular);
-}
-
-.settings-field select {
-  appearance: none;
-  text-overflow: ellipsis;
-  padding-right: 32px;
-}
-
 .settings-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

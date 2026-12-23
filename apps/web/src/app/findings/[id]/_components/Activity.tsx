@@ -5,7 +5,8 @@ import { useActor } from '@/data/profile'
 import type { Finding, FindingEvent } from '@/data/types'
 import { Segmented } from '@/components/controls'
 import { SectionCard } from '@/components/page'
-import { Avatar, TextButton } from '@/components/ui'
+import { UserAvatar } from '@/components/UserAvatar'
+import { Button } from '@/components/ui/button'
 import { formatClock, formatFullDate, formatShortDate } from '@/lib/format'
 import { useUpdateParams } from '@/lib/url'
 import { ACTOR_FILTERS, ACTOR_KIND, describeEvent, parseActorFilter, type ActorFilter } from '../_lib/activity'
@@ -43,7 +44,7 @@ export function Activity({ finding: f }: { finding: Finding }) {
       {rows.length === 0 ? (
         <div className="flex flex-col items-center gap-1 px-card py-8 text-center text-sm text-fg-muted">
           {ACTOR_EMPTY[filter]}
-          {filter !== 'all' && <TextButton onClick={() => setFilter('all')}>Show all activity</TextButton>}
+          {filter !== 'all' && <Button variant="link" onClick={() => setFilter('all')}>Show all activity</Button>}
         </div>
       ) : (
         <ol className="flex flex-col px-card py-4">
@@ -71,7 +72,7 @@ export function Activity({ finding: f }: { finding: Finding }) {
 function Actor({ event: e }: { event: FindingEvent }) {
   const user = useActor(e.actorId, e.actor)
   const mark: Record<FindingEvent['actorType'], ReactNode> = {
-    user: user ? <Avatar user={user} /> : <IconMark icon={ShieldHalf} />,
+    user: user ? <UserAvatar user={user} /> : <IconMark icon={ShieldHalf} />,
     system: <img src="/vigiliaboard.svg" alt="" className="size-6 shrink-0" />,
     engine: <IconMark icon={Bot} />,
   }

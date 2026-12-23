@@ -4,7 +4,7 @@ import { engineById, engineModelLabel, repositoryById } from '@/data/base'
 import type { Finding } from '@/data/types'
 import { FindingStatus, SeverityBadge } from '@/components/badges'
 import { TableCell, TableRow } from '@/components/ui/table'
-import { IconButton } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { formatFullDate, formatShortDate } from '@/lib/format'
 import type { DetailLink } from '@/features/findings/navigation'
 import { Owner } from './Owner'
@@ -19,7 +19,7 @@ export function FindingRow({ finding: f, link, onPreview }: { finding: Finding; 
       <TableCell className="w-0">
         <SeverityBadge severity={f.severity.level} />
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <Link {...link} className="font-strong text-fg after:absolute after:inset-0 group-hover:text-accent-fg">
           {f.title}
         </Link>
@@ -30,8 +30,8 @@ export function FindingRow({ finding: f, link, onPreview }: { finding: Finding; 
           <span className="font-mono">{f.id}</span>
         </div>
       </TableCell>
-      <TableCell><FindingStatus finding={f} /></TableCell>
-      <TableCell><Owner finding={f} /></TableCell>
+      <TableCell className="whitespace-normal"><FindingStatus finding={f} /></TableCell>
+      <TableCell className="whitespace-normal"><Owner finding={f} /></TableCell>
       <TableCell className="text-sm whitespace-nowrap text-fg-muted">
         {lead && (
           <span title={models.join('\n')}>
@@ -46,9 +46,9 @@ export function FindingRow({ finding: f, link, onPreview }: { finding: Finding; 
         </time>
       </TableCell>
       <TableCell className="w-0 text-right">
-        <IconButton className="relative" kind="quiet" label={`Preview ${f.title}`} title="Quick preview" onClick={onPreview}>
+        <Button variant="ghost" size="icon-sm" className="relative" aria-label={`Preview ${f.title}`} title="Quick preview" onClick={onPreview}>
           <PanelRightOpen className="size-icon" />
-        </IconButton>
+        </Button>
       </TableCell>
     </TableRow>
   )

@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 import { ToneBadge } from '@/components/badges'
-import { ErrorText, inputClass } from '@/components/form'
+import { ErrorText } from '@/components/form'
+import { Input } from '@/components/ui/input'
 import { TableCell, TableRow } from '@/components/ui/table'
 import type { BudgetScope } from '@/data/settings'
 import { cn } from '@/lib/utils'
@@ -30,15 +31,15 @@ export function BudgetRow({
   const amount = !spend ? null : pendingOnly ? 'Pending' : formatUsd(spend.cost.usd)
   return (
     <TableRow>
-      <TableCell className="w-64 align-top">
+      <TableCell className="whitespace-normal w-64 align-top">
         <div className="font-medium text-fg">{BUDGET[s].label}</div>
         <div className="mt-0.5 text-xs text-fg-subtle">{BUDGET[s].about}</div>
       </TableCell>
-      <TableCell data-label="Limit" className="w-48 align-top">
+      <TableCell data-label="Limit" className="whitespace-normal w-48 align-top">
         <MoneyInput label={`${BUDGET[s].label} limit in US dollars`} value={draft} error={!!error} onChange={(e) => onEdit(e.target.value)} />
         {error && <ErrorText className="mt-1.5">{error}</ErrorText>}
       </TableCell>
-      <TableCell data-label="This month" className="align-top">
+      <TableCell data-label="This month" className="whitespace-normal align-top">
         {amount === null ? (
           <span className="text-sm text-fg-subtle">{s === 'scan' ? 'No scan this month' : 'No usage this month'}</span>
         ) : (
@@ -51,7 +52,7 @@ export function BudgetRow({
           </>
         )}
       </TableCell>
-      <TableCell data-label="Used" className="w-80 align-top">
+      <TableCell data-label="Used" className="whitespace-normal w-80 align-top">
         {spend && !pendingOnly && (
           <div className="flex flex-col gap-1.5 pt-1">
             <Meter ratio={ratio} alertAt={ALERT_RATIO} label={`${BUDGET[s].label} used`} />
@@ -73,12 +74,12 @@ export function MoneyInput({ label, error, ...input }: Omit<ComponentProps<'inpu
       <span aria-hidden className="pointer-events-none absolute left-2.5 text-sm text-fg-subtle">
         $
       </span>
-      <input
+      <Input
         type="text"
         inputMode="decimal"
         aria-label={label}
         aria-invalid={error || undefined}
-        className={cn(inputClass(!!error), 'pl-6 text-right tnum')}
+        className="pl-6 text-right tnum"
         {...input}
       />
     </span>

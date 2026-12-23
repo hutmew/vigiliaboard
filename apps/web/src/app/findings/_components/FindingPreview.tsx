@@ -4,7 +4,8 @@ import { engineModelLabel, repositoryById } from '@/data/base'
 import type { Finding } from '@/data/types'
 import { FindingStatus, SeverityBadge } from '@/components/badges'
 import { SidePanel } from '@/components/overlays'
-import { ButtonLink, IconButton } from '@/components/ui'
+import { Link } from 'react-router'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { neighbours, type DetailLink } from '@/features/findings/navigation'
 import { lineRange } from '@/features/findings/observations'
 import { FixAction } from '@/features/fixes/FixAction'
@@ -37,7 +38,7 @@ export function FindingPreview({ finding: f, link, results, onPick, onClose }: {
       footer={
         <>
           <FixAction finding={f} />
-          <ButtonLink kind={f.state.fixStatus === 'proposed' ? 'secondary' : 'primary'} {...link}>Open finding <ArrowUpRight className="size-icon" /></ButtonLink>
+          <Link {...link} className={buttonVariants({ variant: f.state.fixStatus === 'proposed' ? 'outline' : 'default' })}>Open finding <ArrowUpRight className="size-icon" /></Link>
         </>
       }
     >
@@ -46,8 +47,8 @@ export function FindingPreview({ finding: f, link, results, onPick, onClose }: {
           <SeverityBadge severity={f.severity.level} />
           <span className="font-mono text-xs text-fg-muted">{f.id}</span>
           <span className="ml-auto text-xs text-fg-muted tnum">{at.position} of {at.total}</span>
-          <IconButton label="Previous finding" title="Previous finding (←)" aria-keyshortcuts="ArrowLeft" disabled={!at.prev} onClick={() => at.prev && onPick(at.prev.id)}><ChevronLeft className="size-icon" /></IconButton>
-          <IconButton label="Next finding" title="Next finding (→)" aria-keyshortcuts="ArrowRight" disabled={!at.next} onClick={() => at.next && onPick(at.next.id)}><ChevronRight className="size-icon" /></IconButton>
+          <Button variant="outline" size="icon" aria-label="Previous finding" title="Previous finding (←)" aria-keyshortcuts="ArrowLeft" disabled={!at.prev} onClick={() => at.prev && onPick(at.prev.id)}><ChevronLeft className="size-icon" /></Button>
+          <Button variant="outline" size="icon" aria-label="Next finding" title="Next finding (→)" aria-keyshortcuts="ArrowRight" disabled={!at.next} onClick={() => at.next && onPick(at.next.id)}><ChevronRight className="size-icon" /></Button>
         </nav>
         <h3 aria-live="polite" className="text-lg font-heading">{f.title}</h3>
         <dl className="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3 text-sm">

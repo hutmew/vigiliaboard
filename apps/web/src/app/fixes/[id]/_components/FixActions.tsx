@@ -8,7 +8,7 @@ import type { Finding, Fix } from '@/data/types'
 import { NoteField } from '@/components/form'
 import { DropdownMenu, type MenuEntry } from '@/components/menu'
 import { ConfirmDialog } from '@/components/overlays'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
 import { failedChecks, type FixItem } from '@/features/fixes/model'
@@ -58,7 +58,7 @@ function NextStep({ fix, findings, onCreatePr }: { fix: Fix; findings: readonly 
     case 'preparing':
     case 'proposed':
       return (
-        <Button kind="primary" disabled={fix.status === 'preparing'} title={fix.status === 'preparing' ? 'Available when the change is ready' : undefined} onClick={onCreatePr}>
+        <Button disabled={fix.status === 'preparing'} title={fix.status === 'preparing' ? 'Available when the change is ready' : undefined} onClick={onCreatePr}>
           <GitPullRequestArrow className="size-icon" />
           Create PR
         </Button>
@@ -67,7 +67,7 @@ function NextStep({ fix, findings, onCreatePr }: { fix: Fix; findings: readonly 
     case 'pr_closed':
       if (findings.length === 0 || !findings.every(canStartFix)) return null
       return (
-        <Button kind="primary" onClick={() => navigate(href(`/fixes/${startFix(findings.map((f) => f.id))}`))}>
+        <Button onClick={() => navigate(href(`/fixes/${startFix(findings.map((f) => f.id))}`))}>
           <RotateCcw className="size-icon" />
           Retry fix
         </Button>

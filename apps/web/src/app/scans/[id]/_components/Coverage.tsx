@@ -4,7 +4,7 @@ import type { Scan } from '@/data/types'
 import { ExpandableCard } from '@/components/ExpandableCard'
 import { DataTable } from '@/components/data-table/DataTable'
 import { TableCell, TableRow } from '@/components/ui/table'
-import { PathText } from '@/components/ui'
+import { PathText } from '@/components/PathText'
 import { formatClock, formatFullDate, plural } from '@/lib/format'
 import { Quiet } from './Quiet'
 
@@ -33,9 +33,9 @@ export function Coverage({ scan }: { scan: Scan }) {
           <DataTable columns={['Path', 'What happened', 'Why']} caption="Paths the scan did not cover">
             {rows.map((r) => (
               <TableRow key={`${r.kind}:${r.path}`}>
-                <TableCell className="font-mono text-xs text-fg">{r.path}</TableCell>
+                <TableCell className="whitespace-normal font-mono text-xs text-fg">{r.path}</TableCell>
                 <TableCell className="text-sm whitespace-nowrap text-fg-muted">{r.kind}</TableCell>
-                <TableCell className="text-sm text-fg-muted">{r.reason}</TableCell>
+                <TableCell className="whitespace-normal text-sm text-fg-muted">{r.reason}</TableCell>
               </TableRow>
             ))}
           </DataTable>
@@ -60,16 +60,16 @@ export function Denials({ scan }: { scan: Scan }) {
                     {formatClock(d.at)}
                   </time>
                 </TableCell>
-                <TableCell>
+                <TableCell className="whitespace-normal">
                   <span className="inline-flex items-center gap-1 rounded-sm bg-raised px-1.5 py-0.5 font-mono text-xs text-fg">
                     <Ban aria-hidden className="size-3 text-fg-subtle" />
                     {d.tool}
                   </span>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-fg">
+                <TableCell className="whitespace-normal font-mono text-xs text-fg">
                   <PathText path={d.target} />
                 </TableCell>
-                <TableCell className="text-sm text-fg-muted">{d.reason}</TableCell>
+                <TableCell className="whitespace-normal text-sm text-fg-muted">{d.reason}</TableCell>
               </TableRow>
             ))}
           </DataTable>

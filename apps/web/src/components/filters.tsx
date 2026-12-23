@@ -1,9 +1,13 @@
 import { useCallback, useRef, useState } from 'react'
-import { Check, SlidersHorizontal, X } from 'lucide-react'
+import { SlidersHorizontal, X } from 'lucide-react'
 import type { User } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { CountBadge } from './badges'
-import { Avatar, Button, useDismiss } from './ui'
+import { Checkbox } from './ui/checkbox'
+import { Label } from './ui/label'
+import { UserAvatar } from '@/components/UserAvatar'
+import { useDismiss } from '@/lib/useDismiss'
+import { Button } from '@/components/ui/button'
 
 /** One filter group: its options and their labels. */
 export interface Facet<K extends string> {
@@ -73,7 +77,7 @@ export function FiltersButton<K extends string>({
         if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close()
       }}
     >
-      <Button ref={trigger} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)} className={cn(open && 'bg-selected')}>
+      <Button variant="outline" ref={trigger} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen((o) => !o)} className={cn(open && 'bg-selected')}>
         <SlidersHorizontal className="size-icon" />
         Filters
         {active > 0 && <CountBadge accent>{active}</CountBadge>}
@@ -88,26 +92,18 @@ export function FiltersButton<K extends string>({
                   const checked = selected[facet.key].includes(o.value)
                   const count = counts[facet.key][o.value] ?? 0
                   return (
-                    <label
+                    <Label
                       key={o.value}
                       className={cn(
-                        'flex h-control cursor-pointer items-center gap-2 rounded-sm px-1.5 text-sm hover:bg-hover',
+                        'h-control cursor-pointer rounded-sm px-1.5 hover:bg-hover',
                         count === 0 && !checked && 'text-fg-subtle',
                       )}
                     >
-                      <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => onToggle(facet.key, o.value)} />
-                      <span
-                        className={cn(
-                          'inline-flex size-4 shrink-0 items-center justify-center rounded-sm border peer-focus-visible:outline-2 peer-focus-visible:outline-focus',
-                          checked ? 'border-primary bg-primary text-fg-on-accent' : 'border-line-strong',
-                        )}
-                      >
-                        {checked && <Check className="size-3" strokeWidth={3} />}
-                      </span>
-                      {o.avatar && <Avatar user={o.avatar} />}
+                      <Checkbox checked={checked} onCheckedChange={() => onToggle(facet.key, o.value)} />
+                      {o.avatar && <UserAvatar user={o.avatar} />}
                       <span className={cn('flex-1', o.avatar && 'max-w-32 truncate')} title={o.avatar?.name}>{o.label}</span>
                       <span className="text-xs text-fg-subtle tnum">{count}</span>
-                    </label>
+                    </Label>
                   )
                 })}
               </fieldset>
@@ -116,10 +112,10 @@ export function FiltersButton<K extends string>({
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-2.5">
             <span className="text-xs text-fg-subtle">Counts reflect the other filters.</span>
             <div className="flex gap-2">
-              <Button kind="quiet" onClick={clearAll} disabled={active === 0}>
+              <Button variant="ghost" onClick={clearAll} disabled={active === 0}>
                 Clear all
               </Button>
-              <Button ref={done} kind="primary" onClick={finish}>
+              <Button ref={done} onClick={finish}>
                 Done
               </Button>
             </div>

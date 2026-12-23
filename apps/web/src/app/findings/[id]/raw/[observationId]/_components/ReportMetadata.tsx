@@ -1,7 +1,8 @@
+import { Card } from '@/components/ui/card'
 import { engineById, modelLabel } from '@/data/base'
 import { EFFORT_LABEL, MATCH_BASIS_LABEL, SCAN_METHOD_LABEL } from '@/data/display'
 import type { Finding, Observation, Scan } from '@/data/types'
-import { TextLink } from '@/components/ui'
+import { TextLink } from '@/components/TextLink'
 import { formatFullDate } from '@/lib/format'
 import { useFindingHref, useAppHref } from '@/lib/url'
 import { RailRow } from '../../../_components/RailRow'
@@ -18,7 +19,7 @@ export function ReportMetadata({ finding: f, observation: o, scan }: ReportMetad
   const representative = o.id === f.representativeObservationId
 
   return (
-    <aside aria-label="Added by Vigilia Board" className="sticky top-14 flex w-72 shrink-0 flex-col divide-y divide-line surface-card">
+    <Card role="complementary" aria-label="Added by Vigilia Board" className="sticky top-14 w-72 shrink-0 divide-y divide-line gap-0 py-0">
       <h2 className="flex h-head items-center px-card text-sm font-strong">Added by Vigilia Board</h2>
       <RailRow label="Report">
         <span className="font-mono text-xs">{o.id}</span>
@@ -57,6 +58,6 @@ export function ReportMetadata({ finding: f, observation: o, scan }: ReportMetad
         <span className="text-sm">{MATCH_BASIS_LABEL[o.matchBasis]}</span>
         <span className="text-xs text-fg-muted">{o.matchKey}</span>
       </RailRow>
-    </aside>
+    </Card>
   )
 }

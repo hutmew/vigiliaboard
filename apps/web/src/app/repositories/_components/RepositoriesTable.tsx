@@ -5,7 +5,7 @@ import { ScanStatusBadge, SeverityGlyph } from '@/components/badges'
 import { DataTable, TableCard } from '@/components/data-table/DataTable'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { Pagination } from '@/components/data-table/Pagination'
-import { Avatar } from '@/components/ui'
+import { UserAvatar } from '@/components/UserAvatar'
 import { formatAgo, formatFullDate, plural } from '@/lib/format'
 import { useAppHref } from '@/lib/url'
 import type { RepositoriesParams, RepositoriesQuery, RepositoriesView, RepoRow, SortKey } from '../_lib/model'
@@ -54,7 +54,7 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
   const href = useAppHref()
   return (
     <TableRow>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <Link to={href(`/findings?repo=${r.repo.id}`)} className="font-medium break-words text-fg hover:underline">
           {r.repo.fullName}
         </Link>
@@ -67,7 +67,7 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
           <span>{r.repo.language}</span>
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <OpenFindings row={r} />
       </TableCell>
       <TableCell data-label="Continuous" className="whitespace-nowrap">
@@ -83,14 +83,14 @@ function RepositoryRow({ row: r }: { row: RepoRow }) {
           </span>
         )}
       </TableCell>
-      <TableCell data-label="Schedule" className="text-sm">{r.repo.schedule ?? <span className="text-fg-subtle">None</span>}</TableCell>
+      <TableCell data-label="Schedule" className="whitespace-normal text-sm">{r.repo.schedule ?? <span className="text-fg-subtle">None</span>}</TableCell>
       <TableCell data-label="Last scanned" className="whitespace-nowrap">
         <LastScanned row={r} />
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         {r.owner ? (
           <span className="flex min-w-0 items-center gap-2" title={r.owner.name}>
-            <Avatar user={r.owner} />
+            <UserAvatar user={r.owner} />
             <span className="truncate text-sm">{r.owner.name}</span>
           </span>
         ) : (

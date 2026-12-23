@@ -55,10 +55,10 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
 
   return (
     <TableRow>
-      <TableCell className="text-sm text-fg-muted">
+      <TableCell className="whitespace-normal text-sm text-fg-muted">
         <DayClock iso={startedOrQueued(s)} />
       </TableCell>
-      <TableCell className="min-w-col-finding">
+      <TableCell className="whitespace-normal min-w-col-finding">
         <Link to={href(`/scans/${s.id}`)} className="font-medium text-fg hover:underline">
           {s.name}
         </Link>
@@ -72,16 +72,16 @@ function ScanRow({ scan: s, now }: { scan: Scan; now: number }) {
           <span className="font-mono">{s.id}</span>
         </div>
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <ScopeText scope={s.scope} />
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <EngineText scan={s} />
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <Initiator by={s.initiatedBy} />
       </TableCell>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <ScanState scan={s} />
       </TableCell>
       <TableCell data-label="Findings" className="text-right text-sm tnum">

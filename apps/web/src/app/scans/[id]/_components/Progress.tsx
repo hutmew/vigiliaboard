@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import type { ReactNode } from 'react'
 import { FileCode, Info } from 'lucide-react'
 import { isActive } from '@/data/live'
@@ -22,7 +23,7 @@ export function Progress({ scan, now }: { scan: Scan; now: number }) {
   const discovered = scan.status !== 'queued' && scan.status !== 'preparing'
 
   return (
-    <section aria-label="Progress" className="surface-card">
+    <Card role="region" aria-label="Progress" className="gap-0 py-0">
       <div className="p-card">
         <PhaseBand scan={scan} now={now} />
       </div>
@@ -60,7 +61,7 @@ export function Progress({ scan, now }: { scan: Scan; now: number }) {
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   )
 }
 

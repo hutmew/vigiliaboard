@@ -4,7 +4,7 @@ import { ToneBadge } from '@/components/badges'
 import { SectionCard } from '@/components/page'
 import { KeyValueTable } from '@/components/data-table/KeyValueTable'
 import { DataTable, TableCard } from '@/components/data-table/DataTable'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { builtInEnginesSupported, engines } from '@/data/base'
 import { CAPABILITY_SUPPORT } from '@/data/display'
 import { saveBudgets, useSettings, type BudgetScope } from '@/data/settings'
@@ -81,6 +81,7 @@ export function BudgetsSection() {
             </span>
             <div className="ml-auto flex gap-2">
               <Button
+                variant="outline"
                 disabled={!dirty}
                 onClick={() => {
                   setDraft(toDraft(budgets))
@@ -89,7 +90,7 @@ export function BudgetsSection() {
               >
                 Discard
               </Button>
-              <Button kind="primary" type="submit" disabled={!dirty || invalid}>
+              <Button type="submit" disabled={!dirty || invalid}>
                 Save limits
               </Button>
             </div>

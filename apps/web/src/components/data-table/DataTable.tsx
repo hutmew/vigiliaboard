@@ -29,7 +29,7 @@ export function DataTable({
   children: ReactNode
 }) {
   return (
-    <Table className={cn('text-left [&_td:not(.whitespace-nowrap)]:whitespace-normal', className)}>
+    <Table className={cn('text-left', className)}>
       {caption && <caption className="sr-only">{caption}</caption>}
       <TableHeader>
         <TableRow className="bg-muted/60">

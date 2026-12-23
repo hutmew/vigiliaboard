@@ -5,7 +5,7 @@ import { SEVERITIES } from '@/data/display'
 import { useLiveScans } from '@/data/live'
 import { openBySeverity } from '@/data/metrics'
 import { useFindings, useFixes } from '@/data/store'
-import { Button, ButtonLink } from '@/components/ui'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { formatZonedClock, plural } from '@/lib/format'
 import { inScope, useRepoScope } from '@/lib/scope'
 import { useAppHref, useNewScanPanel, useUpdateParams } from '@/lib/url'
@@ -47,12 +47,12 @@ export function OverviewPage() {
         {panel ? (
           <ScanActions scope={scope} onNewScan={() => panel.show()} />
         ) : (
-          <ButtonLink kind="primary" to={href('/findings')}><ListChecks className="size-icon" />Review findings</ButtonLink>
+          <Link to={href('/findings')} className={buttonVariants()}><ListChecks className="size-icon" />Review findings</Link>
         )}
       </header>
       <nav className="metric-grid" aria-label="Finding queues">
         {metrics.map(({ label, value, icon: Icon, to, tone }) => (
-          <Link key={label} to={href(to)} className="metric surface-card group">
+          <Link key={label} to={href(to)} className="metric group rounded-xl bg-card ring-1 ring-foreground/10 hover:ring-primary">
             <span className="metric-icon" data-tone={tone}><Icon className="size-5" /></span>
             <span className="flex min-w-0 flex-col gap-1">
               <span className="text-sm font-medium text-fg-muted">{label}</span>
@@ -79,11 +79,11 @@ function ScanActions({ scope, onNewScan }: { scope: string | null; onNewScan: ()
   return (
     <div className="flex items-center gap-2.5">
       {active.length > 0 && (
-        <ButtonLink to={href('/scans?status=running,queued')} title={active.map((s) => s.name).join(', ')}>
+        <Link to={href('/scans?status=running,queued')} title={active.map((s) => s.name).join(', ')} className={buttonVariants({ variant: 'outline' })}>
           <Radar className="size-icon text-success" />{plural(active.length, 'active scan')}
-        </ButtonLink>
+        </Link>
       )}
-      <Button kind="primary" onClick={onNewScan}><Plus className="size-icon" />New scan</Button>
+      <Button onClick={onNewScan}><Plus className="size-icon" />New scan</Button>
     </div>
   )
 }

@@ -13,7 +13,6 @@
   transition: border-color 160ms, box-shadow 160ms;
 }
 .metric:hover {
-  border-color: var(--ag-accent);
   box-shadow: 0 3px 12px var(--ag-accent-soft);
 }
 .metric-icon {

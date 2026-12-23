@@ -56,14 +56,7 @@
   button, a { -webkit-tap-highlight-color: transparent; }
   input, select, button { font-variant-numeric: tabular-nums; }
   select { cursor: pointer; }
-  input:focus-visible, textarea:focus-visible, select:focus-visible {
-    box-shadow: 0 0 0 3px var(--ag-accent-soft);
-  }
   h1, h2 { text-wrap: pretty; }
-  .ui-button:not(:disabled):active { transform: translateY(1px); }
-  .ui-button.bg-primary, .ui-button.border { box-shadow: var(--ag-shadow-card); }
-  .ui-button.bg-primary { background-image: linear-gradient(to bottom, var(--ag-accent-soft), transparent); }
-  .ui-button.bg-primary svg { color: inherit; }
 }
 .filter-picker { max-height: min(580px, 64dvh); overflow-y: auto; }
 .filter-picker > :last-child { position: sticky; bottom: 0; background: var(--ag-bg-overlay); }
@@ -147,7 +140,6 @@
   .model-table tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; padding-block: 10px; }
   .model-table tbody tr td { padding: 0; width: auto; }
   .model-table tbody tr td:nth-child(2) { grid-column: 1/-1; grid-row: 2; }
-  [role="alertdialog"] footer { flex-wrap: wrap; }
   .section-content p, .section-content dd { overflow-wrap: anywhere; }
   .fix-details, .fix-details tbody { display: block; }
   .fix-details thead { display: none; }
@@ -169,18 +161,9 @@
   .fix-details tbody tr td:nth-child(2) { flex: 1; }
 }
 
-html:has(dialog[open]) { overflow: hidden; }
-dialog::backdrop { background: var(--ag-scrim); }
-.confirm-dialog { max-height: 92dvh; max-width: 94vw; }
-.side-panel[open] { animation: slide-in 160ms ease-out; }
-.confirm-dialog[open], .surface-pop:not(dialog) { animation: reveal 110ms ease-out; }
-@keyframes slide-in {
-  from { transform: translateX(20px); opacity: 0.3; }
-}
+.surface-pop { animation: reveal 110ms ease-out; }
 @keyframes reveal { from { opacity: 0.2; } }
 @media (width < 360px) {
-  .side-panel nav { flex-wrap: wrap; }
-  .side-panel [data-tone] { white-space: normal; }
   .stack-list.scan-list tbody tr { grid-template-columns: 1fr; }
   .stack-list.scan-list tbody tr td:nth-child(6) { grid-column: 1; }
   .stack-list.fix-list tbody tr { grid-template-columns: 1fr; }

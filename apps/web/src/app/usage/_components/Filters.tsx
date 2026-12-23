@@ -1,6 +1,6 @@
 import { CalendarDays } from 'lucide-react'
 import { DropdownMenu, type MenuEntry } from '@/components/menu'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { METHODS } from '@/features/scans/model'
 import {
   ENGINE_OPTIONS,
@@ -31,7 +31,7 @@ export function Filters({ query, params }: { query: UsageQuery; params: UsagePar
       <DropdownMenu label={methodLabel(query.method)} items={method} align="start" />
       <DropdownMenu label={engineLabel(query.engine)} items={engine} align="start" />
       {isFiltered(query) && (
-        <Button kind="quiet" onClick={params.resetFilters}>
+        <Button variant="ghost" onClick={params.resetFilters}>
           Reset
         </Button>
       )}

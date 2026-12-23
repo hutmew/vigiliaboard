@@ -1,3 +1,4 @@
+import { Card } from '@/components/ui/card'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ArrowDownWideNarrow, GitPullRequestArrow, Grid2X2 } from 'lucide-react'
@@ -10,7 +11,7 @@ import { DropdownMenu } from '@/components/menu'
 import { PageHeader } from '@/components/page'
 import { Pagination } from '@/components/data-table/Pagination'
 import { DataTable, TableCard } from '@/components/data-table/DataTable'
-import { Button } from '@/components/ui'
+import { Button } from '@/components/ui/button'
 import { plural } from '@/lib/format'
 import { useAppHref, useUpdateParams } from '@/lib/url'
 import { FACET_LIST, ORDER_OPTIONS, findingsParams, parseQuery, viewFindings } from '@/features/findings/model'
@@ -46,7 +47,7 @@ export function FindingsPage() {
         actions={
           <>
             <FixesToReview repo={query.repo} />
-            <Button onClick={() => setBreakdown(!breakdown)} aria-expanded={breakdown}>
+            <Button variant="outline" onClick={() => setBreakdown(!breakdown)} aria-expanded={breakdown}>
               <Grid2X2 className="size-icon" />
               Breakdown
             </Button>
@@ -55,7 +56,7 @@ export function FindingsPage() {
       />
 
       {breakdown && (
-        <section aria-label="Severity by status" className="overflow-x-auto surface-card p-card">
+        <Card role="region" aria-label="Severity by status" className="overflow-x-auto gap-0 p-card">
           <div className="min-w-[740px]">
             <SeverityStatusMatrix
               matrix={buildMatrix(viewFindings(all, { ...query, view: 'all', selected: { ...query.selected, severity: [], status: [] } }).results, query.view)}
@@ -63,7 +64,7 @@ export function FindingsPage() {
               onPick={(p) => update(pickPatch(query, p))}
             />
           </div>
-        </section>
+        </Card>
       )}
 
       <div className="flex flex-col gap-3">

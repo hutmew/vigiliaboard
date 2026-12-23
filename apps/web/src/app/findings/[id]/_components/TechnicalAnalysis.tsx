@@ -49,7 +49,7 @@ function analysisBlocks(f: Finding): Block[] {
               <TableRow key={`${d.step}-${d.location}`}>
                 <TableCell className="w-0 text-sm font-medium whitespace-nowrap">{d.step}</TableCell>
                 <TableCell className="w-0 font-mono text-xs whitespace-nowrap">{d.location}</TableCell>
-                <TableCell className="text-sm text-fg-muted">{d.detail}</TableCell>
+                <TableCell className="whitespace-normal text-sm text-fg-muted">{d.detail}</TableCell>
               </TableRow>
             ))}
           </DataTable>

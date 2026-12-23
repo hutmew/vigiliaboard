@@ -1,6 +1,6 @@
-import { useId, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { ErrorText, inputClass } from '@/components/form'
+import { useState } from 'react'
+import { ErrorText, Field } from '@/components/form'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { ROWS_OPTIONS } from '@/lib/pagination'
 import { NOW } from '@/data/base'
 import { QUEUE_OPTIONS, saveReviewDefaults, useReviewDefaults } from '@/features/findings/defaults'
@@ -14,17 +14,14 @@ function Choice<V extends string | number>({ label, options, value, onChange }: 
   value: V
   onChange: (value: V) => void
 }) {
-  const id = useId()
   return (
-    <div className="settings-field">
-      <label htmlFor={id}>{label}</label>
-      <span className="relative">
-        <select id={id} className={inputClass()} value={value} onChange={(e) => onChange(options[e.target.selectedIndex]!.value)}>
-          {options.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-        </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 size-icon -translate-y-1/2 text-fg-muted" />
-      </span>
-    </div>
+    <Field label={label}>
+      {(id) => (
+        <NativeSelect id={id} className="w-full" value={value} onChange={(e) => onChange(options[e.target.selectedIndex]!.value)}>
+          {options.map((item) => <NativeSelectOption key={item.value} value={item.value}>{item.label}</NativeSelectOption>)}
+        </NativeSelect>
+      )}
+    </Field>
   )
 }
 
