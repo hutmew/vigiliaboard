@@ -1,0 +1,44 @@
+.brand-wordmark {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+
+.vigiliaboard-drawer .brand-wordmark {
+  font-size: 18px;
+  gap: calc(2 * var(--ag-space));
+}
+
+.vigiliaboard-drawer .brand-wordmark img {
+  width: 28px;
+  height: 28px;
+}
+
+.vigiliaboard-nav-label {
+  margin: 0 0 calc(2 * var(--ag-space)) calc(3 * var(--ag-space));
+  font-size: var(--ag-text-label);
+  line-height: var(--ag-leading-tight);
+  text-transform: uppercase;
+  letter-spacing: 0.095em;
+  color: var(--ag-fg-subtle);
+  font-weight: var(--ag-weight-heading);
+}
+
+.vigiliaboard-nav-link {
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--ag-space));
+  padding-inline: calc(3 * var(--ag-space));
+  min-height: 39px;
+  border-radius: var(--ag-radius-md);
+  font-size: var(--ag-text-md);
+  font-weight: var(--ag-weight-medium);
+  transition: background-color 120ms, color 120ms;
+}
+
+.vigiliaboard-nav-total {
+  border-radius: var(--ag-radius-sm);
+  padding: 2px 6px;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
