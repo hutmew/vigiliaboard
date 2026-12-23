@@ -56,3 +56,11 @@ bun run shots
 ```
 
 The suite starts a temporary local server. It reports failed actions, browser errors, and page overflow, then prints the screenshot directory. Set `VIGILIABOARD_SCRATCH` to a dedicated temporary directory to change the output location.
+
+## License
+
+Copyright 2026 The Vigilia Board authors.
+
+Vigilia Board is licensed under the [Apache License 2.0](LICENSE). You may use, modify, self-host, and redistribute it, including in commercial and closed-source products, under the terms of that license.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
