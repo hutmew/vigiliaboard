@@ -1,6 +1,10 @@
-import type { KeyboardEvent } from 'react'
+import { Radio } from '@base-ui/react/radio'
 import { Search } from 'lucide-react'
-import { cn } from '@/lib/cn'
+import { buttonVariants } from './ui/button'
+import { Input } from './ui/input'
+import { Label } from './ui/label'
+import { RadioGroup } from './ui/radio-group'
+import { cn } from '@/lib/utils'
 
 /** A search box with a magnifier. Grows to fill its row up to a readable width unless `className` sets the width. */
 export function SearchField({
@@ -18,17 +22,17 @@ export function SearchField({
   className?: string
 }) {
   return (
-    <label className={cn('relative flex items-center', className)}>
+    <Label className={cn('relative', className)}>
       <Search className="pointer-events-none absolute left-2.5 size-icon text-fg-subtle" />
-      <input
+      <Input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={label}
-        className="h-control w-full rounded-md border border-line-strong bg-raised pr-2.5 pl-8 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none"
+        className="pl-8"
       />
-    </label>
+    </Label>
   )
 }
 
@@ -50,35 +54,25 @@ export function Segmented<V extends string>({
   value: V
   onChange: (value: V) => void
 }) {
-  function move(e: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown'
-    if (!forward && e.key !== 'ArrowLeft' && e.key !== 'ArrowUp') return
-    e.preventDefault()
-    const next = (index + (forward ? 1 : -1) + options.length) % options.length
-    e.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
-    onChange(options[next]!.value)
-  }
-
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex min-h-control max-w-full flex-wrap items-center rounded-md border border-line bg-canvas p-0.5">
-      {options.map((o, index) => (
-        <button
+    <RadioGroup
+      aria-label={label}
+      value={value}
+      onValueChange={(next) => onChange(next)}
+      className="inline-flex w-fit max-w-full flex-wrap gap-0.5 rounded-lg bg-muted p-0.5"
+    >
+      {options.map((o) => (
+        <Radio.Root
           key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={value === o.value}
-          tabIndex={value === o.value ? 0 : -1}
-          onKeyDown={(e) => move(e, index)}
-          onClick={() => onChange(o.value)}
-          className={cn(
-            'inline-flex min-h-7 items-center gap-1.5 rounded-sm px-2.5 text-sm',
-            value === o.value ? 'bg-surface font-strong text-fg shadow-card' : 'font-medium text-fg-muted hover:text-fg',
-          )}
+          value={o.value}
+          nativeButton
+          render={<button type="button" />}
+          className={buttonVariants({ variant: value === o.value ? 'outline' : 'ghost', size: 'sm' })}
         >
           {o.label}
           {o.count !== undefined && <span className="text-xs text-fg-subtle tnum">{o.count}</span>}
-        </button>
+        </Radio.Root>
       ))}
-    </div>
+    </RadioGroup>
   )
 }

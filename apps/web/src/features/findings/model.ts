@@ -8,7 +8,7 @@ import { DETECTION_LABEL, SEVERITIES, SEVERITY_LABEL, STAGES, STAGE_LABEL, VALID
 import { isOpen, stageOf } from '@/data/metrics'
 import type { Finding, Severity } from '@/data/types'
 import type { Facet, FacetSelection } from '@/components/filters'
-import { paginate, parsePage, parseRows, type Rows } from '@/components/table'
+import { paginate, parsePage, parseRows, type Rows } from '@/lib/pagination'
 import type { ParamPatch } from '@/lib/url'
 
 // ── Facets ──────────────────────────────────────────────────────────────────

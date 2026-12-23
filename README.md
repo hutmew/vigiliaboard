@@ -36,6 +36,7 @@ The design notes are in Japanese.
 
 - [Review workflow and data model](docs/review-workflow.md) explains how reports, findings, and fixes relate and where external review tools fit.
 - [UI and interaction design](docs/ui-review.md) covers navigation, filters, the account menu, and mobile layouts.
+- [UI architecture](docs/ui-architecture.md) shows where to put page code, shared features, and shadcn/ui components.
 - [Authentication and authorization](docs/authentication.md) describes the proposed Better Auth integration. Authentication is not implemented in this mock.
 
 ## Check the mock

@@ -134,7 +134,16 @@ const PLANS: ShotPlan[] = [
   p('/findings', 'click:Quick preview', 'click:Next finding', 'wait:2 of 19'),
   p('/findings', 'click:Filters', 'click:Unassigned', 'click:Done', 'wait:Owner:'),
   p('/findings', 'width:390', 'click:Open navigation'),
-  ...['/', '/findings', '/findings/fnd_0142', '/fixes', '/fixes/fix_031', '/scans', '/scans/scn_1201',
+  p('/', 'width:390'),
+  {
+    ...p('/findings', 'width:390'),
+    async check(page) {
+      const title = page.getByRole('link', { name: /Refund endpoint/ })
+      const rect = await title.boundingBox()
+      assert.ok(rect && rect.x >= 0 && rect.x + rect.width <= 390, 'A long finding title must wrap inside its row')
+    },
+  },
+  ...['/findings/fnd_0142', '/fixes', '/fixes/fix_031', '/scans', '/scans/scn_1201',
     '/repositories', '/usage', '/settings', '/settings/exclusions', '/settings/budgets', '/settings/engines'].map((route) => p(route, 'width:390')),
   p('/?panel=new-scan&from=scn_1199', 'wait:Review findings'),
   p('/scans/scn_1195', 'wait:Sample activity'),
@@ -217,12 +226,13 @@ const PLANS: ShotPlan[] = [
     ...p('/settings/general', account, 'wait:Log out'),
     async check(page) {
       const sidebar = page.getByRole('complementary')
-      const settings = sidebar.getByRole('link', { name: 'Settings', exact: true })
+      const accountMenu = page.getByRole('dialog', { name: 'Acme workspace' })
+      const settings = accountMenu.getByRole('link', { name: 'Settings', exact: true })
       const trigger = sidebar.getByRole('button', { name: 'Account menu for Mika Arai' })
       const label = await trigger.innerText()
       assert.match(label, /Mika Arai/)
       assert.doesNotMatch(label, /Acme workspace/)
-      const workspace = sidebar.getByText('Acme workspace')
+      const workspace = accountMenu.getByText('Acme workspace')
       assert.ok(await workspace.isVisible())
       const [header, action] = await Promise.all([workspace.boundingBox(), settings.boundingBox()])
       assert.ok(header && action && header.y + header.height <= action.y, 'Workspace must appear above Settings')

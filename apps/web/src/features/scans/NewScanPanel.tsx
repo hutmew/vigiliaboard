@@ -9,10 +9,13 @@ import { startScan, useScan } from '@/data/store'
 import type { Engine, Repository, ScanMethod } from '@/data/types'
 import { ToneBadge } from '@/components/badges'
 import { Segmented } from '@/components/controls'
-import { Field, inputClass } from '@/components/form'
+import { Field } from '@/components/form'
 import { SidePanel } from '@/components/overlays'
-import { Button, TextLink } from '@/components/ui'
-import { cn } from '@/lib/cn'
+import { TextLink } from '@/components/TextLink'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
 import { formatShortDate } from '@/lib/format'
 import { useRepoScope } from '@/lib/scope'
 import { useAppHref } from '@/lib/url'
@@ -65,8 +68,8 @@ export function NewScanPanel({ onClose }: { onClose: () => void }) {
       footer={
         <>
           {'problem' in result && <span className="mr-auto text-xs text-fg-subtle">{result.problem}</span>}
-          <Button onClick={onClose}>Cancel</Button>
-          <Button kind="primary" disabled={'problem' in result} onClick={start}>
+          <Button variant="outline" onClick={onClose}>Cancel</Button>
+          <Button disabled={'problem' in result} onClick={start}>
             <Play className="size-icon" />
             Start scan
           </Button>
@@ -78,6 +81,8 @@ export function NewScanPanel({ onClose }: { onClose: () => void }) {
 
         <Choices
           legend="Engine"
+          value={draft.engine}
+          onChange={(id) => setDraft((d) => withEngine(d, id, settings.defaults[id]))}
           hint={
             <>
               Engines are set up in <TextLink to={href('/settings/engines')}>Settings</TextLink>.
@@ -87,10 +92,8 @@ export function NewScanPanel({ onClose }: { onClose: () => void }) {
           {engines.map((e) => (
             <RadioCard
               key={e.id}
-              name="engine"
-              checked={draft.engine === e.id}
+              value={e.id}
               disabled={!canRun(e)}
-              onSelect={() => setDraft((d) => withEngine(d, e.id, settings.defaults[e.id]))}
               title={e.name}
               detail={engineDetail(e)}
               aside={<EngineState engine={e} />}
@@ -98,72 +101,64 @@ export function NewScanPanel({ onClose }: { onClose: () => void }) {
           ))}
         </Choices>
 
-        <Choices legend="Scan method">
+        <Choices legend="Scan method" value={draft.method} onChange={(method) => set({ method })}>
           {METHODS.map((m) => (
-            <RadioCard key={m} name="method" checked={draft.method === m} onSelect={() => set({ method: m })} title={SCAN_METHOD_LABEL[m]} detail={methodDetail(m, repo)} />
+            <RadioCard key={m} value={m} title={SCAN_METHOD_LABEL[m]} detail={methodDetail(m, repo)} />
           ))}
         </Choices>
 
-        <Choices legend="Scope">
+        <Choices legend="Scope" value={draft.scope} onChange={(scope) => set({ scope })}>
           <RadioCard
-            name="scope"
-            checked={draft.scope === 'full'}
-            onSelect={() => set({ scope: 'full' })}
+            value="full"
             title="Full repository"
             detail={`Every file${repo ? ` on ${repo.defaultBranch}` : ''}, except files your exclusion rules leave out.`}
           />
           <RadioCard
-            name="scope"
-            checked={draft.scope === 'paths'}
-            onSelect={() => set({ scope: 'paths' })}
+            value="paths"
             title="Specific folder or files"
             detail="Only the paths you list."
           />
-          {draft.scope === 'paths' && (
-            <div className="pt-1.5">
-              <Field label="Folders or files" hint="One path or glob per line, from the repository root.">
-                {(id) => (
-                  <textarea
-                    id={id}
-                    autoFocus
-                    rows={3}
-                    value={draft.paths}
-                    onChange={(e) => set({ paths: e.target.value })}
-                    placeholder={'src/routes/**\nsrc/services/refunds.ts'}
-                    className="w-full resize-y rounded-md border border-line-strong bg-raised px-2.5 py-1.5 font-mono text-xs text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none"
-                  />
-                )}
-              </Field>
-            </div>
-          )}
         </Choices>
+
+        {draft.scope === 'paths' && (
+          <Field label="Folders or files" hint="One path or glob per line, from the repository root.">
+            {(id) => (
+              <Textarea
+                id={id}
+                autoFocus
+                rows={3}
+                value={draft.paths}
+                onChange={(e) => set({ paths: e.target.value })}
+                placeholder={'src/routes/**\nsrc/services/refunds.ts'}
+                className="font-mono"
+              />
+            )}
+          </Field>
+        )}
 
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start">
           <div className="min-w-0 flex-1">
             <Field label="Model">
               {(id) => (
-                <select id={id} value={draft.model} onChange={(e) => setDraft((d) => withModel(d, e.target.value))} className={cn(inputClass(), 'px-2')}>
+                <NativeSelect id={id} value={draft.model} onChange={(e) => setDraft((d) => withModel(d, e.target.value))} className="w-full">
                   {engine?.models.map((m) => (
-                    <option key={m.id} value={m.id}>
+                    <NativeSelectOption key={m.id} value={m.id}>
                       {m.label}
                       {settings.defaults[draft.engine]?.model === m.id ? ' (default)' : ''}
-                    </option>
+                    </NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               )}
             </Field>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <span aria-hidden className="label-caps">
-              Reasoning effort
-            </span>
+          <Field label="Reasoning effort">
             <Segmented
               label="Reasoning effort"
               options={(model?.efforts ?? []).map((e) => ({ value: e, label: EFFORT_LABEL[e] }))}
               value={draft.effort}
               onChange={(effort) => set({ effort })}
             />
-          </div>
+          </Field>
         </div>
 
         <Field
@@ -180,13 +175,13 @@ export function NewScanPanel({ onClose }: { onClose: () => void }) {
               <span aria-hidden className="pointer-events-none absolute left-2.5 text-sm text-fg-subtle">
                 $
               </span>
-              <input
+              <Input
                 id={id}
                 inputMode="decimal"
                 value={draft.budget}
                 onChange={(e) => set({ budget: e.target.value })}
                 placeholder="No limit"
-                className={cn(inputClass(), 'pr-11 pl-6 tnum')}
+                className="pr-11 pl-6 tnum"
               />
               <span aria-hidden className="pointer-events-none absolute right-2.5 text-xs text-fg-subtle">
                 USD
