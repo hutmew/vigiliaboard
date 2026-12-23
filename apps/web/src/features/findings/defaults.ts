@@ -1,5 +1,5 @@
 import { browserPreference } from '@/lib/browserPreference'
-import { ROWS_OPTIONS, type Rows } from '@/components/table'
+import { ROWS_OPTIONS, type Rows } from '@/lib/pagination'
 import { currentUser } from '@/data/base'
 import { ORDER_OPTIONS } from './model'
 

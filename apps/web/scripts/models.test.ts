@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { DEFAULT_PERIOD, parsePeriod } from '../src/features/overview/model'
-import { parseQuery } from '../src/features/repositories/model'
+import { DEFAULT_PERIOD, parsePeriod } from '../src/app/_lib/overview'
+import { parseQuery } from '../src/app/repositories/_lib/model'
 import { check, type Draft } from '../src/features/scans/draft'
 import { formatDuration } from '../src/lib/format'
 
